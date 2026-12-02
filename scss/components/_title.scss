@@ -1,0 +1,25 @@
+@use "../mixin" as m;
+@use "../base/base" as *;
+
+.section-title {
+  text-align: center;
+  margin-bottom: $section-space-80;
+
+  &__icon {
+    width: 34px;
+    height: 34px;
+    margin-inline: auto;
+    margin-bottom: 40px;
+  }
+
+  &__heading {
+    font-size: $fs-xl;
+    font-family: $ff-gothic;
+    font-weight: $fw-bold;
+    margin-bottom: 20px;
+  }
+
+  &__en {
+    font-family: $ff-Helvetica;
+  }
+}

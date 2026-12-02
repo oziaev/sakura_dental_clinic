@@ -1,0 +1,455 @@
+<!-- 診療案内 -->
+ <!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- todo -->
+    <title>診療案内｜さくら駅前歯科</title>
+    <meta name="description" content="一般歯科・小児歯科・審美歯科・訪問歯科など、さくら駅前歯科の診療内容をご案内します。お口のお悩みはお気軽にご相談ください。" />
+
+    <!-- Googleフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet" />
+
+    <!-- slick -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="header is-scrolled" id="header">
+      
+      <div class="header__inner">
+        
+        <a href="index.html" class="header__logo">
+          <img src="img/logo_small.svg" alt="" aria-hidden="true"/>
+        </a>
+        
+        <!-- 開閉する領域(PC では今まで通りの横並び) -->
+        <div class="header__menu" id="header-menu">
+
+          <nav class="header__nav">
+            <ul class="header__list">
+              <li><a href="news.html">お知らせ</a></li>
+              <li><a href="first-visit.html">初めての方へ</a></li>
+              <li><a href="services.html">診療案内</a></li>
+              <li><a href="doctors.html">医師・スタッフ紹介</a></li>
+              <li><a href="home-visit.html">訪問歯科</a></li>
+              <li><a href="blog.html">ブログ</a></li>
+              <li><a href="fees.html">料金表</a></li>
+              <li><a href="index.html#faq">よくある質問</a></li>
+            </ul>
+          </nav>
+          
+          <a href="tel:0488721177" class="header__tel">
+            <img src="img/fv_tel.svg" alt="" aria-hidden="true" />
+            <span>048-872-1177</span>
+          </a>
+
+        </div>
+        <!-- ハンバーガーボタン(tb 以下で表示) -->
+        <button type="button" class="header__toggle" aria-expanded="false" aria-controls="header-menu">
+          <span class="header__toggle-bar" aria-hidden="true"></span>
+          <span class="header__toggle-bar" aria-hidden="true"></span>
+          <span class="header__toggle-label" aria-hidden="true">menu</span>
+        </button>
+
+      </div>
+    </header>
+
+    <main id="page-services" class="page-services">
+      
+      <div class="page-hero">
+        <!-- パンくず -->
+        <nav class="page-hero__breadcrumb" aria-label="パンくずリスト">
+          <ol class="breadcrumb">
+            <li class="breadcrumb__item"><a href="index.html">HOME</a></li>
+            <li class="breadcrumb__item" aria-current="page">診療案内</li>
+          </ol>
+        </nav>
+
+        <!-- 背景写真 + 中央の円 -->
+        <div class="page-hero__visual">
+          <img src="img/hero_services.webp" alt="" class="page-hero__img" />
+          <div class="page-hero__circle">
+            <h1 class="page-hero__title">診療案内</h1>
+            <p class="page-hero__en" lang="en">Medical<br>Information</p>
+          </div>
+        </div>
+
+        <!-- ページ内リンク(各ページで内容を変える) -->
+        <ul class="page-hero__links">
+          <li><a href="#service" class="page-link">診療案内</a></li>
+          <li><a href="#facility" class="page-link">施設設備</a></li>
+          <li><a href="#standards" class="page-link">施設基準</a></li>
+        </ul>
+      </div>
+
+      <section class="service" id="service">
+        <div class="section-title wrapper">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">診療案内</h2>
+          <p class="section-title__en" lang="en">Medical Information</p>
+        </div>
+
+        <ul class="fadein service__list wrapper">
+
+          <li class="service__item service-menu">
+            <h3 class="service-menu__title">一般・予防歯科</h3>
+            <img src="img/service_general.svg" alt="歯科医師が患者様を診察しているイラスト" class="service-menu__img" width="260" height="190" />
+            <p class="service-menu__text">いつまでもご自身の歯で美味しく食事をし、笑顔で過ごしていただくために。むし歯・歯周病の治療から予防ケアまで、一人ひとりに寄り添った診療を行います。<br>気になることは何でもお気軽にご相談ください。</p>
+            <a href="general-preventive.html" class="btn-1 btn-1--sm">
+              <span class="btn-1__text">もっと詳しく</span>
+              <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="" class="arrow" /></span>
+            </a>
+          </li>
+
+          <li class="service__item service-menu">
+            <h3 class="service-menu__title">訪問歯科</h3>
+            <img src="img/service_home-visit.svg" alt="家と車、スタッフのイラスト" class="service-menu__img" width="260" height="190" />
+            <p class="service-menu__text">通院が困難なかたのもとへ、ご自宅や施設へお伺いします。私たちが目指すのは、「お口から食べる喜び」をあきらめないこと。むし歯治療から日々の口腔ケアまで、暮らしに寄り添うサポートします。</p>
+            <a href="home-visit.html" class="btn-1 btn-1--sm">
+              <span class="btn-1__text">もっと詳しく</span>
+              <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="" class="arrow" /></span>
+            </a>
+          </li>
+
+          <li class="service__item service-menu">
+            <h3 class="service-menu__title">小児歯科</h3>
+            <img src="img/service_pediatric.svg" alt="歯みがき練習をする子どもと歯科衛生士のイラスト" class="service-menu__img" width="260" height="190" />
+            <p class="service-menu__text">お子様が「怖くない」と思える、やさしい診療を心がけています。むし歯の治療や予防、正しい生え変わりをしっかりサポート。お子様のペースに合わせて進めますので、初めてでも安心してお任せください。</p>
+            <a href="pediatric-dentistry.html" class="btn-1 btn-1--sm">
+              <span class="btn-1__text">もっと詳しく</span>
+              <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="" class="arrow" /></span>
+            </a>
+          </li>
+
+          <li class="service__item service-menu">
+            <h3 class="service-menu__title">その他</h3>
+            <img src="img/service_other.svg" alt="歯のキャラクターと歯科医師・歯科衛生士のイラスト" class="service-menu__img" width="260" height="190" />
+            <p class="service-menu__text">自然で美しい笑顔のために、口元のトータルケアを行います。白く輝く歯や部屋が気になるなど、見た目と機能性の両方に配慮した治療をご提案します。</p>
+            <a href="cosmetic-dentistry.html" class="btn-1 btn-1--sm">
+              <span class="btn-1__text">もっと詳しく</span>
+              <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="" class="arrow" /></span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- 流れる英字(コンポーネント) -->
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <p class="marquee__text" lang="en">Medical Information</p>
+            <p class="marquee__text" lang="en">Medical Information</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="facility" id="facility">
+        <div class="section-title wrapper">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">施設設備</h2>
+          <p class="section-title__en" lang="en">Clinic Facilities</p>
+        </div>
+
+        <ul class="fadein facility__list wrapper">
+          <li class="facility__item facility-card">
+            <div class="facility-card__img">
+              <img src="img/facility_unit.webp" alt="診療ユニット" />
+            </div>
+            <h3 class="facility-card__title">ユニット</h3>
+            <p class="facility-card__text">リラックスして治療を受けていただける診療環境。患者様ができるだけ快適に治療を受けられるよう、清潔で使いやすい診療ユニットを備えています。診療ごとの清掃・衛生管理にも配慮し、安心してお過ごしいただける環境づくりを心がけています。</p>
+          </li>
+
+          <li class="facility__item facility-card">
+            <div class="facility-card__img">
+              <img src="img/hero_first-visit.webp" alt="待合室" />
+            </div>
+            <h3 class="facility-card__title">待合室</h3>
+            <p class="facility-card__text">満足感のある明るい待合室で、診療までの時間を穏やかにお過ごしいただけます。<br>ご高齢の方から小さなお子様連れのご家族まで、どなたも安心してご利用いただけるよう配慮しています。</p>
+          </li>
+
+          <li class="facility__item facility-card">
+            <div class="facility-card__img">
+              <img src="img/features_3.webp" alt="医院の外観" />
+            </div>
+            <h3 class="facility-card__title">外観</h3>
+            <p class="facility-card__text">西浦和駅を出てすぐ、桜の看板が目印です。<br>JR武蔵野線「西浦和駅」から徒歩0分。<br>桜のマークが入った看板が目印で、駅を出てすぐにお越しいただけます。</p>
+          </li>
+
+          <li class="facility__item facility-card facility-card--item">
+            <div class="facility-card__img">
+              <img src="img/facility_autoclave.webp" alt="オートクレーブ" />
+            </div>
+            <h3 class="facility-card__title">オートクレーブ</h3>
+            <p class="facility-card__text">治療に使用する器具は、高圧蒸気滅菌器(オートクレーブ)を使用して、衛生管理を徹底しています。<br>高温・高圧の蒸気によって器具を滅菌し、患者さまごとに清潔な器具を使用できる環境を整えています。</p>
+          </li>
+
+          <li class="facility__item facility-card facility-card--item">
+            <div class="facility-card__img">
+              <img src="img/facility_scanner.webp" alt="口腔内スキャナー" />
+            </div>
+            <h3 class="facility-card__title">口腔内スキャナー</h3>
+            <p class="facility-card__text">お口の中をデジタルデータで精密に記録。小型のカメラでお口の中をスキャンし、歯や歯並びの状態を立体的なデジタルデータとして記録します。従来の型取りとは異なり、用途によっては印象材を使わずに歯型を取得でき、患者さまの負担軽減にもつながります。</p>
+          </li>
+
+          <li class="facility__item facility-card facility-card--item">
+            <div class="facility-card__img">
+              <img src="img/facility_xray.webp" alt="デンタルレントゲン" />
+            </div>
+            <h3 class="facility-card__title">デンタルレントゲン</h3>
+            <p class="facility-card__text">お口の状態を詳しく確認し、より分かりやすい診療へ。目で見るだけでは確認しにくい歯や骨の状態を、レントゲン画像で詳しく確認します。撮影した画像をお見せしながら、現在のお口の状態や治療内容をできるだけ分かりやすくご説明します。</p>
+          </li>
+
+          <li class="facility__item facility-card facility-card--item">
+            <div class="facility-card__img">
+              <img src="img/facility_vacuum.webp" alt="口腔外バキューム" />
+            </div>
+            <h3 class="facility-card__title">口腔外バキューム</h3>
+            <p class="facility-card__text">治療中に発生する細かな粉塵や唾液の飛沫を、お口の外側で素早く吸い込み、空気中への広がりを抑える装置です。<br>診療室間の空気を清潔に保つ為に、患者様にもスタッフにも安心な環境づくりに努めています。</p>
+          </li>
+
+          <li class="facility__item facility-card facility-card--item">
+            <div class="facility-card__img">
+              <img src="img/facility_scope.webp" alt="嚥下内視鏡" />
+            </div>
+            <h3 class="facility-card__title">嚥下内視鏡</h3>
+            <p class="facility-card__text">鼻から細いカメラを入れ、食べ物や飲み物を飲み込むときののどの動きを直接確認する機器です。<br>主に訪問診療で使用し、「最近むせるようになった」「飲み込みにくくなった」といった方のお口やのどの状態を詳しく確認します。</p>
+          </li>
+        </ul>
+
+        <!-- 足跡(装飾) -->
+        <img src="img/footprints.svg" alt="" aria-hidden="true" class="facility__footprints" />
+      </section>
+
+      <section id="standards" class="standards wrapper">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">施設基準</h2>
+          <p class="section-title__en" lang="en">Facility Standards</p>
+        </div>
+
+        <div class="standards__inner">
+          <p class="standards__lead">「施設基準」とは、診療の体制・設備・衛生管理・研修などについて一定の基準を満たした医療機関が、国（厚生局）に届け出るものです。<br>
+            当院は下記の施設基準を満たした歯科医院として届け出ており、安心して受診いただける体制を整えています。</p>
+
+            <ul class="standards__list">
+
+              <li class="standards__item facility-item">
+                <h3 class="facility-item__title">訪問・在宅診療</h3>
+                <ul class="facility-item__sub-list">
+                  <li>・在宅療養支援歯科診療所（歯援診1）※通院が難しい方への訪問体制・多職種連携などの基準を満たした上位区分</li>
+                  <li>・歯科訪問診療料</li>
+                </ul>
+              </li>
+
+              <li class="standards__item facility-item">
+                <h3 class="facility-item__title">お口の機能を診る検査（食べる力を守る）</h3>
+                <ul class="facility-item__sub-list">
+                  <li>・咀嚼能力検査／咬合圧検査／口腔細菌定量検査／口腔機能に係る実地指導</li>
+                </ul>
+              </li>
+
+              <li class="standards__item facility-item">
+                <h3 class="facility-item__title">感染対策・医療安全</h3>
+                <ul class="facility-item__sub-list">
+                  <li>・歯科外来診療感染対策加算／医療安全対策加算／院内感染防止対策</li>
+                </ul>
+              </li>
+
+              <li class="standards__item facility-item">
+                <h3 class="facility-item__title">かかりつけ機能</h3>
+                <ul class="facility-item__sub-list">
+                  <li>・口腔管理体制強化加算（重症化予防・継続的な口腔管理に取り組む歯科医院）</li>
+                </ul>
+              </li>
+
+              <li class="standards__item facility-item">
+                <h3 class="facility-item__title">デジタル・精密治療</h3>
+                <ul class="facility-item__sub-list">
+                  <li>・光学印象／CAD-CAM冠／補綴物維持管理料</li>
+                </ul>
+              </li>
+
+            </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="fixed-cta" aria-label="診療時間・アクセス・電話">
+      <ul class="fixed-cta__list">
+        <li class="fixed-cta__item">
+          <a href="access.html" class="fixed-cta__link">
+            <img src="img/cta_pin.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">アクセス</span>
+          </a>
+        </li>
+        <li class="fixed-cta__item">
+          <a href="#hours" class="fixed-cta__link">
+            <img src="img/cta_clock.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">診療時間</span>
+          </a>
+        </li>
+        <!-- 電話:SP のみ表示 -->
+        <li class="fixed-cta__item fixed-cta__item--tel">
+          <a href="tel:0488721177" class="fixed-cta__link">
+            <img src="img/fv_tel.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">048-872-1177</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer id="footer" class="footer">
+      <!-- 上部:医院情報 + マップ(空の背景) -->
+      <div class="footer__info">
+
+        <!-- 雲と鳥(装飾) -->
+        <div class="footer__deco" aria-hidden="true">
+          <img src="img/footer_cloud_1.svg" alt="" class="footer__cloud footer__cloud--1">
+          <img src="img/footer_cloud_2.svg" alt="" class="footer__cloud footer__cloud--2">
+          <img src="img/footer_cloud_3.svg" alt="" class="footer__cloud footer__cloud--3">
+          <img src="img/footer_bird_pink.svg" alt="" class="footer__bird footer__bird--pink">
+          <img src="img/bird_green.svg" alt="" class="footer__bird footer__bird--green">
+        </div>
+
+        <div class="footer__info-inner wrapper">
+          <div class="footer__clinic">
+            <p class="footer__clinic-name">さくら駅前歯科</p>
+            <p class="footer__subjects">一般歯科 / 小児歯科 / 矯正歯科 / 口腔外科 / インプラント / 審美歯科 / ホワイトニング / 歯周病治療 / 予防歯科義歯 / 訪問診療</p>
+
+            <address class="footer__address">
+              <p>〒338-0837　埼玉県さいたま市桜区 田島 5-25-2
+                <a href="https://maps.app.goo.gl/Ye9WVMp9tbc9r2Ds6" class="footer__map-link" target="_blank" rel="noopener">
+                  <img src="img/footer-pin.svg" alt="" aria-hidden="true" class="footer__pin">
+                  マップを見る
+                </a>
+              </p>
+              <p class="footer__jr">JR武蔵野線 西浦和駅 徒歩0分</p>
+            </address>
+
+            <p class="footer__tel-note">ご予約・お問い合わせはお電話で、急患随時受付中</p>
+            <a href="tel:0488721177" class="footer__tel">
+              <img src="img/footer_tel.svg" alt="" aria-hidden="true" />
+              <span>048-872-1177</span>
+            </a>
+
+            <div class="footer__card">
+              <p>現金・各種クレジットカードをご利用いただけます。</p>
+              <img src="img/footer_cards.svg" alt="利用可能カード:VISA、Mastercard、JCB、American Express、Diners Club、DISCOVER" />
+            </div>
+          </div>
+
+          <div class="footer__map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3234.1468243686104!2d139.62578082602354!3d35.84540317253453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018ea0ce458110d%3A0x3abce9ec5a9f737c!2z44GV44GP44KJ6aeF5YmN5q2v56eR!5e0!3m2!1sja!2sjp!4v1794986008911!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- 外来診療時間 -->
+      <section class="footer__hours wrapper" id="hours">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">外来診療時間</h2>
+          <p class="section-title__en">Outpatient Hours</p>
+        </div>
+
+        <div class="footer__table-wrap">
+          <table class="hours-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">時間帯</span></th>
+                <th scope="col">月</th><th scope="col">火</th><th scope="col">水</th>
+                <th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="visually-hidden">午前</span></th>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="visually-hidden">午後</span></th>
+                <td>15:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>14:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>15:00-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>14:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>―</td>
+                <td>14:30-<br>17:00<br><small>(最終16:30)</small></td>
+                <td>―</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer__hours-note">
+          外来休診日:月・水曜日(午前休診)金・日曜日(終日休診)<br>
+          ※急患は随時受け付けしております。
+        </p>
+      </section>
+
+      <!-- 流れる英字(コンポーネント) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <p class="marquee__text" lang="en">sakuraekimae dental office</p>
+          <p class="marquee__text" lang="en">sakuraekimae dental office</p>
+        </div>
+      </div>
+
+      <!-- 写真 + フッターナビ -->
+      <div class="wrapper">
+        <div class="footer__nav-area">
+          
+          <div class="footer__photo">
+            <img src="img/footer_clinic.webp" alt="さくら駅前歯科の外観" />
+          </div>
+
+          <div class="footer__nav-box">
+            <p class="footer__notice">訪問歯科は、日曜日以外毎日行っています</p>
+
+            <nav class="footer__nav" aria-label="フッターナビゲーション">
+              <ul class="footer__nav-list">
+                <li><a href="news.html">お知らせ</a></li>
+                <li><a href="first-visit.html">初めての方へ</a></li>
+                <li><a href="services.html">診療案内</a></li>
+                <li><a href="doctors.html">医師・スタッフ紹介</a></li>
+                <li><a href="home-visit.html">訪問歯科</a></li>
+                <li><a href="for-care-managers.html">ケアマネ・施設の方へ</a></li>
+                <li><a href="blog.html">ブログ</a></li>
+                <li><a href="fees.html">料金表</a></li>
+                <li><a href="index.html#faq">よくある質問</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </nav>
+
+            <a href="index.html" class="footer__logo">
+              <img src="img/logo_large.svg" alt="医療法人社団雷鳥会 さくら駅前歯科" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__copy"><small>Copyright (C) さくら駅前歯科 All Rights Reserved.</small></p>
+    </footer>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="js/main.js"></script>
+
+  </body>
+
+</html>

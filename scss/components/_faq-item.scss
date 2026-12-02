@@ -1,0 +1,54 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+.faq-item {
+  // 青い質問バー
+  &__question {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 40px;
+    color: $color-white;
+    list-style: none;
+    cursor: pointer;
+    background-color: $color-blue_3;
+    border-radius: 20px;
+
+    // Safari / Chrome の標準の三角を消す(summary に付ける)
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__q {
+    font-size: $fs-md;
+    font-weight: $fw-bold;
+  }
+
+  // 右端の「v」
+  &__icon {
+    position: absolute;
+    top: 50%;
+    right: 28px;
+    width: 10px;
+    height: 10px;
+    border-right: 1px solid $color-white;
+    border-bottom: 1px solid $color-white;
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+
+  // 開いたら「^」向きに回転(JS の is-open と連動)
+  &.is-open &__icon {
+    transform: translateY(-30%) rotate(-135deg);
+  }
+
+  // ベージュの回答
+  &__answer {
+    margin-top: 10px;
+    padding: 20px 40px;
+    background-color: $color-beige;
+    border-radius: 20px;
+  }
+}

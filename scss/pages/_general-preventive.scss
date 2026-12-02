@@ -1,0 +1,152 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+#general-preventive {
+  position: relative;
+  margin-bottom: $section-space-120;
+
+  .general {
+    padding-block: $section-space-120;
+
+    &__lead {
+      margin-bottom: 8rem;
+    }
+
+    .treat {
+      margin-bottom: 10rem;
+
+      @include mx.sp {
+        margin-bottom: 8rem;
+      }
+
+      // 青い帯
+      &__heading {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+        font-size: 3.2rem;
+        font-weight: $fw-bold;
+        color: $color-white;
+        background-color: $color-blue_3;
+        border-radius: 1rem;
+        padding: 1.2rem 2.4rem;
+        margin: 0 0 4rem;
+      }
+
+      &__icon {
+        width: 4.2rem;
+        height: auto;
+      }
+
+      // 本文 + 写真
+      &__inner {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6rem;
+      }
+
+      &__body {
+        position: relative;
+        flex: 1;
+      }
+
+      &__voice {
+        margin: 0 0 2.4rem;
+      }
+
+      &__text {
+        position: relative; // 透かし文字より前に
+        z-index: 1;
+        margin: 0;
+
+        &--wide {
+          margin-top: 2rem;
+        }
+      }
+
+      // 透かし英字(本文の下に重なる)
+      &__bg-text {
+        position: absolute;
+        left: 0;
+        bottom: -8rem;
+        font-family: $ff-Helvetica;
+        font-size: 9.2rem;
+        font-weight: $fw-bold;
+        line-height: 1;
+        white-space: nowrap;
+        color: $color-beige;
+        pointer-events: none;
+        z-index: 0;
+        margin: 0;
+
+        @include mx.tb {
+          font-size: 7rem;
+          bottom: -2rem;
+        }
+
+        @include mx.sp {
+          font-size: 5rem;
+        }
+      }
+
+      &__img {
+        flex: 0 0 38%;
+
+        img {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: $border-radius_20;
+        }
+      }
+
+      // 入れ歯:ボタンと補足
+      &__btn {
+        display: flex;
+        width: fit-content;
+        margin: 5rem auto 0;
+      }
+
+      &__sub {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: $fs-md;
+        font-weight: $fw-bold;
+        margin: 4rem 0 0;
+
+        &::before {
+          content: "";
+          width: 2rem;
+          height: 2rem;
+          background-color: $color-blue_3;
+          border-radius: 50%;
+        }
+      }
+
+      @include mx.tb {
+        &__inner {
+          flex-direction: column;
+          gap: 4rem;
+        }
+
+        &__img {
+          flex: none;
+          width: 100%;
+        }
+      }
+    }
+
+    // 足跡(中央下)
+    &__footprints {
+      width: 70px;
+      height: auto;
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+  }
+}

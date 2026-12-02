@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.3 89.94">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-2 {
+        fill: #231815;
+        stroke-linejoin: round;
+        stroke-width: 4px;
+      }
+
+      .cls-2, .cls-3 {
+        stroke: #231815;
+        stroke-linecap: round;
+      }
+
+      .cls-3 {
+        fill: none;
+        stroke-miterlimit: 10;
+        stroke-width: 3px;
+      }
+    </style>
+  </defs>
+  <g id="icon">
+    <g>
+      <rect class="cls-2" x="2" y="2" width="107.3" height="85.94"/>
+      <g>
+        <path class="cls-1" d="M55.65,56.07c4.72,0,5,11.87,5,11.87.35,7.32,7.45,5.51,7.45,5.51,5.7-1.31,7.98-10.59,7.98-10.59l7.56-24.04c4.18-16.86-9.5-21.57-9.5-21.57,0,0-3.83-1.8-9.18-.48,0,0-6.73,1.86-9.31,1.78-2.57.08-9.31-1.78-9.31-1.78-5.35-1.32-9.18.48-9.18.48,0,0-13.68,4.71-9.5,21.57l7.56,24.04s2.28,9.29,7.98,10.59c0,0,7.1,1.81,7.45-5.51,0,0,.28-11.87,5-11.87Z"/>
+        <path class="cls-3" d="M52.5,24.41c2.07.5,4.23.5,6.3,0"/>
+      </g>
+      <g>
+        <g>
+          <rect class="cls-1" x="5.44" y="7.66" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="5.44" y="24.24" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="5.44" y="40.82" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="5.44" y="57.4" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="5.44" y="73.98" width="9.36" height="8.3"/>
+        </g>
+        <g>
+          <rect class="cls-1" x="96.5" y="7.66" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="96.5" y="24.24" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="96.5" y="40.82" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="96.5" y="57.4" width="9.36" height="8.3"/>
+          <rect class="cls-1" x="96.5" y="73.98" width="9.36" height="8.3"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

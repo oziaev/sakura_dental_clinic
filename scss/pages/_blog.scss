@@ -2,270 +2,149 @@
 @use "../base/base" as *;
 
 #blog {
-  .fv {
-    position: relative;
-    background: url(img/fv-img.png);
-    background-position: center;
-    background-size: cover;
-    padding: 100px 15px;
+  .blog-list {
+    padding-block: $section-space-120;
 
-    .section-title {
-      color: $color-white;
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4.8rem 3rem;
 
-      span {
-        color: $color-white;
+      @include mx.tb {
+        grid-template-columns: repeat(2, 1fr);
       }
-    }
 
-    .fv-bg {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      z-index: 1;
-    }
+      @include mx.sp {
+        grid-template-columns: 1fr;
+      }
 
-    .hanabira {
-      position: absolute;
-    }
-
-    .hanabira-1 {
-      width: 80px;
-      height: 80px;
-      left: 50px;
-      bottom: 10px;
-      z-index: 4;
-    }
-
-    .hanabira-2 {
-      width: 57px;
-      height: 57px;
-      left: 80px;
-      bottom: 5px;
-      transform: rotate(15deg);
-      z-index: 3;
-    }
-
-    .hanabira-3 {
-      width: 66px;
-      height: 66px;
-      right: 30px;
-      bottom: 30px;
-      transform: rotate(150deg);
-      z-index: 2;
-    }
-  }
-
-  //
-  .blog {
-    position: relative;
-    background: #fdf4f1;
-    padding-block: 60px;
-
-    &__category-nav {
-      font-family: "Hina Mincho", serif;
-      margin-bottom: 48px;
-
-      .list {
+      .blog-card {
+        height: 100%;
         display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 11px;
+        flex-direction: column;
+        text-decoration: none;
+        background-color: $color-blue_2;
+        border-radius: $border-radius_20;
+        transition: background-color 0.3s ease;
+        padding: 26px;
 
-        @include mx.sp-370 {
-          gap: 8px;
-        }
+        &__img {
+          display: block;
+          overflow: hidden;
+          aspect-ratio: 360 / 228;
+          background-color: $color-white; // 画像がない仮の間は白い枠
+          border-radius: $border-radius_20;
 
-        .item {
-          color: $color-black;
-          border: 0.5px solid $color-black;
-          border-radius: 11px;
-          transition: all 0.3s;
-          
-          @include mx.sp-370 {
-            padding: 8px 10px;
-          }
-          
-          &.is-active {
-            color: $color-white;
-            border: 0.5px solid $color-deep-pink;
-            background: $color-deep-pink;
-          }
-          
-          &:hover {
-            background-color: $color-deep-pink;
-            color: $color-white;
-            border: .5px solid $color-deep-pink;
-          }
-          
-          a {
+          img {
+            display: block;
             width: 100%;
             height: 100%;
-            padding: 8px 16px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
           }
         }
-      }
-    }
 
-    &__posts {
-      .post {
-        background: $color-white;
-        border-radius: 10px;
-        margin-bottom: 20px;
+        &__title {
+          font-weight: $fw-base;
+          display: -webkit-box;
+          overflow: hidden;
+          line-clamp: 2;
+          -webkit-line-clamp: 2; // 2行で省略
+          -webkit-box-orient: vertical;
+          margin-top: 24px;
+        }
 
-        &__link {
-          width: 100%;
-          height: 100%;
-          padding: 20px;
+        // カテゴリーと日付(カードの下端に揃える)
+        &__meta {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 40px;
+        }
 
-          .img {
-            border-radius: 10px;
-            margin-bottom: 20px;
-          }
+        &__category {
+          background-color: $color-white;
+          border-radius: 10px;
+          padding: 5px 10px;
+        }
 
-          .flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        @media (hover: hover) {
+          &:hover {
+            background-color: $color-pink;
 
-            &__left {
-              flex: 1;
-              font-family: "Hina Mincho", serif;
-
-              .title {
-                font-size: 2.2rem;
-                font-weight: $fw-base;
-                display: flex;
-                justify-content: left;
-                align-items: center;
-
-                .sakura {
-                  width: 29px;
-                  margin-right: 8px;
-                }
-              }
-
-              .category {
-                text-align: left;
-                color: #909090;
-                font-size: 1.4rem;
-              }
-            }
-
-            &__right {
-              width: 29px;
-
-              .arrow {
-                width: 100%;
-              }
+            .blog-card__img img {
+              transform: scale(1.05);
             }
           }
         }
-      }
-    }
-
-    .pagination {
-      margin: 60px auto;
-      text-align: center;
-
-      .nav-links {
-        display: flex;
-        justify-content: center;
-        gap: 7px;
-      }
-
-      .page-numbers {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 40px;
-        height: 26px;
-        border-radius: 8px;
-        border: 1px solid $color-black;
-        background: $color-white;
-        color: $color-black;
-        text-decoration: none;
-        font-family: "Hina Mincho", serif;
-        font-size: 1.2rem;
-        transition: all 0.3s ease;
-
-        &.current {
-          background: $color-deep-pink;
-          border-color: $color-deep-pink;
-          color: $color-white;
-        }
-
-        &:hover:not(.current) {
-          background: rgba($color-deep-pink, 0.1);
-          border-color: $color-deep-pink;
-          color: $color-deep-pink;
-        }
-      }
-
-      .next, .prev {
-        display: none;
-      }
-    }
-
-    &__bg {
-      width: 100%;
-      position: absolute;
-      left: 0;
-      bottom: -10px;
-
-      @include mx.sp-370 {
-        bottom: -35px;
       }
     }
   }
 
-    .contact {
-        color: $color-white;
-        text-align: left;
-        background-color: $color-white;
-        padding-block: 64px;
-        position: relative;
+  // ===== ページネーション =====
+  .pagination {
+    margin-top: 8rem;
 
-        .wrapper {
-            .flex {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                cursor: pointer;
-                background: url(img/contact-bg.png);
-                background-position: center;
-                background-size: cover;
-                border-radius: 20px;
-                padding: 30px;
-
-                .left {
-                    .contact-title {
-                        font-size: 2.8rem;
-                        font-weight: $fw-base;
-                        margin-bottom: 8px;
-                    }
-
-                    .contact-text {
-                        font-size: $fs-small;
-                        font-weight: $fw-base;
-                    }
-                }
-
-                .right {
-                    .arrow {
-                        width: 50px;
-                        height: 50px;
-                    }
-                }
-            }
-        }
-
-        .before-footer-deco {
-            width: 150px;
-            position: absolute;
-            right: 0;
-            bottom: -20%;
-            overflow-x: hidden;
-        }
+    &__list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
     }
 
+    // 丸い番号
+    &__link {
+      width: 4rem;
+      height: 4rem;
+      display: grid;
+      place-items: center;
+      font-weight: $fw-bold;
+      color: $color-white;
+      background-color: $color-blue_3;
+      border-radius: 50%;
+      transition: opacity 0.3s ease;
+
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.7;
+        }
+      }
+
+      // 現在のページ:濃い色にして区別
+      &.is-current {
+        color: $color-blue_3;
+        background-color: $color-white;
+        border: 2px solid $color-blue_3;
+      }
+
+      // 矢印(前・次)
+      &--prev::before,
+      &--next::before {
+        content: "";
+        width: 0.8rem;
+        height: 0.8rem;
+        border-top: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+      }
+      &--prev::before {
+        transform: translateX(0.2rem) rotate(-135deg);
+      }
+      &--next::before {
+        transform: translateX(-0.2rem) rotate(45deg);
+      }
+    }
+
+    &__dots {
+      letter-spacing: 0.1em;
+    }
+  }
 }

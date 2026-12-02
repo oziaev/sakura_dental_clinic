@@ -1,394 +1,771 @@
 <!doctype html>
 <html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO(WP化): title と description をページごとに自動出力する設定をする
+    <title><?php wp_title('|', true, 'right'); bloginfo('name'); ?></title>
+    ・functions.php に add_theme_support('title-tag');
+    ・description は SEO プラグイン or ACF で固定ページごとに管理 -->
+    <title>医療法人社団雷鳥会｜さくら駅前歯科</title>
+    <meta
+      name="description"
+      content="地域に根ざした、やさしい歯科医療を。外来から訪問歯科まで、通院が難しくなっても、お口の健康を生涯支えます。" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>
-    一般社団法人
-    心晴塾｜知多半島を桜の半島へ。地域活性化・環境・教育プロジェクト
-  </title>
-  <meta name="description"
-    content="一般社団法人 心晴塾は、知多半島に10年で1万本の桜を植樹し、観光資源の創出、地域経済の活性化、次世代教育を推進しています。桜オーナー制度やeスポーツを通じた多世代交流など、持続可能な地域づくりを共創するパートナー・スポンサーを募集中です。" />
+    <!-- Googleフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet" />
 
-  <!-- Googleフォント -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Hina+Mincho&family=Noto+Sans+JP:wght@100..900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Sassy+Frass&family=Vujahday+Script&display=swap"
-    rel="stylesheet" />
+    <!-- slick -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.css" />
 
-  <!-- css -->
-  <link rel="stylesheet" href="main.css" />
-</head>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-<body>
-  <aside class="side-menu">
-    <div class="side-menu__inner">
-      <nav class="side-menu__nav">
-        <ul class="side-menu__list">
-          <li class="is-active">
-            <a href="index.html">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              トップ
-            </a>
-          </li>
-          <li>
-            <a href="service.html">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              事業内容
-            </a>
-          </li>
-          <li>
-            <a href="about.html">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              私たちについて
-            </a>
-          </li>
-          <li>
-            <a href="blog.html">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              最新情報
-            </a>
-          </li>
-          <li>
-            <a href="sponsor.html">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              スポンサー
-            </a>
-          </li>
-          <li>
-            <a href="contact.html">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              お問い合わせ
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <nav class="side-menu__sub">
-        <ul class="side-menu__list">
-          <li>
-            <a href="#" target="_blank">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              Youtube
-            </a>
-          </li>
-          <li>
-            <a href="#" target="_blank">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              Instagram
-            </a>
-          </li>
-          <li>
-            <a href="#" target="_blank">
-              <img src="img/header-deco.png" alt="" class="sakura-icon">
-              Tiktok
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </aside>
-
-  <div class="petals">
-    <!-- 画面左 -->
-    <div class="petal" style="left: 5%; animation-duration: 13s;  animation-delay: 0s;   width: 30px; height: 30px;">
-    </div>
-    <div class="petal" style="left: 10%; animation-duration: 13s;  animation-delay: 6s;   width: 50px; height: 50px;">
-    </div>
-    <div class="petal" style="left: 25%; animation-duration: 13s;  animation-delay: 2.5s;   width: 36px; height: 36px;">
-    </div>
-    <div class="petal" style="left: 20%; animation-duration: 13s;  animation-delay: 10s;   width: 40px; height: 40px;">
-    </div>
-    <!-- 画面右 -->
-    <div class="petal" style="left: 70%; animation-duration: 13s;  animation-delay: 6s;   width: 32px; height: 32px;">
-    </div>
-    <div class="petal" style="left: 82%; animation-duration: 13s; animation-delay: 1s; width: 40px; height: 40px;">
-    </div>
-    <div class="petal" style="left: 94%;  animation-duration: 13s; animation-delay: 10s; width: 34px; height: 34px;">
-    </div>
-  </div>
-
-  <div class="body"> <!-- .body 430px固定 -->
-    <div class="body__inner"> <!-- inner スクロール部分 -->
-
-      <header>
-        <div class="hamburger_toggle">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+  <body>
+    <header class="header" id="header">
       
-        <nav class="hamburger-menu">
-          <div class="hamburger-menu__inner">
-            <ul class="hamburger-menu__list">
-              <li class="is-active"><a href="index.html"><img src="img/header-deco.png" alt="" class="sakura-icon">トップ</a></li>
-              <li><a href="service.html"><img src="img/header-deco.png" alt="" class="sakura-icon">事業内容</a></li>
-              <li><a href="about.html"><img src="img/header-deco.png" alt="" class="sakura-icon">私たちについて</a></li>
-              <li><a href="blog.html"><img src="img/header-deco.png" alt="" class="sakura-icon">最新情報</a></li>
-              <li><a href="sponsor.html"><img src="img/header-deco.png" alt="" class="sakura-icon">スポンサー</a></li>
-              <li><a href="contact.html"><img src="img/header-deco.png" alt="" class="sakura-icon">お問い合わせ</a></li>
+      <div class="header__inner">
+        
+        <a href="index.html" class="header__logo">
+          <img src="img/logo_small.svg" alt="" aria-hidden="true"/>
+        </a>
+        
+        <!-- 開閉する領域(PC では今まで通りの横並び) -->
+        <div class="header__menu" id="header-menu">
+
+          <nav class="header__nav">
+            <ul class="header__list">
+              <li><a href="news.html">お知らせ</a></li>
+              <li><a href="first-visit.html">初めての方へ</a></li>
+              <li><a href="services.html">診療案内</a></li>
+              <li><a href="doctors.html">医師・スタッフ紹介</a></li>
+              <li><a href="home-visit.html">訪問歯科</a></li>
+              <li><a href="blog.html">ブログ</a></li>
+              <li><a href="fees.html">料金表</a></li>
+              <li><a href="index.html#faq">よくある質問</a></li>
             </ul>
-            <div class="hamburger-menu__sub">
-              <ul>
-                <li><a href="#">Youtube</a></li>
-                <li><a href="#">Instagram</a></li>
-                <li><a href="#">Tiktok</a></li>
-              </ul>
-            </div>
+          </nav>
+          
+          <a href="tel:0488721177" class="header__tel">
+            <img src="img/fv_tel.svg" alt="" aria-hidden="true" />
+            <span>048-872-1177</span>
+          </a>
+
+        </div>
+        <!-- ハンバーガーボタン(tb 以下で表示) -->
+        <button type="button" class="header__toggle" aria-expanded="false" aria-controls="header-menu">
+          <span class="header__toggle-bar" aria-hidden="true"></span>
+          <span class="header__toggle-bar" aria-hidden="true"></span>
+          <span class="header__toggle-label" aria-hidden="true">menu</span>
+        </button>
+
+      </div>
+    </header>
+    
+    <main id="top">
+      
+      <div class="fv">
+        
+        <p class="fv__station">JR武蔵野線 西浦和駅 徒歩0分</p>
+        <h1 class="fv__logo">
+          <a href="index.html" class="fv__logo-link">
+            <img src="img/logo_large.svg" alt="医療法人社団雷鳥会 さくら駅前歯科" class="fv__logo-img fv__logo-img--large" />
+          </a>
+        </h1>
+
+        <div class="fv__inner wrapper">
+          <p class="fv__title">地域に根ざした、<br />やさしい歯科医療を。</p>
+          <p class="fv__lead">外来から訪問歯科まで。</p>
+          <p class="fv__lead">通院が難しくなっても、お口の健康を生涯支えます。</p>
+
+          <!-- 家と車のイラスト(装飾) -->
+          <img src="img/fv-car.svg" alt="" aria-hidden="true" class="fv__illust fv__illust--car" />
+          <img src="img/fv-house.svg" alt="" aria-hidden="true" class="fv__illust fv__illust--house" />
+
+          <!-- 右の大きい写真スライド -->
+          <div class="fv__slider">
+            <div class="fv__slide"><img src="img/fv_main_1.webp" alt="さくら駅前歯科のスタッフ"></div>
+            <div class="fv__slide"><img src="img/fv_main_2.webp" alt="院内の様子"></div>
+            <div class="fv__slide"><img src="img/fv_main_3.webp" alt="診療の様子"></div>
           </div>
-        </nav>
-      </header>
 
-      <main id="top">
-        <section id="fv">
-          <img src="img/top-fv.png" alt="fv" class="fv-bg">
-        </section>
+          <!-- 左下の小さい写真 fv_2 -->
+          <div class="fv__sub-img fv__sub-img--left">
+            <img src="img/fv_2.webp" alt="診療の様子">
+          </div>
 
-        <section id="service" class="wrapper">
-          <span class="section-title-span">SERVICE</span>
-          <h2 class="section-title">事業内容</h2>
-          <p class="text">地域を彩る、未来をつなぐ。<br>桜の植樹から始まる３つの事業</p>
+          <!-- 右下の院内写真 fv-3 -->
+          <div class="fv__sub-img fv__sub-img--right">
+            <img src="img/fv_3.webp" alt="院内の診療室">
+          </div>
 
-          <ul class="service-list">
-            <li class="item service1">
-              <a href="service.html#sakura"><img src="img/top-service1.png" alt="service1"></a>
-            </li>
-            <li class="item service2">
-              <a href="service.html#esports"><img src="img/top-service2.png" alt="service2"></a>
-            </li>
-            <li class="item service3">
-              <a href="service.html#movie"><img src="img/top-service3.png" alt="service3"></a>
-            </li>
-          </ul>
-        </section>
+          <!-- 鳥の足跡 -->
+          <img src="img/footprints.svg" alt="" aria-hidden="true" class="fv__footprints">
 
-        <img src="img/top-divider1.png" alt="divider">
+          <!-- とり -->
+          <div class="fv__birds" aria-hidden="true">
+            <img src="img/bird_pink.svg" alt="" class="fv__bird fv__bird--pink">
+            <img src="img/bird_blue.svg" alt="" class="fv__bird fv__bird--blue">
+            <img src="img/bird_green.svg" alt="" class="fv__bird fv__bird--green">
+          </div>
 
-        <div class="cta">
-          <p class="cta__title">さくらオーナーになる</p>
-          <p class="cta__text">一本の桜の木があなたの名前とともに育つ</p>
-          <div class="cta__btn">
-            <a href="#" class="btn">
-              <img src="img/haanbira-3.png" alt="花びら">
-              参加する
+        </div>
+      </div>
+
+      <section class="news wrapper">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="さくら" />
+          <h2 class="section-title__heading">お知らせ</h2>
+          <p class="section-title__en">News</p>
+        </div>
+
+        <!-- todoレスポンシブ -->
+        <ul class="news__list container">
+          <!-- WP化するときは、この li が1記事分のループ範囲 -->
+          <li class="news__item">
+            <a href="#" class="news-card">
+              <time class="news-card__date" datetime="2026-11-01">2026.11.01</time>
+              <span class="news-card__category">お知らせ</span>
+              <span class="news-card__title">テキストテキストテキストテキストテキストテキスト</span>
             </a>
-            <a href="#" class="btn">
-              <img src="img/haanbira-3.png" alt="花びら">
-              詳しく見る
+          </li>
+          
+          <li class="news__item">
+            <a href="#" class="news-card">
+              <time class="news-card__date" datetime="2026-11-01">2026.11.01</time>
+              <span class="news-card__category">お知らせ</span>
+              <span class="news-card__title">テキストテキストテキストテキストテキストテキスト</span>
+            </a>
+          </li>
+
+          <li class="news__item">
+            <a href="#" class="news-card">
+              <time class="news-card__date" datetime="2026-11-01">2026.11.01</time>
+              <span class="news-card__category">お知らせ</span>
+              <span class="news-card__title">テキストテキストテキストテキストテキストテキスト</span>
+            </a>
+          </li>
+
+        </ul>
+      </section>
+
+      <section class="message wrapper">
+        <p class="message__bg-text bg-text">Message</p>
+
+        <div class="message__inner">
+          <div class="message__img fadein">
+            <img
+              src="img/top_message.webp"
+              alt="さくら駅前歯科のスタッフ集合写真" />
+          </div>
+
+          <div class="message__body">
+            <p class="message__text">
+              私たちは「歯を治すこと」だけではなく、「食べる喜び」「話す楽しさ」「笑顔で過ごす毎日」を支えることが歯科医療の役割だと考えています。<br /><br />
+              外来診療はもちろん、通院が難しい方への訪問歯科診療にも力を入れ、地域の皆様のお口の健康を生涯にわたって支えてまいります。<br /><br />
+              患者様とご家族に寄り添い、「ここに相談してよかった」と思っていただける歯科医院を目指しています。
+            </p>
+            <a href="first-visit.html" class="message__btn btn-1">
+              <span class="btn-1__text">はじめての方へ</span>
+              <span class="btn-1__icon" aria-hidden="true"
+                ><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"
+              /></span>
             </a>
           </div>
         </div>
+      </section>
 
-        <img src="img/top-divider2.png" alt="">
+      <section id="information" class="information">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="さくら" />
+          <h2 class="section-title__heading">診療案内</h2>
+          <p class="section-title__en">Medical Information</p>
+        </div>
 
-        <section id="about">
-          <span class="section-title-span">ABOUT</span>
-          <h2 class="section-title">私たちの想い</h2>
-          <p class="text">知多半島を塗り替える「意志」と「挑戦」</p>
+        <ul class="information__list fadein wrapper">
+          <li class="information__item">
+            <a href="home-visit.html" class="service-card">
+              <span class="service-card__icon">
+                <img src="img/home-visit_icon.svg" alt="訪問歯科アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">訪問歯科</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
 
-          <ul>
-            <li>
-              <img src="img/top-list1.png" alt="top-list1" class="img-left">
-              <div class="box-title wrapper">
-                <div class="hanabira">
-                  <span class="sub">信念｜Philosophy</span>
-                  <span class="num">01</span>
-                </div>
-                <h2 class="box-title__main">何を目指し、どう変えるのか</h2>
-              </div>
-              <div class="button wrapper">
-                <a href="about.html#mission" class="btn-simple">詳しく見る ></a>
-              </div>
-            </li>
+          <li class="information__item">
+            <!-- todo -->
+            <a href="general-preventive.html" class="service-card">
+              <span class="service-card__icon">
+                <img
+                  src="img/cavity-treatment_icon.svg"
+                  alt="虫歯治療アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">虫歯治療</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
 
-            <li>
-              <img src="img/top-list2.png" alt="top-list1" class="img-right">
-              <div class="box-title wrapper">
-                <div class="hanabira">
-                  <span class="sub">未来｜Vision</span>
-                  <span class="num">02</span>
-                </div>
-                <h2 class="box-title__main">知床半島を<br>世界に誇れる「桜の半島」へ。</h2>
-              </div>
-              <div class="button wrapper">
-                <a href="about.html#vision" class="btn-simple">詳しく見る ></a>
-              </div>
-            </li>
+          <li class="information__item">
+            <!-- todo -->
+            <a href="general-preventive.html" class="service-card">
+              <span class="service-card__icon">
+                <img
+                  src="img/periodontal-treatment_icon.svg"
+                  alt="歯周病治療アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">歯周病治療</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
 
-            <li>
-              <img src="img/top-list3.png" alt="top-list1" class="img-left">
-              <div class="box-title wrapper">
-                <div class="hanabira">
-                  <span class="sub">約束｜Promise</span>
-                  <span class="num">03</span>
-                </div>
-                <h2 class="box-title__main">私たちが約束すること</h2>
-              </div>
-              <div class="button wrapper">
-                <a href="about.html#value" class="btn-simple">詳しく見る ></a>
-              </div>
-            </li>
-          </ul>
-        </section>
+          <li class="information__item">
+            <!-- todo -->
+            <a href="general-preventive.html" class="service-card">
+              <span class="service-card__icon">
+                <img
+                  src="img/preventive-dentistry_icon.svg"
+                  alt="予防歯科アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">予防歯科</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
 
-        <img src="img/top-divider3.png" alt="divider">
+          <li class="information__item">
+            <!-- todo -->
+            <a href="general-preventive.html" class="service-card">
+              <span class="service-card__icon">
+                <img src="img/dentures_icon.svg" alt="入れ歯アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">入れ歯</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
 
-        <section id="cta" class="wrapper">
-          <div class="sponsor">
-            <p>多くの企業や団体が私たちの活動を支援しています</p>
-            <img src="img/top-logos.png" alt="">
-          </div>
-          <div class="cta-box">
-            <p class="cta__title">あなたの街を変える</p>
-            <p class="cta__text">一本の桜の木があなたの名前とともに育つ</p>
-            <div class="cta__btn">
-              <a href="sponsor.html" class="btn">
-                <img src="img/haanbira-3.png" alt="花びら">
-                参加する
+          <li class="information__item">
+            <a href="pediatric-dentistry.html" class="service-card">
+              <span class="service-card__icon">
+                <img
+                  src="img/pediatric-dentistry_icon.svg"
+                  alt="小児歯科アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">小児歯科</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
+
+          <li class="information__item">
+            <!-- todo -->
+            <a href="cosmetic-dentistry.html" class="service-card">
+              <span class="service-card__icon">
+                <img
+                  src="img/cosmetic-dentistry_icon.svg"
+                  alt="審美歯科アイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">審美歯科</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
+
+          <li class="information__item">
+            <!-- todo -->
+            <a href="cosmetic-dentistry.html" class="service-card">
+              <span class="service-card__icon">
+                <img
+                  src="img/whitening_icon.svg"
+                  alt="ホワイトニングアイコン" />
+              </span>
+              <span class="service-card__label">
+                <span class="service-card__text">ホワイトニング</span>
+                <span class="service-card__arrow" aria-hidden="true">
+                  <img src="img/btn-1_arrow.svg" alt="" />
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <a href="services.html" class="information__btn btn-1">
+          <span class="btn-1__text">診療案内へ</span>
+          <span class="btn-1__icon" aria-hidden="true"
+            ><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"
+          /></span>
+        </a>
+      </section>
+
+      <section class="features">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="さくら" />
+          <h2 class="section-title__heading">当院の3つの特長</h2>
+          <p class="section-title__en">Features</p>
+        </div>
+
+        <ul class="features__list wrapper">
+          <li class="features__item feature-card fadein">
+            <div class="feature-card__body">
+              <p class="feature-card__num" lang="en" aria-hidden="true">
+                <span class="feature-card__num-label">Features</span>
+                <span class="feature-card__num-digit">01</span>
+              </p>
+              <h3 class="feature-card__title">訪問歯科診療に注力しています</h3>
+              <p class="feature-card__text">
+                通院が難しい方のご自宅・施設へ、歯科医師がお伺いします。<br />
+                地域の在宅歯科を支える体制を整えています。
+              </p>
+              <a href="home-visit.html" class="features__btn btn-1">
+                <span class="btn-1__text">訪問歯科へ</span>
+                <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"></span>
               </a>
-              <a href="service.html" class="btn">
-                <img src="img/haanbira-3.png" alt="花びら">
-                詳しく見る
+            </div>
+            <div class="feature-card__img">
+              <img src="img/features_1.webp" alt="訪問歯科の車の前に立つ歯科医師とスタッフ"/>
+            </div>
+          </li>
+          
+          <li class="features__item feature-card feature-card--reverse fadein">
+            <div class="feature-card__body">
+              <p class="feature-card__num" lang="en" aria-hidden="true">
+                <span class="feature-card__num-label">Features</span>
+                <span class="feature-card__num-digit">02</span>
+              </p>
+              <h3 class="feature-card__title">「歯」ではなく「その人の生活」を診ます</h3>
+              <p class="feature-card__text">
+                目の前の症状だけでなく、患者様の暮らしや想いに目を向け、納得いただいてから治療を進めます。
+              </p>
+            </div>
+            <div class="feature-card__img">
+              <img src="img/features_2.webp" alt="訪問歯科の車の前に立つ歯科医師とスタッフ"/>
+            </div>
+          </li>
+          
+          <li class="features__item feature-card fadein">
+            <div class="feature-card__body">
+              <p class="feature-card__num" lang="en" aria-hidden="true">
+                <span class="feature-card__num-label">Features</span>
+                <span class="feature-card__num-digit">03</span>
+              </p>
+              <h3 class="feature-card__title">通いやすさにこだわっています</h3>
+              <p class="feature-card__text">
+                西浦和駅から徒歩0分。土曜も診療。<br />
+                スタッフ一同で、お子様からご高齢の方まで安心の体制でお迎えします
+              </p>
+              <a href="access.html" class="features__btn btn-1">
+                <span class="btn-1__text">アクセスへ</span>
+                <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"></span>
               </a>
             </div>
-          </div>
-        </section>
-        <img src="img/top-divider4.png" alt="">
-
-        <section id="news" class="wrapper">
-          <span class="section-title-span">NEWS & BLOG </span>
-          <h2 class="section-title">最新の活動</h2>
-          <p class="text">植樹、イベント、教育の現場から</p>
-
-          <div class="news-container">
-            <div class="news-list">
-              <article class="news-item">
-                <a href="#" class="news-link">
-                  <div class="news-content">
-                    <div class="news-header">
-                      <span class="sakura-icon"></span>
-                      <h3 class="news-title">春の桜植樹イベント開催</h3>
-                    </div>
-                    <p class="news-category">#桜プロジェクト</p>
-                  </div>
-                  <div class="arrow-icon"></div>
-                </a>
-              </article>
-
-              <article class="news-item">
-                <a href="#" class="news-link">
-                  <div class="news-content">
-                    <div class="news-header">
-                      <span class="sakura-icon"></span>
-                      <h3 class="news-title">春の桜植樹イベント開催</h3>
-                    </div>
-                    <p class="news-category">#桜プロジェクト</p>
-                  </div>
-                  <div class="arrow-icon"></div>
-                </a>
-              </article>
-
-              <article class="news-item">
-                <a href="#" class="news-link">
-                  <div class="news-content">
-                    <div class="news-header">
-                      <span class="sakura-icon"></span>
-                      <h3 class="news-title">春の桜植樹イベント開催</h3>
-                    </div>
-                    <p class="news-category">#桜プロジェクト</p>
-                  </div>
-                  <div class="arrow-icon"></div>
-                </a>
-              </article>
-
-              <article class="news-item">
-                <a href="#" class="news-link">
-                  <div class="news-content">
-                    <div class="news-header">
-                      <span class="sakura-icon"></span>
-                      <h3 class="news-title">春の桜植樹イベント開催</h3>
-                    </div>
-                    <p class="news-category">#桜プロジェクト</p>
-                  </div>
-                  <div class="arrow-icon"></div>
-                </a>
-              </article>
+            <div class="feature-card__img">
+              <img src="img/features_3.webp" alt="訪問歯科の車の前に立つ歯科医師とスタッフ"/>
             </div>
+          </li>
+        </ul>
+
+        <div class="features__birds" aria-hidden="true">
+          <img src="img/bird_pink.svg" alt="" class="features__bird features__bird--pink">
+          <img src="img/bird_blue.svg" alt="" class="features__bird features__bird--blue">
+          <img src="img/bird_green.svg" alt="" class="features__bird features__bird--green">
+        </div>
+      </section>
+
+      <section class="greeting">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="さくら" />
+          <h2 class="section-title__heading">ごあいさつ</h2>
+          <p class="section-title__en">Greeting</p>
+        </div>
+
+        <p class="greeting__bg-text bg-text" lang="en" aria-hidden="true">Greeting</p>
+        
+        <div class="greeting__inner wrapper fadein">
+          <div class="greeting__message">
+            <p>歯科医院は、虫歯や歯周病を治療する場所。<br>
+              もちろん、それも大切な役割です。<br>
+              しかし、私たちが本当に守りたいのは、一本の歯だけではありません。</p>
+
+            <p>「家族と同じ食卓を囲み、おいしく食事ができること。」<br>
+              「思い切り笑い、人と自信を持って話せること。」<br>
+              「年齢を重ねても、自分の歯で好きなものを食べられること。」</p>
+
+            <p>そんな何気ない毎日こそが、人生の豊かさだと私たちは考えています。<br>
+              だから当院では、目の前の症状だけを見るのではなく、患者様一人ひとりの生活や想いにも目を向けます。</p>
+
+            <p>治療のためだけではなく、10年後、20年後も笑顔で過ごしていただくために。<br>
+              そして、通院が難しくなっても、その方らしい生活を支えられるよう訪問歯科診療にも力を入れています。<br>
+              歯科医療を通して、一人でも多くの方の人生を支える存在でありたい。<br>
+              それが私たちの願いです。</p>
           </div>
 
-          <div class="insta-container">
-            <div class="dummy-imsta">
-              <img src="img/top-insta-dummy.png" alt="">
+          <div class="greeting__doctor">
+            <div class="greeting__profile">
+              <p class="greeting__role">院長</p>
+              <p class="greeting__name">
+                <span class="greeting__name-ja">下倉　乾之亮</span>
+                <span class="greeting__name-en" lang="en">Shimokura　Kennosuke</span>
+              </p>
             </div>
+            <img src="img/greeting_doctor.webp" alt="院長 下倉乾之亮" class="greeting__photo" width="410" height="404">
           </div>
-        </section>
+        </div>
 
-        <img src="img/top-divider5.png" alt="">
+        <a href="doctors.html" class="greeting__btn btn-1">
+          <span class="btn-1__text">医師・スタッフ紹介へ</span>
+          <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"></span>
+        </a>
 
-        <section class="contact">
-          <div class="wrapper">
-            <a class="flex">
-              <div class="left">
-                <h2 class="contact-title">CONTACT</h2>
-                <p class="contact-text">ご質問やご提案は、<br>いつでもお気軽にお送りください。</p>
-              </div>
-              <div class="right">
-                <img src="img/arrow.png" alt="矢印" class="arrow">
+      </section>
+
+      <section class="team">
+        <p class="team__bg-text bg-text" lang="en" aria-hidden="true">Our Team</p>
+
+        <div class="team__slider">
+          <div class="team__slide"><img src="img/team_1.webp" alt=""></div>
+          <div class="team__slide team__slide--low"><img src="img/team_2.webp" alt=""></div>
+          <div class="team__slide"><img src="img/team_3.webp" alt=""></div>
+          <div class="team__slide team__slide--low"><img src="img/team_4.webp" alt=""></div>
+          <div class="team__slide"><img src="img/team_5.webp" alt=""></div>
+          <div class="team__slide team__slide--low"><img src="img/team_6.webp" alt=""></div>
+        </div>
+
+        <div class="wrapper">
+          <!-- todo -->
+          <a href="services.html" class="team__btn btn-1">
+            <span class="btn-1__text">施設設備へ</span>
+            <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"></span>
+          </a>
+
+          <div class="team__birds" aria-hidden="true">
+            <img src="img/bird_pink.svg" alt="" class="team__bird team__bird--pink">
+            <img src="img/bird_blue.svg" alt="" class="team__bird team__bird--blue">
+            <img src="img/bird_green.svg" alt="" class="team__bird team__bird--green">
+          </div>
+
+        </div>
+      </section>
+
+      <section class="blog wrapper">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="さくら" />
+          <h2 class="section-title__heading">ブログ</h2>
+          <p class="section-title__en">Blog</p>
+        </div>
+
+        <!-- todo　レスポンシブ -->
+        <ul class="blog__list fadein">
+
+          <li class="blog__item">
+            <a href="#" class="blog-card">
+              <span class="blog-card__img">
+                <img src="img/team_1.webp" alt="" width="360" height="228" />
+              </span>
+              <h3 class="blog-card__title">テキストテキストテキストテキストテキストテキストテキストテキストテキスト</h3>
+              <div class="blog-card__meta">
+                <span class="blog-card__category">コラム</span>
+                <time class="blog-card__date" datetime="2026-11-11">2026.11.11</time>
               </div>
             </a>
-          </div>
-          <img src="img/top-sakura-deco2.png" alt="sakura-deco" class="before-footer-deco">
-        </section>
+          </li>
 
-      </main>
-
-      <footer>
-        <div class="footer__inner wrapper">
-          <div class="footer__content">
-            <div class="footer__info">
-              <h2 class="footer__logo">心晴塾</h2>
-              <div class="footer__contact">
-                <p class="footer__tel"><a href="tel:080-9496-3177">080-9496-3177</a></p>
-                <p class="footer__email"><a href="mailto:yamanaka.shokupan@gmail.com">yamanaka.shokupan@gmail.com</a>
-                </p>
+          <li class="blog__item">
+            <a href="#" class="blog-card">
+              <span class="blog-card__img">
+                <img src="img/team_1.webp" alt="" width="360" height="228" />
+              </span>
+              <h3 class="blog-card__title">テキストテキストテキストテキストテキストテキストテキストテキストテキスト</h3>
+              <div class="blog-card__meta">
+                <span class="blog-card__category">コラム</span>
+                <time class="blog-card__date" datetime="2026-11-11">2026.11.11</time>
               </div>
-              <ul class="footer__sns">
-                <!-- <li><a href="#" target="_blank"><img src="img/footer-icon-fv.png" alt="Facebook"></a></li> -->
-                <li><a href="#" target="_blank"><img src="img/footer-icon-ig.png" alt="Instagram"></a></li>
-                <li><a href="#" target="_blank"><img src="img/footer-icon-tiktok.png" alt="Tiktok"></a></li>
-                <li><a href="#" target="_blank"><img src="img/footer-icon-yt.png" alt="YouTube"></a></li>
-              </ul>
-            </div>
+            </a>
+          </li>
 
-            <nav class="footer__nav">
-              <ul class="footer__menu">
-                <li><a href="index.html">トップ</a></li>
-                <li><a href="service.html">事業内容</a></li>
-                <li><a href="about.html">私たちについて</a></li>
-                <li><a href="blog.html">最新情報</a></li>
-                <li><a href="sponsor.html">スポンサー</a></li>
-                <li><a href="contact.html">お問い合わせ</a></li>
+          <li class="blog__item">
+            <a href="#" class="blog-card">
+              <span class="blog-card__img">
+                <img src="img/team_1.webp" alt="" width="360" height="228" />
+              </span>
+              <h3 class="blog-card__title">テキストテキストテキストテキストテキストテキストテキストテキストテキスト</h3>
+              <div class="blog-card__meta">
+                <span class="blog-card__category">コラム</span>
+                <time class="blog-card__date" datetime="2026-11-11">2026.11.11</time>
+              </div>
+            </a>
+          </li>
+
+        </ul>
+
+        <a href="first-visit.html" class="blog__btn btn-1">
+          <span class="btn-1__text">ブログ一覧へ</span>
+          <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"></span>
+        </a>
+
+        <img src="img/footprints.svg" alt="鳥の足跡" class="blog__footprints">
+      </section>
+
+      <section id="faq" class="faq wrapper">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="さくら" />
+          <h2 class="section-title__heading">よくある質問</h2>
+          <p class="section-title__en">Faq</p>
+        </div>
+
+        <div class="faq__list">
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span class="faq-item__q" aria-hidden="true">Q.</span>
+              <span class="faq-item__q-text">初めて受診するのですが、予約は必要ですか?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              <p>ご予約の方を優先してご案内しております。お電話をご利用いただくと、待ち時間が少なくスムーズに受診いただけます。急なお痛みなど、当日の受診も随時受け付けております。ご希望の場合もお気軽にお問い合わせください。</p>
+            </div>
+          </details>
+          
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span class="faq-item__q" aria-hidden="true">Q.</span>
+              <span class="faq-item__q-text">治療内容は事前に説明してもらえますか?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              <p>はい。当院では、患者様にご納得いただいてから治療を進めることを大切にしています。お口の状態や治療方法、期間や費用についても、できるだけわかりやすくご説明いたします。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span class="faq-item__q" aria-hidden="true">Q.</span>
+              <span class="faq-item__q-text">歯医者が苦手で不安なのですが、大丈夫ですか?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              <p>もちろんです。歯科治療に不安を感じる方は少なくありません。当院では、患者様のペースに合わせ、できるだけ痛みや不安に配慮した診療を心掛けています。気になることは遠慮なくご相談ください。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span class="faq-item__q" aria-hidden="true">Q.</span>
+              <span class="faq-item__q-text">通院が難しくなっても、診てもらえますか?</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__answer">
+              <p>はい。当院では訪問歯科診療を行っており、ご自宅や介護施設へお伺いして治療や口腔ケアを行います。通院が難しくなっても、お口の健康を継続してサポートいたします。<br>
+                対象となるか分からない場合も、お気軽にお問い合わせください。</p>
+            </div>
+          </details>
+
+        </div>
+
+        <a href="faq.html" class="faq__btn btn-1">
+          <span class="btn-1__text">よくある質問へ</span>
+          <span class="btn-1__icon" aria-hidden="true"><img src="img/btn-1_arrow.svg" alt="矢印" class="arrow"></span>
+        </a>
+      </section>
+
+    </main>
+
+    <nav class="fixed-cta" aria-label="診療時間・アクセス・電話">
+      <ul class="fixed-cta__list">
+        <li class="fixed-cta__item">
+          <a href="access.html" class="fixed-cta__link">
+            <img src="img/cta_pin.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">アクセス</span>
+          </a>
+        </li>
+        <li class="fixed-cta__item">
+          <a href="#hours" class="fixed-cta__link">
+            <img src="img/cta_clock.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">診療時間</span>
+          </a>
+        </li>
+        <!-- 電話:SP のみ表示 -->
+        <li class="fixed-cta__item fixed-cta__item--tel">
+          <a href="tel:0488721177" class="fixed-cta__link">
+            <img src="img/fv_tel.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">048-872-1177</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer id="footer" class="footer">
+      <!-- 上部:医院情報 + マップ(空の背景) -->
+      <div class="footer__info">
+
+        <!-- 雲と鳥(装飾) -->
+        <div class="footer__deco" aria-hidden="true">
+          <img src="img/footer_cloud_1.svg" alt="" class="footer__cloud footer__cloud--1">
+          <img src="img/footer_cloud_2.svg" alt="" class="footer__cloud footer__cloud--2">
+          <img src="img/footer_cloud_3.svg" alt="" class="footer__cloud footer__cloud--3">
+          <img src="img/footer_bird_pink.svg" alt="" class="footer__bird footer__bird--pink">
+          <img src="img/bird_green.svg" alt="" class="footer__bird footer__bird--green">
+        </div>
+
+        <div class="footer__info-inner wrapper">
+          <div class="footer__clinic">
+            <p class="footer__clinic-name">さくら駅前歯科</p>
+            <p class="footer__subjects">一般歯科 / 小児歯科 / 矯正歯科 / 口腔外科 / インプラント / 審美歯科 / ホワイトニング / 歯周病治療 / 予防歯科義歯 / 訪問診療</p>
+
+            <address class="footer__address">
+              <p>〒338-0837　埼玉県さいたま市桜区 田島 5-25-2
+                <a href="https://maps.app.goo.gl/Ye9WVMp9tbc9r2Ds6" class="footer__map-link" target="_blank" rel="noopener">
+                  <img src="img/footer-pin.svg" alt="" aria-hidden="true" class="footer__pin">
+                  マップを見る
+                </a>
+              </p>
+              <p class="footer__jr">JR武蔵野線 西浦和駅 徒歩0分</p>
+            </address>
+
+            <p class="footer__tel-note">ご予約・お問い合わせはお電話で、急患随時受付中</p>
+            <a href="tel:0488721177" class="footer__tel">
+              <img src="img/footer_tel.svg" alt="" aria-hidden="true" />
+              <span>048-872-1177</span>
+            </a>
+
+            <div class="footer__card">
+              <p>現金・各種クレジットカードをご利用いただけます。</p>
+              <img src="img/footer_cards.svg" alt="利用可能カード:VISA、Mastercard、JCB、American Express、Diners Club、DISCOVER" />
+            </div>
+          </div>
+
+          <div class="footer__map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3234.1468243686104!2d139.62578082602354!3d35.84540317253453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018ea0ce458110d%3A0x3abce9ec5a9f737c!2z44GV44GP44KJ6aeF5YmN5q2v56eR!5e0!3m2!1sja!2sjp!4v1794986008911!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- 外来診療時間 -->
+      <section class="footer__hours wrapper" id="hours">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">外来診療時間</h2>
+          <p class="section-title__en">Outpatient Hours</p>
+        </div>
+
+        <div class="footer__table-wrap">
+          <table class="hours-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">時間帯</span></th>
+                <th scope="col">月</th><th scope="col">火</th><th scope="col">水</th>
+                <th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="visually-hidden">午前</span></th>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="visually-hidden">午後</span></th>
+                <td>15:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>14:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>15:00-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>14:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>―</td>
+                <td>14:30-<br>17:00<br><small>(最終16:30)</small></td>
+                <td>―</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer__hours-note">
+          外来休診日:月・水曜日(午前休診)金・日曜日(終日休診)<br>
+          ※急患は随時受け付けしております。
+        </p>
+      </section>
+
+      <!-- 流れる英字(コンポーネント) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <p class="marquee__text" lang="en">sakuraekimae dental office</p>
+          <p class="marquee__text" lang="en">sakuraekimae dental office</p>
+        </div>
+      </div>
+
+      <!-- 写真 + フッターナビ -->
+      <div class="wrapper">
+        <div class="footer__nav-area">
+          
+          <div class="footer__photo">
+            <img src="img/footer_clinic.webp" alt="さくら駅前歯科の外観" />
+          </div>
+
+          <div class="footer__nav-box">
+            <p class="footer__notice">訪問歯科は、日曜日以外毎日行っています</p>
+
+            <nav class="footer__nav" aria-label="フッターナビゲーション">
+              <ul class="footer__nav-list">
+                <li><a href="news.html">お知らせ</a></li>
+                <li><a href="first-visit.html">初めての方へ</a></li>
+                <li><a href="services.html">診療案内</a></li>
+                <li><a href="doctors.html">医師・スタッフ紹介</a></li>
+                <li><a href="home-visit.html">訪問歯科</a></li>
+                <li><a href="for-care-managers.html">ケアマネ・施設の方へ</a></li>
+                <li><a href="blog.html">ブログ</a></li>
+                <li><a href="fees.html">料金表</a></li>
+                <li><a href="index.html#faq">よくある質問</a></li>
+                <li><a href="access.html">アクセス</a></li>
               </ul>
             </nav>
-          </div>
 
-          <div class="footer__bottom">
-            <hr class="footer__line">
-            <p class="footer__copyright">&copy; 2026年 心晴塾</p>
-            <ul class="footer__sub-links">
-              <li><a href="#">利用規約</a></li>
-              <li><a href="#">プライバシーポリシー</a></li>
-            </ul>
+            <a href="index.html" class="footer__logo">
+              <img src="img/logo_large.svg" alt="医療法人社団雷鳥会 さくら駅前歯科" />
+            </a>
           </div>
         </div>
-      </footer>
-      <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-      <script src="main.js"></script>
-    </div>
-  </div>
+      </div>
 
-</body>
+      <p class="footer__copy"><small>Copyright (C) さくら駅前歯科 All Rights Reserved.</small></p>
+    </footer>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="js/main.js"></script>
 
+  </body>
 </html>

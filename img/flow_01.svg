@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94.93 111.5">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-1, .cls-2, .cls-3 {
+        stroke: #231815;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 4px;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+
+      .cls-3 {
+        fill: #9fd9f6;
+      }
+    </style>
+  </defs>
+  <g id="icon">
+    <g>
+      <rect class="cls-1" x="2" y="8.7" width="90.93" height="100.8"/>
+      <rect class="cls-3" x="31.09" y="2" width="32.76" height="13.91"/>
+      <g>
+        <line class="cls-2" x1="39.36" y1="42.68" x2="77.14" y2="42.68"/>
+        <polyline class="cls-2" points="27.49 37.48 19.69 45.28 16.23 41.82"/>
+      </g>
+      <g>
+        <line class="cls-2" x1="39.36" y1="62.61" x2="77.14" y2="62.61"/>
+        <polyline class="cls-2" points="27.49 57.4 19.69 65.2 16.23 61.74"/>
+      </g>
+      <g>
+        <line class="cls-2" x1="39.36" y1="82.54" x2="77.14" y2="82.54"/>
+        <polyline class="cls-2" points="27.49 77.33 19.69 85.13 16.23 81.67"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+@use "../mixin" as m;
+@use "../base/base" as *;
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  margin-bottom: 30px;
+
+  &__track {
+    width: max-content;
+    display: flex;
+    animation: marquee-scroll 30s linear infinite;
+  }
+
+  &__text {
+    flex-shrink: 0;
+    font-size: clamp(3rem, $fs-big, $fs-big);
+    font-family: $ff-Helvetica;
+    font-weight: $fw-bold;
+    line-height: 120%;
+    white-space: nowrap;
+    color: $color-brown_1;          // 薄いグレーベージュ
+    padding-right: 0.6em;           // 2つ目との間隔
+  }
+
+  // 左から右へ流す場合(デザインどおり)
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  // 動きを減らす設定の人には止める
+  @media (prefers-reduced-motion: reduce) {
+    &__track {
+      animation: none;
+    }
+  }
+}

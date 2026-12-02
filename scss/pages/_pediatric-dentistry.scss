@@ -1,0 +1,218 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+#pediatric-dentistry {
+  .care-block {
+    position: relative;
+    overflow-x: clip;
+    --edge: max(0px, calc((100vw - 1200px) / 2));
+    // margin-block: $section-space-120;
+    padding-top: $section-space-120;
+
+    &__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6rem;
+    }
+
+    // 写真 + 青い角丸(背面)
+    &__img {
+      position: relative;
+      flex: 0 0 50%;
+      // 左へ、wrapper の余白 + padding ぶん食い込ませる
+      margin-left: calc(var(--edge) * -1 - 16px);
+      z-index: 0;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 0 $border-radius_20 $border-radius_20 0; // 左端は角丸なし
+      }
+
+      &::before {
+        content: "";
+        position: absolute;
+        width: 18rem;
+        height: 20rem;
+        right: -2.5rem;
+        bottom: -2.5rem;
+        background-color: $color-blue_1;
+        border-radius: $border-radius_20;
+        z-index: -1;
+      }
+    }
+
+    &__body {
+      flex: 1;
+    }
+
+    &__text {
+      margin-top: 5rem;
+
+      p {
+        margin: 0 0 1.6rem;
+      }
+    }
+
+    // 箇条書き(「・」)
+    &__points {
+      margin: 0 0 1.6rem;
+
+      li {
+        position: relative;
+        padding-left: 1.2em;
+
+        &::before {
+          content: "";
+          width: 0.8rem;
+          height: 0.8rem;
+          position: absolute;
+          top: 1em;
+          left: 0.3rem;
+          background-color: $color-blue_3;
+          border-radius: 50%;
+          transform: translateY(-50%);
+        }
+      }
+    }
+
+    // ===== 反転(写真が右端) =====
+    &--reverse {
+      position: relative;
+      padding-bottom: $section-space-120;
+
+      .care-block__inner {
+        flex-direction: row-reverse;
+      }
+
+      .care-block__img {
+        margin-left: 0;
+        margin-right: calc(var(--edge) * -1 - 16px);
+
+        img {
+          border-radius: $border-radius_20 0 0 $border-radius_20; // 右端は角丸なし
+        }
+
+        &::before {
+          right: auto;
+          bottom: -2.5rem;
+          left: -2.5rem;
+        }
+      }
+    }
+
+    @include mx.tb {
+      &__inner,
+      &--reverse .care-block__inner {
+        flex-direction: column;
+        gap: 5rem;
+      }
+
+      &__img,
+      &--reverse .care-block__img {
+        flex: none;
+        width: calc(100% + 32px);
+        padding-inline: 16px;
+        margin-inline: -16px;
+      }
+
+      &__body,
+      &--reverse .care-block__body {
+        flex: none;
+        width: 100%;
+        padding-inline: 0;
+      }
+    }
+
+    // 足跡(中央下)
+    .pediatric__footprints {
+      width: 70px;
+      height: auto;
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+  }
+
+  .pediatric__care {
+    padding-top: $section-space-120;
+    margin-bottom: $section-space-120;
+
+    // 見出し+アイコン
+    .contact-card {
+      border: 2px solid $color-blue_3;
+      border-radius: $border-radius_20;
+      padding: 40px;
+
+      @include mx.tb {
+        padding: 40px 20px;
+      }
+
+      &__head {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 2rem;
+
+        @include mx.tb {
+          flex-direction: column;
+          justify-content: center;
+          gap: 1.2rem;
+          text-align: center;
+        }
+      }
+
+      &__title--plain {
+        font-size: 3.2rem;
+
+        @include mx.tb {
+          font-size: 2.5rem;
+        }
+      }
+
+      &__title-icon {
+        width: 3.4rem;
+        height: auto;
+
+        @include mx.tb {
+          width: 4rem;
+          order: -1; // アイコンを上へ(HTMLはテキストが先のまま)
+        }
+      }
+    }
+
+    &-text {
+      margin: 0 0 2rem;
+    }
+
+    // 箇条書き(「・」)
+    .contact-card__points {
+      margin: 0 0 1.6rem;
+
+      li {
+        position: relative;
+        padding-left: 1.2em;
+
+        &::before {
+          content: "";
+          width: 0.8rem;
+          height: 0.8rem;
+          position: absolute;
+          top: 1.2em;
+          left: 0.3rem;
+          background-color: $color-blue_3;
+          border-radius: 50%;
+          transform: translateY(-50%);
+        }
+
+        strong {
+          font-size: $fs-md;
+        }
+      }
+    }
+  }
+}

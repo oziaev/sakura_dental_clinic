@@ -1,0 +1,126 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+.blog-single {
+  &__article {
+    padding-block: $section-space-120;   // 固定ヘッダー分の上余白
+  }
+
+  &__breadcrumb {
+    margin-bottom: 1.6rem;
+  }
+
+  // 青い帯のタイトル
+  &__title {
+    font-size: 3.2rem;
+    font-weight: $fw-bold;
+    color: $color-white;
+    background-color: $color-blue_3;
+    border-radius: 1rem;
+    padding: 1.6rem 2.8rem;
+    margin: 0 0 6rem;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  // カテゴリー:既存 .page-link を小さく、矢印なし
+  &__category {
+    padding: 0.5rem 2.2rem;
+
+    &::after { display: none; }
+  }
+
+  &__date {
+    font-size: $fs-base;
+  }
+
+  &__thumb {
+    margin-bottom: 5rem;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: $border-radius_20;
+    }
+  }
+
+  // ===== 本文(WPエディタ出力に対応:クラスなしのタグで指定) =====
+  &__content {
+
+    > * + * { margin-top: 2.4rem; }
+
+    h2 {
+      font-size: $fs-lg;
+      font-weight: $fw-base;
+      // 見本:下に青い細線
+      display: inline-block;
+      border-bottom: 1px solid $color-blue_3;
+      padding-bottom: 0.4rem;
+      margin-block: 5rem;
+    }
+
+    h3 {
+      margin-top: 4rem;
+      font-size: $fs-base;
+      font-weight: $fw-bold;
+    }
+
+    ul,
+    ol { padding-left: 2rem; }
+    ul { list-style: disc; }
+    ol { list-style: decimal; }
+
+    a {
+      color: $color-blue_3;
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: $border-radius_20;
+    }
+  }
+
+  // リストにもどる(丸い青ボタン + 左向き矢印)
+  &__back {
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: $fw-bold;
+    color: $color-white;
+    background-color: $color-blue_3;
+    border-radius: 999px;
+    transition: transform 0.3s ease;
+    padding: 1.5rem 2.4rem;
+    margin: 8rem auto 0;
+
+    &::before {
+      content: "";
+      width: 1rem;
+      height: 1rem;
+      border-bottom: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    @media (hover: hover) {
+      &:hover { transform: scale(1.05); }
+    }
+  }
+
+  @include mx.sp {
+    &__title { 
+      font-size: $fs-md; padding: 1.2rem 1.6rem; 
+    }
+  }
+}

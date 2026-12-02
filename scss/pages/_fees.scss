@@ -1,0 +1,167 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+#fees {
+  .price {
+    padding-block: $section-space-120;
+
+    &__lead {
+      margin-bottom: 100px;
+    }
+
+    // カテゴリー(青い帯 + 中身)
+    .price-group {
+      margin-bottom: 8rem;
+
+      // 青い帯見出し
+      &__heading {
+        display: flex;
+        align-items: center;
+        gap: 1.6rem;
+        font-size: 3.2rem;
+        font-weight: $fw-bold;
+        color: $color-white;
+        background-color: $color-blue_3;
+        border-radius: 1rem;
+        padding: 1.2rem 2.4rem;
+        margin: 0 0 4rem;
+      }
+
+      &__icon {
+        width: 4.2rem;
+        height: auto;
+      }
+
+      // 小見出し(青い丸付き)
+      &__sub {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-size: $fs-md;
+        font-weight: $fw-bold;
+        margin-bottom: 20px;
+
+        &::before {
+          content: "";
+          width: 2rem;
+          height: 2rem;
+          background-color: $color-blue_3;
+          border-radius: 50%;
+        }
+      }
+
+      // ===== 料金表 =====
+      .price-table-wrap {
+        overflow-x: auto; // 狭い画面では横スクロール
+        margin-bottom: 20px;
+
+        .price-table {
+          width: 100%;
+          min-width: 48rem;
+          table-layout: fixed;
+          border-collapse: collapse;
+          text-align: center;
+
+          .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+          }
+
+          th,
+          td {
+            padding: 0.8rem 1rem;
+            border: 1px solid $color-brown_2;
+          }
+
+          thead th {
+            background-color: $color-beige;
+            font-weight: $fw-bold;
+          }
+
+          // 行見出し(項目名):左揃え
+          tbody th {
+            font-weight: $fw-medium;
+            text-align: left;
+          }
+
+          // 料金:右揃え
+          &__yen {
+            text-align: right;
+          }
+
+          // ★の列は右揃え
+          &__right {
+            text-align: right;
+          }
+        }
+      }
+
+      &__notes {
+        margin-bottom: $section-space-80;
+
+        &--blue {
+          color: $color-blue_3;
+          margin-top: 40px;
+        }
+      }
+
+      // 義歯:注釈とバナーを横並び
+      &__foot {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2rem;
+
+        @include mx.sp {
+          flex-direction: column;
+        }
+
+        // 外部リンクバナー
+        .price-banner {
+          width: 20rem;
+          display: block;
+          flex-shrink: 0;
+          transition: opacity 0.3s ease;
+
+          @include mx.sp {
+            width: 100%;
+          }
+
+          img {
+            width: 100%;
+            height: auto;
+            display: block;
+          }
+
+          @media (hover: hover) {
+            &:hover {
+              opacity: 0.7;
+            }
+          }
+        }
+      }
+    }
+
+    // 最下部の注意書き(上に青い点線)
+    &__footnote {
+      border-top: 2px dotted $color-blue_3;
+      padding: 3rem 0 0;
+
+      li {
+        position: relative;
+        padding-left: 1.2em;
+
+        &::before {
+          content: "・";
+          position: absolute;
+          left: 0;
+        }
+      }
+    }
+  }
+}

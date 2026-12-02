@@ -1,0 +1,16 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+.bg-text {
+  color: $color-beige;
+  font-size: $fs-big;
+  font-weight: $fw-bold;
+
+  @include mx.tb {
+    font-size: 8rem;
+  }
+
+  @include mx.sp {
+    font-size: 5rem;
+  }
+}

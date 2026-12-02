@@ -1,0 +1,359 @@
+<!-- ドクター紹介 -->
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- todo -->
+    <title>医師・スタッフ紹介｜さくら駅前歯科</title>
+    <meta name="description" content="さくら駅前歯科の院長をはじめ、歯科医師・スタッフをご紹介します。患者様に寄り添う、やさしい歯科医療を心がけています。" />
+
+    <!-- Googleフォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+      rel="stylesheet" />
+
+    <!-- slick -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css" />
+    <link rel="stylesheet" type="text/css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.css" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <header class="header is-scrolled" id="header">
+      
+      <div class="header__inner">
+        
+        <a href="index.html" class="header__logo">
+          <img src="img/logo_small.svg" alt="" aria-hidden="true"/>
+        </a>
+        
+        <!-- 開閉する領域(PC では今まで通りの横並び) -->
+        <div class="header__menu" id="header-menu">
+
+          <nav class="header__nav">
+            <ul class="header__list">
+              <li><a href="news.html">お知らせ</a></li>
+              <li><a href="first-visit.html">初めての方へ</a></li>
+              <li><a href="services.html">診療案内</a></li>
+              <li><a href="doctors.html">医師・スタッフ紹介</a></li>
+              <li><a href="home-visit.html">訪問歯科</a></li>
+              <li><a href="blog.html">ブログ</a></li>
+              <li><a href="fees.html">料金表</a></li>
+              <li><a href="index.html#faq">よくある質問</a></li>
+            </ul>
+          </nav>
+          
+          <a href="tel:0488721177" class="header__tel">
+            <img src="img/fv_tel.svg" alt="" aria-hidden="true" />
+            <span>048-872-1177</span>
+          </a>
+
+        </div>
+        <!-- ハンバーガーボタン(tb 以下で表示) -->
+        <button type="button" class="header__toggle" aria-expanded="false" aria-controls="header-menu">
+          <span class="header__toggle-bar" aria-hidden="true"></span>
+          <span class="header__toggle-bar" aria-hidden="true"></span>
+          <span class="header__toggle-label" aria-hidden="true">menu</span>
+        </button>
+
+      </div>
+    </header>
+
+    <main id="page-doctors">
+      
+      <div class="page-hero">
+        <!-- パンくず -->
+        <nav class="page-hero__breadcrumb" aria-label="パンくずリスト">
+          <ol class="breadcrumb">
+            <li class="breadcrumb__item"><a href="index.html">HOME</a></li>
+            <li class="breadcrumb__item" aria-current="page">医師・スタッフ紹介</li>
+          </ol>
+        </nav>
+
+        <!-- 背景写真 + 中央の円 -->
+        <div class="page-hero__visual">
+          <img src="img/team_2.webp" alt="" class="page-hero__img" />
+          <div class="page-hero__circle">
+            <h1 class="page-hero__title">医師・スタッフ紹介</h1>
+            <p class="page-hero__en" lang="en">Our Team</p>
+          </div>
+        </div>
+
+        <ul class="page-hero__links">
+          <li><a href="#doctors" class="page-link">医師紹介</a></li>
+          <li><a href="#team" class="page-link">スタッフ紹介</a></li>
+        </ul>
+      </div>
+
+      <section class="doctors wrapper" id="doctors">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">医師紹介</h2>
+          <p class="section-title__en" lang="en">Our Doctors</p>
+        </div>
+
+        <div class="doctors__inner">
+          <h3 class="doctors__heading">歯科医師紹介</h3>
+
+          <ul class="doctors__list">
+            <!-- 院長 -->
+            <li class="fadein doctors__item doctor">
+              <div class="doctor__body">
+                <p class="doctor__role">院長</p>
+                <h4 class="doctor__name">下倉　乾之亮</h4>
+                <p class="doctor__name-en" lang="en">Shimokura　Kennosuke</p>
+                <p class="doctor__message">インフォームドコンセント(治療に関する同意)を最も大事な事と捉え、患者様とのコミュニケーションを大切にし、地域医療・社会福祉に貢献していく歯科治療を目指しております。歯やお口の病気で気になる事がございましたら、どうぞお気軽にお問い合わせください。</p>
+
+                <h5 class="doctor__career-title">経歴</h5>
+                <ul class="doctor__career">
+                  <li><span class="doctor__year">1986年</span>東北歯科大学(現:歯科大学)卒業</li>
+                  <li><span class="doctor__year">2003年</span>さくら駅前歯科 開院</li>
+                </ul>
+              </div>
+              <div class="doctor__img">
+                <img src="img/doctor_01.webp" alt="院長 下倉乾之亮" width="360" height="360" />
+              </div>
+            </li>
+
+            <!-- 副院長(左右反転) -->
+            <li class="fadein doctors__item doctor doctor--reverse">
+              <div class="doctor__body">
+                <p class="doctor__role">副院長</p>
+                <h4 class="doctor__name">秋山　智和</h4>
+                <p class="doctor__name-en" lang="en">Akiyama　Tomokazu</p>
+                <p class="doctor__message">生まれは茨城県日立市になります。<br>幼少期より祖父や叔父の歯科医院に来られる患者様の痛みや悩みを見て開いて、いつかは祖父や叔父のように人の役に立ちたいと思いでこの仕事にたどり着きました。旅行と食べることが好きです。</p>
+
+                <h5 class="doctor__career-title">経歴</h5>
+                <ul class="doctor__career">
+                  <li><span class="doctor__year">2005年</span>明海大学歯学部卒業</li>
+                  <li><span class="doctor__year">2006年</span>東京医科歯科大学高齢者歯科専攻</li>
+                  <li><span class="doctor__year">2007年</span>医療法人社団彰仁会さくらファミリー歯科院長就任</li>
+                  <li><span class="doctor__year">2016年</span>医療法人社団雷鳥会理事長就任</li>
+                  <li><span class="doctor__year">2019年</span>明海大学歯学部非常勤講師</li>
+                  <li><span class="doctor__year">2019年</span>医療法人社団雷鳥会さくら駅前歯科院長就任</li>
+                </ul>
+              </div>
+              <div class="doctor__img">
+                <img src="img/doctor_02.webp" alt="副院長 秋山智和" width="360" height="360" />
+              </div>
+            </li>
+
+            <!-- 資格証一覧(2人目の下) -->
+            <li class="fadein doctors__certs">
+              <img src="img/cert.webp" alt="資格証" />
+            </li>
+
+            <!-- 歯科医師 -->
+            <li class="fadein doctors__item doctor">
+              <div class="doctor__body">
+                <p class="doctor__role">歯科医師</p>
+                <h4 class="doctor__name">一瀬　知久</h4>
+                <p class="doctor__name-en" lang="en">Ichinose　Tomohisa</p>
+                <p class="doctor__message">患者様一人一人に丁寧な診療を心がけていきたいと思います。</p>
+
+                <h5 class="doctor__career-title">経歴</h5>
+                <ul class="doctor__career">
+                  <li><span class="doctor__year">2018年</span>日本大学歯学部卒業</li>
+                  <li><span class="doctor__year">2019年</span>臨床研修修了</li>
+                  <li><span class="doctor__year">2021年</span>湯中歯科クリニック勤務</li>
+                  <li><span class="doctor__year">2023年</span>医療法人社団雷鳥会さくら駅前歯科勤務</li>
+                </ul>
+              </div>
+              <div class="doctor__img">
+                <img src="img/doctor_03.webp" alt="歯科医師 一瀬知久" width="360" height="360" />
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="team" id="team">
+        <p class="team__bg-text bg-text" lang="en" aria-hidden="true">Our Team</p>
+
+        <div class="team__slider">
+          <div class="team__slide"><img src="img/team_1.webp" alt=""></div>
+          <div class="team__slide team__slide--low"><img src="img/team_2.webp" alt=""></div>
+          <div class="team__slide"><img src="img/team_3.webp" alt=""></div>
+          <div class="team__slide team__slide--low"><img src="img/team_4.webp" alt=""></div>
+          <div class="team__slide"><img src="img/team_5.webp" alt=""></div>
+          <div class="team__slide team__slide--low"><img src="img/team_6.webp" alt=""></div>
+        </div>
+      </section>
+
+    </main>
+
+    <nav class="fixed-cta" aria-label="診療時間・アクセス・電話">
+      <ul class="fixed-cta__list">
+        <li class="fixed-cta__item">
+          <a href="access.html" class="fixed-cta__link">
+            <img src="img/cta_pin.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">アクセス</span>
+          </a>
+        </li>
+        <li class="fixed-cta__item">
+          <a href="#hours" class="fixed-cta__link">
+            <img src="img/cta_clock.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">診療時間</span>
+          </a>
+        </li>
+        <!-- 電話:SP のみ表示 -->
+        <li class="fixed-cta__item fixed-cta__item--tel">
+          <a href="tel:0488721177" class="fixed-cta__link">
+            <img src="img/fv_tel.svg" alt="" aria-hidden="true" class="fixed-cta__icon" />
+            <span class="fixed-cta__text">048-872-1177</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <footer id="footer" class="footer">
+      <!-- 上部:医院情報 + マップ(空の背景) -->
+      <div class="footer__info">
+
+        <!-- 雲と鳥(装飾) -->
+        <div class="footer__deco" aria-hidden="true">
+          <img src="img/footer_cloud_1.svg" alt="" class="footer__cloud footer__cloud--1">
+          <img src="img/footer_cloud_2.svg" alt="" class="footer__cloud footer__cloud--2">
+          <img src="img/footer_cloud_3.svg" alt="" class="footer__cloud footer__cloud--3">
+          <img src="img/footer_bird_pink.svg" alt="" class="footer__bird footer__bird--pink">
+          <img src="img/bird_green.svg" alt="" class="footer__bird footer__bird--green">
+        </div>
+
+        <div class="footer__info-inner wrapper">
+          <div class="footer__clinic">
+            <p class="footer__clinic-name">さくら駅前歯科</p>
+            <p class="footer__subjects">一般歯科 / 小児歯科 / 矯正歯科 / 口腔外科 / インプラント / 審美歯科 / ホワイトニング / 歯周病治療 / 予防歯科義歯 / 訪問診療</p>
+
+            <address class="footer__address">
+              <p>〒338-0837　埼玉県さいたま市桜区 田島 5-25-2
+                <a href="https://maps.app.goo.gl/Ye9WVMp9tbc9r2Ds6" class="footer__map-link" target="_blank" rel="noopener">
+                  <img src="img/footer-pin.svg" alt="" aria-hidden="true" class="footer__pin">
+                  マップを見る
+                </a>
+              </p>
+              <p class="footer__jr">JR武蔵野線 西浦和駅 徒歩0分</p>
+            </address>
+
+            <p class="footer__tel-note">ご予約・お問い合わせはお電話で、急患随時受付中</p>
+            <a href="tel:0488721177" class="footer__tel">
+              <img src="img/footer_tel.svg" alt="" aria-hidden="true" />
+              <span>048-872-1177</span>
+            </a>
+
+            <div class="footer__card">
+              <p>現金・各種クレジットカードをご利用いただけます。</p>
+              <img src="img/footer_cards.svg" alt="利用可能カード:VISA、Mastercard、JCB、American Express、Diners Club、DISCOVER" />
+            </div>
+          </div>
+
+          <div class="footer__map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3234.1468243686104!2d139.62578082602354!3d35.84540317253453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018ea0ce458110d%3A0x3abce9ec5a9f737c!2z44GV44GP44KJ6aeF5YmN5q2v56eR!5e0!3m2!1sja!2sjp!4v1794986008911!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- 外来診療時間 -->
+      <section class="footer__hours wrapper" id="hours">
+        <div class="section-title">
+          <img class="section-title__icon" src="img/sakura.svg" alt="" aria-hidden="true" />
+          <h2 class="section-title__heading">外来診療時間</h2>
+          <p class="section-title__en">Outpatient Hours</p>
+        </div>
+
+        <div class="footer__table-wrap">
+          <table class="hours-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">時間帯</span></th>
+                <th scope="col">月</th><th scope="col">火</th><th scope="col">水</th>
+                <th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="visually-hidden">午前</span></th>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+                <td>10:00-<br>13:00<br><small>(最終12:30)</small></td>
+                <td>―</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="visually-hidden">午後</span></th>
+                <td>15:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>14:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>15:00-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>14:30-<br>20:00<br><small>(最終19:30)</small></td>
+                <td>―</td>
+                <td>14:30-<br>17:00<br><small>(最終16:30)</small></td>
+                <td>―</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="footer__hours-note">
+          外来休診日:月・水曜日(午前休診)金・日曜日(終日休診)<br>
+          ※急患は随時受け付けしております。
+        </p>
+      </section>
+
+      <!-- 流れる英字(コンポーネント) -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <p class="marquee__text" lang="en">sakuraekimae dental office</p>
+          <p class="marquee__text" lang="en">sakuraekimae dental office</p>
+        </div>
+      </div>
+
+      <!-- 写真 + フッターナビ -->
+      <div class="wrapper">
+        <div class="footer__nav-area">
+          
+          <div class="footer__photo">
+            <img src="img/footer_clinic.webp" alt="さくら駅前歯科の外観" />
+          </div>
+
+          <div class="footer__nav-box">
+            <p class="footer__notice">訪問歯科は、日曜日以外毎日行っています</p>
+
+            <nav class="footer__nav" aria-label="フッターナビゲーション">
+              <ul class="footer__nav-list">
+                <li><a href="news.html">お知らせ</a></li>
+                <li><a href="first-visit.html">初めての方へ</a></li>
+                <li><a href="services.html">診療案内</a></li>
+                <li><a href="doctors.html">医師・スタッフ紹介</a></li>
+                <li><a href="home-visit.html">訪問歯科</a></li>
+                <li><a href="for-care-managers.html">ケアマネ・施設の方へ</a></li>
+                <li><a href="blog.html">ブログ</a></li>
+                <li><a href="fees.html">料金表</a></li>
+                <li><a href="index.html#faq">よくある質問</a></li>
+                <li><a href="access.html">アクセス</a></li>
+              </ul>
+            </nav>
+
+            <a href="index.html" class="footer__logo">
+              <img src="img/logo_large.svg" alt="医療法人社団雷鳥会 さくら駅前歯科" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="footer__copy"><small>Copyright (C) さくら駅前歯科 All Rights Reserved.</small></p>
+    </footer>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script src="js/main.js"></script>
+
+  </body>
+
+</html>

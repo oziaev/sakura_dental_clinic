@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.15 98.35">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        stroke: #231815;
+      }
+
+      .cls-1, .cls-5, .cls-3 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-3, .cls-4 {
+        stroke-width: 4px;
+      }
+
+      .cls-2 {
+        stroke-width: 8px;
+      }
+
+      .cls-2, .cls-5, .cls-3 {
+        fill: none;
+      }
+
+      .cls-2, .cls-5, .cls-3, .cls-4 {
+        stroke-linecap: round;
+      }
+
+      .cls-2, .cls-4 {
+        stroke-linejoin: round;
+      }
+
+      .cls-5 {
+        stroke: #fff;
+        stroke-width: 3px;
+      }
+
+      .cls-4 {
+        fill: #9fd9f6;
+      }
+    </style>
+  </defs>
+  <g id="icon">
+    <g>
+      <g>
+        <path class="cls-1" d="M49.34,67.43c7.76,0,8.22,19.53,8.22,19.53.58,12.04,12.25,9.07,12.25,9.07,9.38-2.15,13.13-17.42,13.13-17.42l12.43-39.53c6.88-27.73-15.62-35.48-15.62-35.48,0,0-6.3-2.96-15.1-.79,0,0-11.07,3.06-15.31,2.93-4.23.13-15.31-2.93-15.31-2.93-8.81-2.16-15.1.79-15.1.79,0,0-22.5,7.75-15.62,35.48l12.43,39.53s3.75,15.27,13.13,17.42c0,0,11.67,2.97,12.25-9.07,0,0,.46-19.53,8.22-19.53Z"/>
+        <path class="cls-3" d="M44.16,15.36c3.41.82,6.96.82,10.36,0"/>
+      </g>
+      <line class="cls-2" x1="98.09" y1="68.66" x2="107.15" y2="86.86"/>
+      <circle class="cls-1" cx="88.03" cy="48.46" r="19.36" transform="translate(39.19 136.27) rotate(-89.75)"/>
+      <circle class="cls-4" cx="88.03" cy="48.46" r="19.36" transform="translate(39.19 136.27) rotate(-89.75)"/>
+      <path class="cls-5" d="M77.3,53.8c-2.95-5.92-.53-13.13,5.39-16.07,1.68-.84,3.47-1.26,5.33-1.26"/>
+    </g>
+  </g>
+</svg>

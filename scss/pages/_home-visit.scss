@@ -1,0 +1,325 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+#page-home-visit {
+  .visit {
+    overflow: hidden;
+
+    // 左右2カラム(本文 + 写真)
+    .visit-block {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8rem;
+      padding-top: $section-space-120;
+
+      &--reverse {
+        flex-direction: row-reverse;
+
+        .btn-1 {
+          position: relative;
+          width: fit-content;
+          display: flex; // ブロックとして1行を占有
+          margin-top: 60px;
+          margin-inline: auto;
+          z-index: 1;
+        }
+      }
+
+      &__body {
+        width: 50%;
+      }
+
+      &__text {
+        position: relative;
+        line-height: 1.8;
+        letter-spacing: 4%;
+        z-index: 1;
+
+        p + p {
+          margin-top: 1.8rem;
+        }
+      }
+
+      // 写真 + 青い角丸(背面)
+      &__img {
+        width: 50%;
+        position: relative;
+        z-index: 0;
+
+        img {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: $border-radius_20;
+        }
+
+        &::before {
+          content: "";
+          position: absolute;
+          width: 300px;
+          height: 320px;
+          background-color: $color-blue_1;
+          border-radius: $border-radius_20;
+          top: -60px;
+          right: -35px;
+          z-index: -1;
+        }
+      }
+
+      // 反転時は青い背景が左下
+      &--reverse .visit-block__img::before {
+        width: 300px;
+        height: 320px;
+        top: auto;
+        right: auto;
+        bottom: -60px;
+        left: -35px;
+      }
+
+      @include mx.tb {
+        flex-direction: column;
+        gap: 5rem;
+
+        &--reverse {
+          flex-direction: column;
+        }
+        &__body,
+        &__img {
+          flex: none;
+          width: 100%;
+        }
+      }
+    }
+
+    // ご準備いただくもの
+    &__prepare {
+      padding-top: $section-space-120;
+
+      .prepare {
+        border: 2px solid $color-blue_3;
+        border-radius: $border-radius_20;
+        padding: 40px;
+        margin-bottom: 40px;
+
+        &__head {
+          display: flex;
+          align-items: center;
+          gap: 2rem;
+          margin-bottom: 40px;
+        }
+
+        &__title {
+          font-size: $fs-lg;
+          font-weight: $fw-bold;
+        }
+
+        &__icon {
+          width: 47px;
+          height: auto;
+        }
+
+        &__text {
+          line-height: 1.8;
+        }
+      }
+    }
+    .marquee {
+      &__text {
+        color: $color-beige;
+      }
+    }
+  }
+
+  .flow {
+    padding-top: $section-space-120;
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 4.8rem; // 三角が入る間隔
+      margin: 8rem auto 0;
+
+      .flow-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 6rem;
+        background-color: $color-beige;
+        border-radius: $border-radius_20;
+        padding: 40px 80px;
+
+        // 丸いアイコン
+        &__icon {
+          width: 15rem;
+          height: 15rem;
+          display: grid;
+          flex-shrink: 0;
+          place-items: center;
+          background-color: $color-white;
+          border-radius: 50%;
+
+          img {
+            width: 60%;
+            height: auto;
+          }
+        }
+
+        &__body {
+          flex: 1;
+        }
+
+        &__step {
+          font-family: $ff-Helvetica;
+          font-size: $fs-lg;
+          font-weight: $fw-bold;
+        }
+
+        // 見出し + 下線
+        &__title {
+          font-size: 3.2rem;
+          font-weight: $fw-bold;
+          border-bottom: 1px solid $color-brown_2;
+          padding-bottom: 0.8rem;
+          margin: 0 0 1.2rem;
+        }
+
+        &__text {
+          margin: 0;
+        }
+
+        @include mx.tb {
+          flex-direction: column;
+          gap: 2rem;
+          padding: 2.4rem 2rem;
+          text-align: center;
+
+          &__icon {
+            width: 9rem;
+            height: 9rem;
+          }
+
+          &__text {
+            text-align: left;
+          }
+        }
+      }
+    }
+
+    // カード間の下向き三角(最後のカードには付けない)
+    &__item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      bottom: -3.4rem;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-top: 1.4rem solid $color-brown_2;
+      border-right: 1.5rem solid transparent;
+      border-left: 1.5rem solid transparent;
+      transform: translateX(-50%);
+    }
+  }
+
+  .area {
+    position: relative;
+    isolation: isolate; // ::before を背面に閉じ込める
+    overflow: hidden;
+    padding-block: $section-space-120;
+    margin-bottom: $section-space-120;
+
+    // 背景:薄いピンクの日本地図
+    &::before {
+      content: "";
+      width: 100%;
+      position: absolute;
+      // inset: 0;
+      top: 200px;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: -1;
+      background: url("../img/area_bg-japan.jpg") no-repeat center / contain;
+      // 薄さを調整したい場合は opacity を追加
+      opacity: 0.8;
+    }
+
+    &__birds {
+      width: 150px; // まとまりの大きさ
+      height: 140px;
+      position: absolute;
+      top: 0;
+      left: 10%;
+      transform: scaleX(-1);
+      pointer-events: none; // 下のリンクのクリックを邪魔しない
+    }
+
+    &__bird {
+      position: absolute;
+      height: auto;
+
+      &--pink {
+        width: 45px;
+        top: 0;
+        left: 90px;
+      }
+
+      &--blue {
+        width: 45px;
+        top: 45px;
+        left: 45px;
+      }
+
+      &--green {
+        width: 45px;
+        top: 90px;
+        left: 0;
+      }
+    }
+
+    &__inner {
+      text-align: center;
+    }
+
+    // エリア地図(角丸)
+    &__map {
+      width: min(38rem, 100%);
+      margin: 0 auto;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: $border-radius_20;
+      }
+    }
+
+    &__text {
+      font-size: $fs-md;
+      margin: 6rem 0 0;
+    }
+
+    @include mx.sp {
+      &::before {
+        background-size: 150%;
+      } // 縦長の画面で日本地図が小さくなりすぎないように
+    }
+  }
+
+  .faq {
+    margin-bottom: $section-space-120;
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    &__btn {
+      display: flex; // ブロックとして1行を占有
+      width: fit-content;
+      margin-top: 40px;
+      margin-left: auto;
+    }
+  }
+}

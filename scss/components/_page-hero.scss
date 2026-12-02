@@ -1,0 +1,164 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+.page-hero {
+  // ヘッダー(固定)の高さぶん下げる
+  padding-top: $section-space-120;
+  padding-inline: 16px;
+  
+
+  @include mx.sp {
+    padding-top: 80px;
+  }
+
+  &__breadcrumb {
+    margin-bottom: 16px;
+  }
+
+  // 背景写真 + 円
+  &__visual {
+    width: 100%;
+    height: clamp(260px, 34.5vw, 470px);   // 最小260px / 画面幅に比例 / 最大470px
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border-radius: $border-radius_20;
+    
+    // 画像の上にかぶせる色
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(247, 244, 239, 0.2);
+      pointer-events: none;
+      z-index: 1;                          // 画像より前
+    }
+  }
+  
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // 中央の半透明の円
+  &__circle {
+    height: 80%;            // 枠の高さの72%(上下に余白を残す)
+    aspect-ratio: 1 / 1;    // 幅は高さに合わせて自動(正円) 
+    isolation: isolate;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    
+    // 背景
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("../img/background-renga.webp") no-repeat center / 148%;
+      opacity: 0.5;
+      z-index: -1;
+    }
+  }
+
+  &__title {
+    color: $color-brown_2;
+    font-size: $fs-lg;
+    font-weight: $fw-bold;
+    font-family: $ff-Helvetica;
+    text-align: center;
+    margin: 0 0 20px;
+  }
+
+  &__en {
+    color: $color-brown_2;
+    font-family: $ff-Helvetica;
+    margin: 0;
+  }
+
+  // ページ内リンクの並び
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 20px;
+    list-style: none;
+    padding: 0;
+    margin-block: 20px;
+  }
+}
+
+// ===== パンくず =====
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: $fw-bold;
+  color: $color-brown_2;
+
+  &__item {
+    // 項目の間に「●」
+    & + &::before {
+      width: 5px;
+      height: 5px;
+      content: "";
+      display: inline-block;
+      vertical-align: middle;
+      background-color: $color-brown_2;
+      border-radius: 50%;
+      margin: 0 10px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      @media (hover: hover) {
+        &:hover { opacity: 0.6; }
+      }
+    }
+  }
+}
+
+// ===== ページ内リンクボタン(青い枠の丸ボタン + 下向き矢印) =====
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: $fw-medium;
+  color: $color-blue_3;
+  text-decoration: none;
+  background-color: $color-white;
+  border: 2px solid $color-blue_3;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 10px 20px;
+
+  // 下向きの「v」
+  &::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: $color-white;
+      background-color: $color-blue_3;
+    }
+  }
+}

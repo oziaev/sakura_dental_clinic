@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96.79 111.37">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #f7c8d6;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5 {
+        stroke: #231815;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5 {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .cls-1, .cls-2, .cls-4, .cls-5 {
+        stroke-width: 4px;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        stroke-width: 3px;
+      }
+
+      .cls-3, .cls-4 {
+        fill: none;
+      }
+
+      .cls-4 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-5 {
+        fill: #9fd9f6;
+      }
+    </style>
+  </defs>
+  <g id="icon">
+    <g>
+      <g>
+        <polygon class="cls-2" points="88.29 93.23 53.47 93.23 46.97 2 94.79 2 88.29 93.23"/>
+        <line class="cls-4" x1="46.97" y1="13.44" x2="94.79" y2="13.44"/>
+        <rect class="cls-5" x="59.14" y="93.23" width="23.48" height="16.14"/>
+      </g>
+      <g>
+        <path class="cls-1" d="M15.13,109.37c-2.67-.08-4.72-2.41-4.72-5.08v-59.42c0-1.13.39-2.22,1.11-3.09l7.96-9.7V7.08c0-2.67,2.06-5,4.72-5.08,2.76-.08,5.03,2.13,5.03,4.87v26.94c0,1.13-.39,2.22-1.11,3.09l-6.38,7.78c-1.02,1.24-1.58,2.8-1.58,4.41v55.39c0,2.74-2.26,4.96-5.03,4.87Z"/>
+        <rect class="cls-2" x="2" y="5.43" width="17.39" height="24.08"/>
+        <line class="cls-3" x1="8.55" y1="13.46" x2="17.98" y2="13.46"/>
+        <line class="cls-3" x1="8.55" y1="21.48" x2="17.98" y2="21.48"/>
+      </g>
+    </g>
+  </g>
+</svg>

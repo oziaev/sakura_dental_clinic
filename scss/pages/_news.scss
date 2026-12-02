@@ -1,0 +1,67 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+#page-news {
+  .page-hero {
+    margin-bottom: 20px;
+  }
+
+  .news-list {
+    margin-bottom: $section-space-120;
+
+    &__filter {
+      padding-inline: 16px;
+      margin-bottom: $section-space-120;
+    }
+    // カテゴリーボタン(既存の .page-link を再利用)
+    &__filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+    }
+
+    // 選択中は塗りつぶし
+    .page-link.is-current {
+      color: $color-white;
+      background-color: $color-blue_3;
+    }
+
+    &__list {
+      max-width: 1000px;
+    }
+
+    &__item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      border-bottom: 1px solid $color-beige;
+      padding: 2.4rem 0;
+    }
+
+    &__date {
+      flex-shrink: 0;
+    }
+
+    &__category {
+      flex-shrink: 0;
+      text-align: center;
+      color: $color-white;
+      background-color: $color-blue_3;
+      border-radius: $border-radius_20;
+      padding: 0.5rem 2rem;
+    }
+
+    &__text {
+      flex: 1;
+    }
+
+    @include mx.sp {
+      &__item {
+        flex-wrap: wrap;
+      }
+      &__text {
+        flex-basis: 100%;
+      }
+    }
+  }
+}

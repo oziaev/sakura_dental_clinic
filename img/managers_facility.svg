@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_レイヤー_2" data-name="レイヤー 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594.05 196.69">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #5096c8;
+      }
+
+      .cls-2 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        fill: #bababa;
+      }
+
+      .cls-4 {
+        fill: #6b6b6b;
+      }
+
+      .cls-5 {
+        fill: #4aa3d5;
+      }
+    </style>
+  </defs>
+  <g id="_レイヤー_2-2" data-name="レイヤー 2">
+    <g>
+      <rect class="cls-1" x="170.3" width="253.44" height="104.73"/>
+      <g>
+        <rect class="cls-3" y="35.32" width="594.05" height="161.38"/>
+        <g>
+          <g>
+            <rect class="cls-2" x="13.57" y="54.46" width="207.07" height="11.54"/>
+            <rect class="cls-2" x="13.57" y="88.1" width="207.07" height="11.53"/>
+            <rect class="cls-2" x="13.57" y="121.74" width="207.07" height="11.54"/>
+            <g>
+              <rect class="cls-5" x="41.38" y="54.46" width="5.39" height="11.54"/>
+              <rect class="cls-5" x="90.06" y="54.46" width="5.39" height="11.54"/>
+              <rect class="cls-5" x="138.75" y="54.46" width="5.38" height="11.54"/>
+              <rect class="cls-5" x="187.44" y="54.46" width="5.37" height="11.54"/>
+            </g>
+            <g>
+              <rect class="cls-5" x="41.38" y="88.1" width="5.39" height="11.53"/>
+              <rect class="cls-5" x="90.06" y="88.1" width="5.39" height="11.53"/>
+              <rect class="cls-5" x="138.75" y="88.1" width="5.38" height="11.53"/>
+              <rect class="cls-5" x="187.44" y="88.1" width="5.37" height="11.53"/>
+            </g>
+            <g>
+              <rect class="cls-5" x="41.38" y="121.74" width="5.39" height="11.54"/>
+              <rect class="cls-5" x="90.06" y="121.74" width="5.39" height="11.54"/>
+              <rect class="cls-5" x="138.75" y="121.74" width="5.38" height="11.54"/>
+              <rect class="cls-5" x="187.44" y="121.74" width="5.37" height="11.54"/>
+            </g>
+          </g>
+          <g>
+            <rect class="cls-2" x="373.4" y="54.46" width="207.08" height="11.54"/>
+            <rect class="cls-2" x="373.4" y="88.1" width="207.08" height="11.53"/>
+            <rect class="cls-2" x="373.4" y="121.74" width="207.08" height="11.54"/>
+            <g>
+              <rect class="cls-5" x="401.22" y="54.46" width="5.37" height="11.54"/>
+              <rect class="cls-5" x="449.91" y="54.46" width="5.38" height="11.54"/>
+              <rect class="cls-5" x="498.59" y="54.46" width="5.38" height="11.54"/>
+              <rect class="cls-5" x="547.29" y="54.46" width="5.37" height="11.54"/>
+            </g>
+            <g>
+              <rect class="cls-5" x="401.22" y="88.1" width="5.37" height="11.53"/>
+              <rect class="cls-5" x="449.91" y="88.1" width="5.38" height="11.53"/>
+              <rect class="cls-5" x="498.59" y="88.1" width="5.38" height="11.53"/>
+              <rect class="cls-5" x="547.29" y="88.1" width="5.37" height="11.53"/>
+            </g>
+            <g>
+              <rect class="cls-5" x="401.22" y="121.74" width="5.37" height="11.54"/>
+              <rect class="cls-5" x="449.91" y="121.74" width="5.38" height="11.54"/>
+              <rect class="cls-5" x="498.59" y="121.74" width="5.38" height="11.54"/>
+              <rect class="cls-5" x="547.29" y="121.74" width="5.37" height="11.54"/>
+            </g>
+          </g>
+        </g>
+        <g>
+          <rect class="cls-4" x="238.14" y="132.2" width="117.77" height="11.5"/>
+          <g>
+            <rect class="cls-2" x="251.16" y="155.51" width="41.47" height="41.18"/>
+            <rect class="cls-2" x="301.37" y="155.51" width="41.5" height="41.18"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

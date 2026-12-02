@@ -1,0 +1,122 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+.fixed-cta {
+  position: fixed;
+  z-index: 90;              // header(100)より下、本文より上
+
+  // ===== PC:右端に縦長タブ =====
+  top: 50%;
+  right: 0;
+  // transform: translateY(-50%);
+
+  &__list {
+    display: flex;
+    flex-direction: column-reverse;   // PC は 診療時間 → アクセス の順
+    background-color: $color-white;
+    border: 1px solid $color-blue_3;
+    border-right: none;
+    border-radius: 20px 0 0 20px;
+  }
+
+  &__item {
+    // PC ではアクセスと診療時間の間に区切り線
+    & + & {
+      border-bottom: 2px solid $color-blue_3;
+    }
+
+    // 電話は PC では出さない
+    &--tel {
+      display: none;
+    }
+  }
+
+  &__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    padding: 24px 12px;
+
+    @media (hover: hover) {
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: auto;
+  }
+
+  // 縦書き
+  &__text {
+    font-weight: $fw-bold;
+    letter-spacing: 0.1em;
+    writing-mode: vertical-rl;
+  }
+
+  // ===== SP:画面下に横長バー =====
+  @include mx.sp {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: none;
+
+    &__list {
+      flex-direction: row;            // 横並び(HTML の順:アクセス・診療時間・電話)
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid $color-blue_3;
+      border-radius: 16px 16px 0 0;
+      padding: 0;
+    }
+
+    &__item {
+      flex: 1;
+
+      & + & {
+        border-bottom: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      // アクセスと診療時間の間の縦線
+      &:nth-child(1) {
+        border-right: 2px solid $color-blue_3;
+      }
+
+      // 電話を表示(青背景)
+      &--tel {
+        display: block;
+        flex: 1.6;
+        background-color: $color-blue_3;
+
+        .fixed-cta__link {
+          color: $color-white;
+        }
+      }
+    }
+
+    &__link {
+      height: 100%;
+      flex-direction: row;            // アイコンと文字を横並びに
+      justify-content: center;
+      gap: 6px;
+      padding: 14px 6px;
+    }
+
+    &__icon {
+      width: 20px;
+    }
+
+    &__text {
+      font-size: 1.2rem;
+      writing-mode: horizontal-tb;    // 横書きに戻す
+    }
+  }
+}

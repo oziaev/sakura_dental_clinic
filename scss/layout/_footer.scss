@@ -1,0 +1,388 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+.footer {
+  position: relative;
+  padding-bottom: 40px;
+
+  // ===== 上部:空の背景(上が青、下へ白にグラデーション) =====
+  &__info {
+    position: relative;
+    isolation: isolate; // ::before を背面に収める
+    overflow: hidden; // 円がはみ出して横スクロールが出るのを防ぐ
+    padding-top: 220px;
+    margin-bottom: $section-space-120;
+
+    @include mx.sp {
+      padding-top: $section-space-120;
+    }
+
+    // 巨大な円(上辺の弧を作る)
+    &::before {
+      width: 130%; // 大きいほど弧が緩やか
+      height: 100%; // 下は白へのグラデーションで消える
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      background: linear-gradient(180deg, rgba(185, 222, 248, 1), #ffffff 100%);
+      border-radius: 50% 50% 0 0 / 120px 120px 0 0;
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+  }
+
+  // 雲と鳥のまとまり(背景の弧の上に重ねる)
+  &__deco {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  // 雲(パーセントで置くと画面幅が変わっても位置が追従する)
+  &__cloud {
+    height: auto;
+    position: absolute;
+
+     // 中央左の大きい雲
+    &--1 { 
+      width: 150px; 
+      top: 5%; 
+      left: 16%; 
+      opacity: .4;
+    } 
+
+    // 左下の小さい雲
+    &--2 { 
+      width: 135px; 
+      top: 20%; 
+      left: 2%;  
+      opacity: .6;
+    }   
+
+    // 右の大きい雲
+    &--3 { 
+      width: 220px; 
+      top: 10%; 
+      right: 4%; 
+      opacity: .6;
+    }   
+  }
+
+  // 鳥
+  &__bird {
+    height: auto;
+    position: absolute;
+    transform: scaleX(-1);
+
+    &--pink  { 
+      width: 70px; 
+      top: 0;  
+      right: 22%;
+    }
+
+    &--green { 
+      width: 48px; 
+      top: 18%; 
+      right: 26%; 
+    }
+  }
+
+  &__info-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    z-index: 1;
+  }
+
+  &__clinic {
+    flex: 0 0 48%;
+  }
+
+  &__clinic-name {
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    margin-bottom: 20px;
+  }
+
+  &__subjects {
+    border-bottom: 1px solid $color-blue_3;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+
+  &__address {
+    font-size: $fs-base;
+    font-style: normal;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  // 「マップを見る」の小さなボタン
+  &__map-link {
+    font-size: 1.2rem;
+    display: inline-block;
+    text-decoration: none;
+    border: 1px solid $color-blue_3;
+    border-radius: $border-radius_20;
+    padding: 5px 13px 5px 10px;
+    margin-left: 6px;
+    
+  }
+  
+  &__pin {
+    width: 11px;
+    height: auto;
+    display: inline-block;
+    vertical-align: middle;     // 文字の中央に揃える
+    margin-left: 6px;
+  }
+
+  &__jr {
+    font-weight: $fw-medium;
+  }
+
+  &__tel-note {
+    font-size: $fs-base;
+    font-weight: $fw-medium;
+    color: $color-blue_3;
+    margin: 12px 0 4px;
+  }
+
+  &__tel {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: $ff-Helvetica;
+    font-size: $fs-xl;
+    font-weight: $fw-bold;
+    color: $color-blue_3;
+    text-decoration: none;
+    border-bottom: 1px solid $color-blue_3;
+    padding-bottom: 20px;
+
+    img {
+      width: 40px;
+      height: auto;
+      color: $color-blue_3;
+    }
+  }
+
+  // カード利用案内(青い枠)
+  &__card {
+    text-align: center;
+    background-color: $color-white;
+    border: 1px solid $color-blue_3;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-top: 24px;
+
+    p {
+      font-size: $fs-base;
+      font-weight: $fw-medium;
+      margin: 0 0 12px;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      margin: 0 auto;
+    }
+  }
+
+  // マップ(iframe)
+  &__map {
+    flex: 1;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 12px;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+  }
+
+  // ===== 外来診療時間 =====
+  &__hours {
+    margin-bottom: 30px;
+  }
+
+  &__table-wrap {
+    overflow-x: auto; // SP では横スクロール
+    margin-bottom: 20px;
+  }
+
+  &__hours-note {
+    text-align: left;
+  }
+
+  // ===== 写真 + ナビ =====
+  &__nav-area {
+    position: relative;
+    display: flex;
+    isolation: isolate; 
+    overflow: hidden;
+    background-color: $color-beige;
+    border-radius: 20px;
+    // z-index: -2;
+    
+    // グリッド背景
+    &::before {
+      content: "";
+      position: absolute;
+      // inset: 0;
+      inset: 0 -30px 0 0; 
+      background: url("../img/background-renga.webp") no-repeat right center / cover;
+      opacity: 0.7;
+      z-index: -1;
+    }
+  }
+
+  &__photo {
+    flex: 0 0 55%;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__nav-box {
+    position: relative;
+    flex: 1;
+    padding: 40px 50px;
+    // z-index: 5;
+
+    @include mx.sp {
+      padding: 15px;
+    }
+  }
+
+  // 「訪問歯科は〜」の茶色い帯
+  &__notice {
+    color: $color-white;
+    font-size: $fs-base;
+    font-weight: $fw-medium;
+    text-align: center;
+    background-color: $color-brown_2;
+    border-radius: $border-radius_20;
+    padding: 20px 30px;
+    margin: 0 0 20px;
+  }
+
+  &__nav-list {
+    list-style: none;
+    border-top: 1px solid $color-brown_2;
+    padding: 20px 0 0;
+
+    a {
+      display: block;
+      font-weight: $fw-medium;
+      transition: opacity 0.3s ease;
+      padding: 8px 18px;
+
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.6;
+        }
+      }
+    }
+  }
+
+  &__logo {
+    width: 150px;
+    display: block;
+    position: absolute;
+    right: 50px;
+    bottom: 40px;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  &__copy {
+    margin: 40px 0 0;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: $fw-bold;
+    color: $color-brown_2;
+  }
+
+  // ===== tb 以下 =====
+  @include mx.tb {
+    &__info-inner {
+      flex-direction: column;
+    }
+    &__clinic {
+      flex: none;
+      width: 100%;
+    }
+    &__map {
+      width: 100%;
+      flex: none;
+    }
+    &__nav-area {
+      flex-direction: column;
+    }
+    &__photo {
+      flex: none;
+    }
+    &__logo {
+      position: static;
+      margin: 0 auto 0;
+    }
+  }
+
+  // SP:下部固定 CTA に隠れないよう余白
+  @include mx.sp {
+    padding-bottom: 80px;
+  }
+}
+
+// ===== 診療時間の表(コンポーネント) =====
+.hours-table {
+  width: 100%;
+  min-width: 960px; // 狭い画面で潰れない(横スクロール)
+  table-layout: fixed; 
+  text-align: center;
+  background-color: $color-beige;
+  border-collapse: collapse;
+  border-radius: 20px;
+  overflow: hidden;
+
+  thead th {
+    color: $color-white;
+    background-color: $color-brown_2;
+    padding: 20px;
+  }
+
+  tbody th,
+  tbody td {
+    font-family: $ff-Helvetica;
+    white-space: nowrap;
+    padding: 20px;
+  }
+
+  small {
+    font-size: $fs-text;
+  }
+
+  @include mx.sp {
+    footer {
+      padding-bottom: 64px; // バーの高さ分
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+#page-faq {
+  margin-bottom: $section-space-120;
+  
+  .faq-group {
+    padding-top: $section-space-120;
+
+      &__list {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      &__btn {
+        display: flex; // ブロックとして1行を占有
+        width: fit-content;
+        margin-top: 40px;
+        margin-left: auto;
+      }
+  }
+}
