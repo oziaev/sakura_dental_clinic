@@ -387,7 +387,7 @@ span {
 }
 .header.is-scrolled .header__tel {
   padding: 10px 28px;
-  font-size: 1.375rem;
+  font-size: 2rem;
   border-radius: 999px;
 }
 @media (max-width: 1240px) {
@@ -1326,21 +1326,21 @@ body.is-fixed {
   position: absolute;
 }
 #top .fv__illust--car {
-  width: 7vw;
+  width: min(7vw, 9%);
   top: 49%;
-  left: 1.4vw;
+  left: min(1.4vw, 1.5%);
   top: 400px;
   z-index: 1;
 }
 #top .fv__illust--house {
-  width: 7vw;
+  width: min(7vw, 9%);
   top: 37%;
-  left: 5.5vw;
+  left: min(5.5vw, 5.5%);
   top: 300px;
   z-index: 0;
 }
 #top .fv__slider {
-  width: 38.9vw;
+  width: min(38.9vw, 46%);
   height: 50%;
   position: absolute;
   top: 12%;
@@ -1378,19 +1378,24 @@ body.is-fixed {
      object-fit: cover;
 }
 #top .fv__sub-img--left {
-  width: 24.3vw;
+  width: min(24.3vw, 30%);
   height: 28%;
   top: 62%;
   left: 0;
 }
 #top .fv__sub-img--right {
-  width: 18vw;
+  width: min(18vw, 22%);
   height: 21%;
   top: 74%;
-  right: 6.9vw;
+  right: min(6.9vw, 7%);
 }
 #top .fv__footprints {
   bottom: 0;
+}
+@media (max-width: 430px) {
+  #top .fv__footprints {
+    display: none;
+  }
 }
 #top .fv__birds {
   width: 150px;
@@ -2454,17 +2459,20 @@ body.is-fixed {
     margin: 0;
     width: 100%;
   }
-  #first-visit .value__list .value__item {
+  #first-visit .value__list .value__item,
+  #first-visit .value__list .value__item.fadein {
     grid-area: 1/1;
     margin: 0;
     opacity: 0;
     transform: translateY(40px);
     transition: opacity 0.7s ease, transform 0.7s ease;
+    will-change: opacity, transform;
     pointer-events: none;
   }
-  #first-visit .value__list .value__item.active {
+  #first-visit .value__list .value__item.active,
+  #first-visit .value__list .value__item.fadein.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
   #first-visit .value__list .value-card,
   #first-visit .value__list .value-card--right {

@@ -26,7 +26,7 @@
     opacity: 0;
     visibility: hidden;
     transition: width 0.4s ease;
-    margin-right: auto;      // ナビと電話を右に寄せる
+    margin-right: auto; // ナビと電話を右に寄せる
 
     img {
       display: block;
@@ -55,7 +55,7 @@
     border-radius: $border-radius_20;
     box-shadow: 0 2px 4px rgba(52, 36, 26, 0.2);
     // padding: 20px;
-    padding: 0 16px; 
+    padding: 0 16px;
   }
 
   &__list {
@@ -92,7 +92,11 @@
     text-decoration: none;
     background-color: $color-blue_3;
     border-radius: $border-radius_20;
-    transition: padding 0.3s ease, font-size 0.3s ease, border-radius 0.3s ease, transform 0.3s ease; // opacity を追加
+    transition:
+      padding 0.3s ease,
+      font-size 0.3s ease,
+      border-radius 0.3s ease,
+      transform 0.3s ease; // opacity を追加
     padding: 20px 28px;
 
     img {
@@ -127,7 +131,7 @@
     .header__logo {
       width: clamp(150px, 14vw, 190px);
       // width: 210px;
-      visibility: visible; 
+      visibility: visible;
       opacity: 1;
     }
 
@@ -140,7 +144,7 @@
 
     .header__tel {
       padding: 10px 28px;
-      font-size: 1.375rem;
+      font-size: $fs-md;
       border-radius: 999px;
     }
   }
@@ -163,7 +167,7 @@
       border: none;
       border-radius: 50%;
       padding: 0;
-      z-index: 2;                 // 開いたメニューより前面に
+      z-index: 2; // 開いたメニューより前面に
     }
 
     &__toggle-bar {
@@ -171,7 +175,9 @@
       height: 3px;
       background-color: $color-white;
       border-radius: 2px;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
     }
 
     &__toggle-label {
@@ -184,14 +190,16 @@
       position: fixed;
       inset: 0;
       flex-direction: column;
-      align-items: flex-start;    // 縦・左揃え
+      align-items: flex-start; // 縦・左揃え
       justify-content: center;
       gap: 32px;
       overflow-y: auto;
       background-color: $color-white;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
       z-index: 1;
       padding: 120px 10% 60px;
     }
@@ -236,46 +244,46 @@
   }
 
   // ===== sp 以下:ヘッダーを低く =====
-@include mx.sp {
-  // 通常時(トップの FV 中)
-  & {
-    padding: 8px 12px 0;
-  }
-
-  // ハンバーガーボタンを小さく
-  &__toggle {
-    width: 56px;
-    height: 56px;
-    gap: 5px;
-  }
-  &__toggle-bar {
-    width: 26px;
-    height: 2px;
-  }
-  &__toggle-label {
-    font-size: 1.2rem;
-  }
-
-  // ロゴも少し小さく
-  &__logo {
-    width: 150px;
-  }
-
-  // スクロール後・下層ページ(is-scrolled)
-  &.is-scrolled {
-    .header__inner {
-      padding: 6px 12px;
+  @include mx.sp {
+    // 通常時(トップの FV 中)
+    & {
+      padding: 8px 12px 0;
     }
-    .header__logo {
-      width: 150px;   // 詳細度対策:is-scrolled の 210px を上書き
+
+    // ハンバーガーボタンを小さく
+    &__toggle {
+      width: 56px;
+      height: 56px;
+      gap: 5px;
+    }
+    &__toggle-bar {
+      width: 26px;
+      height: 2px;
+    }
+    &__toggle-label {
+      font-size: 1.2rem;
+    }
+
+    // ロゴも少し小さく
+    &__logo {
+      width: 150px;
+    }
+
+    // スクロール後・下層ページ(is-scrolled)
+    &.is-scrolled {
+      .header__inner {
+        padding: 6px 12px;
+      }
+      .header__logo {
+        width: 150px; // 詳細度対策:is-scrolled の 210px を上書き
+      }
     }
   }
-}
 }
 
 // 下層ページの main(または共通のクラス)
 .page-main {
-  padding-top: 96px;   // スクロール後のヘッダーの高さに合わせる
+  padding-top: 96px; // スクロール後のヘッダーの高さに合わせる
 }
 
 // 開いている間は背面をスクロールさせない
