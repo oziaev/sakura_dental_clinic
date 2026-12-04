@@ -92,17 +92,21 @@
       position: absolute;
 
       &--car {
-        width: 7vw;
+        width: min(7vw, 9%);
+        // width: 7vw;
         top: 49%;
-        left: 1.4vw;
+        // left: 1.4vw;
+        left: min(1.4vw, 1.5%);
         top: 400px;
         z-index: 1;
       }
 
       &--house {
-        width: 7vw;
+        width: min(7vw, 9%);
+        // width: 7vw;
         top: 37%;
-        left: 5.5vw;
+        left: min(5.5vw, 5.5%);
+        // left: 5.5vw;
         top: 300px;
         z-index: 0;
       }
@@ -110,10 +114,9 @@
 
     // 右の大きい写真(スライド)
     &__slider {
-      width: 38.9vw;
+      // width: 38.9vw;
+      width: min(38.9vw, 46%);
       height: 50%;
-      // width: 560px;
-      // height: 400px;
       position: absolute;
       top: 12%;
       right: 0;
@@ -155,23 +158,30 @@
       }
 
       &--left {
-        width: 24.3vw;
+        width: min(24.3vw, 30%);
+        // width: 24.3vw;
         height: 28%;
         top: 62%;
         left: 0;
       }
 
       &--right {
-        width: 18vw;
+        width: min(18vw, 22%);
+        // width: 18vw;
         height: 21%;
         top: 74%;
-        right: 6.9vw;
+        right: min(6.9vw, 7%); 
+        // right: 6.9vw;
       }
     }
 
     // 足跡(中央下)
     &__footprints {
       bottom: 0;
+
+      @include mx.sp {
+        display: none;
+      }
     }
 
     &__birds {
