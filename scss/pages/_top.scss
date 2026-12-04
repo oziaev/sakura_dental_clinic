@@ -171,13 +171,7 @@
 
     // 足跡(中央下)
     &__footprints {
-      width: 70px;
-      height: auto;
-      position: absolute;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
     }
 
     &__birds {
@@ -512,17 +506,23 @@
 
     &__item {
       text-align: center;
-
+      
       .service-card {
         width: 100%;
         height: 100%;
         background-color: $color-blue_1;
+        border: 3px solid $color-blue_1;
         border-radius: $border-radius_20;
         display: flex;
         flex-direction: column;
         align-items: center;
-        transition: background-color 0.3s ease;
+        transition: border 0.3s ease;
         padding: 30px 8px;
+        
+        &-red {
+          background-color: $color-pink;
+          border: 3px solid $color-pink;          
+        }
 
         &__icon {
           width: 120px;
@@ -566,12 +566,19 @@
             height: 15px;
           }
         }
+
         @media (hover: hover) {
           &:hover {
-            background-color: $color-pink; // ホバーでピンクに
+            border: 3px solid $color-blue_3;
 
             .service-card__arrow {
-              transform: scale(1.05); // 丸を大きく
+              transform: scale(1.1); // 丸を大きく
+            }
+          }
+          
+          &-red {
+            &:hover {
+              border: 3px solid rgba(216, 107, 125, 1);
             }
           }
         }
@@ -597,7 +604,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: url("/img/features_background.webp") no-repeat center / cover;
+      background: url("../img/features_background.webp") no-repeat center / cover;
       opacity: 0.4;
     }
 
@@ -722,29 +729,57 @@
         right: 90px;
       }
     }
+
+    @include mx.sp {
+      &__birds {
+        width: 120px; // まとまりの大きさ
+        height: 110px;
+      }
+
+      &__bird {
+        &--pink {
+          width: 30px;
+          top: 0;
+          left: 90px;
+        }
+
+        &--blue {
+          width: 30px;
+          top: 45px;
+          left: 60px;
+        }
+
+        &--green {
+          width: 30px;
+          top: 90px;
+          left: 20px;
+        }
+      }
+    }
   }
 
   .greeting {
     position: relative;
     overflow: hidden;
     margin-bottom: $section-space-120;
-
+    
     // 左端の縦書き透かし文字(共通 .bg-text を縦向きに)
     &__bg-text {
       position: absolute;
-      top: 300px;
-      left: -10px;
+      top: 40px;
+      left: -150px;
       writing-mode: vertical-rl;
       z-index: 0;
-
+      
       @include mx.tb {
+        left: 0;
         z-index: 2;
-        top: 280px;
       }
     }
-
+    
     &__inner {
       position: relative;
+      overflow: visible;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
@@ -760,9 +795,11 @@
     // 左:挨拶文ボックス
     &__message {
       width: 60%;
+      position: relative;
       background: $color-beige;
       border-radius: $border-radius_20;
       padding: 40px;
+      z-index: 1;
 
       @include mx.tb {
         width: 100%;
@@ -776,6 +813,8 @@
     // 右:院長
     &__doctor {
       width: 40%;
+      position: relative;
+      z-index: 1;
 
       @include mx.tb {
         width: 100%;
@@ -823,8 +862,17 @@
 
     &__photo {
       width: 100%;
-      height: auto;
+      // height: auto;
+      height: 370px;
       border-radius: $border-radius_20;
+
+      @include mx.tb {
+        height: 420px;
+      }
+
+      @include mx.sp {
+        height: 300px;
+      }
     }
 
     &__btn {
@@ -937,6 +985,33 @@
         left: 90px;
       }
     }
+
+    @include mx.sp {
+      &__birds {
+        width: 120px; // まとまりの大きさ
+        height: 110px;
+      }
+
+      &__bird {
+        &--pink {
+          width: 30px;
+          top: 0;
+          left: 90px;
+        }
+
+        &--blue {
+          width: 30px;
+          top: 45px;
+          left: 60px;
+        }
+
+        &--green {
+          width: 30px;
+          top: 90px;
+          left: 20px;
+        }
+      }
+    }
   }
 
   .blog {
@@ -951,13 +1026,7 @@
 
     // 足跡(中央下)
     &__footprints {
-      width: 70px;
-      height: auto;
-      position: absolute;
       bottom: -150px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
     }
 
     .blog-card {
@@ -966,8 +1035,9 @@
       flex-direction: column;
       text-decoration: none;
       background-color: $color-blue_2;
+      border: 3px solid $color-blue_2;
       border-radius: $border-radius_20;
-      transition: background-color 0.3s ease;
+      transition: border 0.3s ease;
       padding: 26px;
 
       @include mx.tb {
@@ -1021,7 +1091,8 @@
 
       @media (hover: hover) {
         &:hover {
-          background-color: $color-pink;
+          border: 3px solid $color-blue_3;
+          // background-color: $color-pink;
 
           .blog-card__img img {
             transform: scale(1.05);

@@ -11,7 +11,8 @@
 @use 'Layout/footer';
 
 
-// 3. Components（ボタン・タイトル・背景テキスト・faq）
+// 3. Components
+// （ボタン・タイトル・背景テキスト・faq・足跡）
 @use 'components/button';
 @use 'components/title';
 @use 'components/bg-text';
@@ -19,6 +20,7 @@
 @use 'components/marquee';
 @use 'components/page-hero';
 @use 'components/faq-item';
+@use 'components/footprints';
 
 
 // 4.pages

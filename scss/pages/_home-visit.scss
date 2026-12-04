@@ -133,6 +133,7 @@
 
   .flow {
     padding-top: $section-space-120;
+    margin-bottom: $section-space-120;
 
     &__list {
       display: flex;
@@ -248,7 +249,7 @@
       width: 150px; // まとまりの大きさ
       height: 140px;
       position: absolute;
-      top: 0;
+      top: 20px;
       left: 10%;
       transform: scaleX(-1);
       pointer-events: none; // 下のリンクのクリックを邪魔しない
@@ -300,6 +301,30 @@
     }
 
     @include mx.sp {
+      &__birds {
+        width: 120px; // まとまりの大きさ
+        height: 110px;
+      }
+
+      &__bird {
+        &--pink {
+          width: 30px;
+          top: 0;
+          left: 90px;
+        }
+
+        &--blue {
+          width: 30px;
+          top: 45px;
+          left: 60px;
+        }
+
+        &--green {
+          width: 30px;
+          top: 90px;
+          left: 20px;
+        }
+      }
       &::before {
         background-size: 150%;
       } // 縦長の画面で日本地図が小さくなりすぎないように

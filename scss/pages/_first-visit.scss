@@ -6,7 +6,8 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    padding-block: $section-space-120;
+    padding-top: $section-space-120;
+    padding-bottom: 240px;
     // margin-bottom: $section-space-120;
 
     // グリッド背景
@@ -134,13 +135,100 @@
 
     // 足跡(中央下)
     &__footprints {
-      width: 70px;
-      height: auto;
-      position: absolute;
-      bottom: 50px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
+      bottom: 100px;
+    }
+
+    @include mx.tb {
+      &__list .value-card,
+      &__list .value-card--right {
+        width: min(78vw, 420px); // 画面幅に比例して大きく
+        padding: 0 14%;
+        margin-bottom: 60px;
+      }
+
+      &__list .value-card {
+        &__digit {
+          font-size: clamp(3.6rem, 9vw, 6rem);
+        }
+        &__label {
+          font-size: clamp(1.6rem, 3vw, 2.4rem);
+        }
+        &__num {
+          margin-bottom: 1.6rem;
+        }
+        &__title {
+          font-size: clamp(2.3rem, 4vw, 2.8rem);
+          margin-bottom: 1rem;
+        }
+        &__text {
+          font-size: clamp(1.6rem, 2.2vw, 1.5rem);
+          line-height: 1.7;
+        }
+      }
+
+      // 重なり量も実際の円の幅に合わせる
+      &__list .value__item + .value__item {
+        margin-top: calc(min(78vw, 420px) * -0.2);
+      }
+    }
+
+    @include mx.sp {
+      overflow: clip;
+
+      &__birds {
+        display: none;
+      }
+
+      // ここから
+      &__scroll {
+        height: 500vh; // 円1枚あたり約100vh
+      }
+
+      &__stage {
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        display: grid;
+        place-items: center;
+        margin-top: -200px;
+        margin-bottom: -200px;
+      }
+
+      &__list {
+        display: grid;
+        place-items: center;
+        margin: 0;
+        width: 100%;
+
+        .value__item {
+          grid-area: 1 / 1; // 全部同じマスに重ねる
+          margin: 0; // PC の負マージンを解除
+          opacity: 0;
+          transform: translateY(40px);
+          transition:
+            opacity 0.7s ease,
+            transform 0.7s ease;
+          pointer-events: none;
+
+          &.active {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        .value-card,
+        .value-card--right {
+          align-self: center;
+          justify-self: center;
+          width: min(88vw, 360px);
+        }
+      }
+
+      &::before {
+        position: fixed; // absolute → fixed
+        inset: 0;
+        z-index: -1;
+      }
     }
   }
 
@@ -225,6 +313,7 @@
 
   .flow {
     padding-top: $section-space-120;
+    margin-bottom: $section-space-120;
 
     &__list {
       display: flex;
@@ -373,13 +462,7 @@
 
     // 足跡(中央下)
     &__footprints {
-      width: 70px;
-      height: auto;
-      position: absolute;
       bottom: 380px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
     }
 
     &__cta {
@@ -426,7 +509,9 @@
         }
 
         @include mx.sp {
-          &__tel { font-size: 2.8rem; }
+          &__tel {
+            font-size: 2.8rem;
+          }
         }
       }
     }
@@ -450,6 +535,5 @@
         left: -2rem;
       }
     }
-
   }
 }

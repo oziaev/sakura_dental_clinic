@@ -107,8 +107,8 @@ span {
 
 //共通
 .wrapper {
-  max-width: 1200px;
-  padding-inline: 16px;
+  max-width: 1230px;
+  padding-inline: 15px;
   margin-inline: auto;
 }
 
@@ -129,7 +129,7 @@ span {
     opacity: 0;
     transition: 1s ease;
 
-    &.active {
+    &.active-fadein {
         opacity: 1;
         transform: translateY(0);
     }
