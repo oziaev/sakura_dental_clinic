@@ -81,21 +81,21 @@ $(function () {
       const elemTop = $(this).offset().top;
       const scroll = $(window).scrollTop();
       const windowHeight = $(window).height();
-      
+
       if (scroll > elemTop - windowHeight + 100) {
         $(this).addClass("active-fadein");
       }
     });
   }
-  
+
   // 最初の実行
   fadeInOnScroll();
-  
+
   // スクロールごとに実行
   $(window).on("scroll", function () {
     fadeInOnScroll();
   });
-  
+
   // -------------------------------------
   // トップ:ブログ(tb 以下でスライダー / tb 2枚・sp 1枚)
   // -------------------------------------
@@ -109,11 +109,11 @@ $(function () {
           arrows: true,
           dots: true,
           infinite: true,
-          slidesToShow: 2,          // tb:2枚
+          slidesToShow: 2, // tb:2枚
           slidesToScroll: 1,
           responsive: [
             {
-              breakpoint: 431,      // 430px 以下(sp)
+              breakpoint: 431, // 430px 以下(sp)
               settings: { slidesToShow: 1 },
             },
           ],
@@ -127,32 +127,48 @@ $(function () {
   blogMq.addEventListener("change", toggleBlogSlider);
   toggleBlogSlider();
 
-
   // -------------------------------------
-// value:SP のみ、スクロールで円を切り替え
-// -------------------------------------
-const valueScroll = document.querySelector(".value__scroll");
-const valueItems = document.querySelectorAll(".value__item");
-const valueMq = window.matchMedia("(max-width: 430px)");
+  // value:SP のみ、スクロールで円を切り替え
+  // -------------------------------------
+  const valueScroll = document.querySelector(".value__scroll");
+  const valueItems = document.querySelectorAll(".value__item");
+  const valueMq = window.matchMedia("(max-width: 430px)");
 
-function updateValue() {
-  if (!valueMq.matches) {
-    valueItems.forEach((el) => el.classList.remove("active"));
-    return;
+  function updateValue() {
+    if (!valueMq.matches) {
+      valueItems.forEach((el) => el.classList.remove("active"));
+      return;
+    }
+
+    const rect = valueScroll.getBoundingClientRect();
+    const total = rect.height - window.innerHeight; // 固定されている間のスクロール量
+    const progress = Math.min(Math.max(-rect.top / total, 0), 0.999);
+    const index = Math.floor(progress * valueItems.length);
+
+    valueItems.forEach((el, i) => el.classList.toggle("active", i === index));
   }
 
-  const rect = valueScroll.getBoundingClientRect();
-  const total = rect.height - window.innerHeight;       // 固定されている間のスクロール量
-  const progress = Math.min(Math.max(-rect.top / total, 0), 0.999);
-  const index = Math.floor(progress * valueItems.length);
+  if (valueScroll && valueItems.length) {
+    window.addEventListener("scroll", updateValue);
+    window.addEventListener("resize", updateValue);
+    updateValue();
+  }
 
-  valueItems.forEach((el, i) => el.classList.toggle("active", i === index));
-}
+  // FAQ アコーディオン(全ブラウザで滑らかに開閉)
+  $(".faq-item__question").on("click", function (e) {
+    e.preventDefault(); // details の標準の開閉を止める
 
-if (valueScroll && valueItems.length) {
-  window.addEventListener("scroll", updateValue);
-  window.addEventListener("resize", updateValue);
-  updateValue();
-}
+    const $item = $(this).closest(".faq-item");
+    const $answer = $item.find(".faq-item__answer");
 
+    if ($item.hasClass("is-open")) {
+      $item.removeClass("is-open");
+      $answer.stop(true, true).slideUp(300, function () {
+        $item.removeAttr("open");
+      });
+    } else {
+      $item.attr("open", "").addClass("is-open");
+      $answer.hide().stop(true, true).slideDown(300);
+    }
+  });
 });
