@@ -31,6 +31,7 @@
     // 各行(下に青い点線)
     &__item {
       display: flex;
+      color: $color-black;
       align-items: center;
       gap: 4rem;
       border-bottom: 2px dotted $color-blue_3;

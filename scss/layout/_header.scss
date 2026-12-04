@@ -60,13 +60,16 @@
 
   &__list {
     display: flex;
-    justify-content: space-between;
+    // justify-content: space-between;
+    justify-content: center;
+    gap: clamp(8px, 1vw, 20px);
 
     a {
       font-weight: $fw-bold;
       text-decoration: none;
-      padding: 10px;
+      white-space: nowrap;
       transition: opacity 0.3s ease;
+      padding: 10px;
 
       @media (hover: hover) {
         &:hover {

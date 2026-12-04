@@ -1,0 +1,13 @@
+@use "../mixin" as mx;
+@use "../base/base" as *;
+
+  // 足跡(中央下)
+    .footprints {
+      width: 70px;
+      height: auto;
+      position: absolute;
+      bottom: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }

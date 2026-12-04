@@ -83,7 +83,7 @@ $(function () {
       const windowHeight = $(window).height();
       
       if (scroll > elemTop - windowHeight + 100) {
-        $(this).addClass("active");
+        $(this).addClass("active-fadein");
       }
     });
   }
@@ -126,5 +126,33 @@ $(function () {
 
   blogMq.addEventListener("change", toggleBlogSlider);
   toggleBlogSlider();
+
+
+  // -------------------------------------
+// value:SP のみ、スクロールで円を切り替え
+// -------------------------------------
+const valueScroll = document.querySelector(".value__scroll");
+const valueItems = document.querySelectorAll(".value__item");
+const valueMq = window.matchMedia("(max-width: 430px)");
+
+function updateValue() {
+  if (!valueMq.matches) {
+    valueItems.forEach((el) => el.classList.remove("active"));
+    return;
+  }
+
+  const rect = valueScroll.getBoundingClientRect();
+  const total = rect.height - window.innerHeight;       // 固定されている間のスクロール量
+  const progress = Math.min(Math.max(-rect.top / total, 0), 0.999);
+  const index = Math.floor(progress * valueItems.length);
+
+  valueItems.forEach((el, i) => el.classList.toggle("active", i === index));
+}
+
+if (valueScroll && valueItems.length) {
+  window.addEventListener("scroll", updateValue);
+  window.addEventListener("resize", updateValue);
+  updateValue();
+}
 
 });

@@ -21,6 +21,7 @@
     flex-shrink: 0;
     width: 30px;
     height: 30px;
+    transition: transform 0.3s ease;
 
     // 丸
     &::before {
@@ -31,7 +32,6 @@
       inset: 0;
       border: 1px solid $color-white;
       border-radius: $border-radius_50;
-      transition: transform 0.3s ease;
     }
 
     .arrow {
@@ -50,8 +50,12 @@
       transform: scale(1.05);
     }
 
-    &:hover .btn-1__icon::before {
-      transform: scale(1.05);
+    // &:hover .btn-1__icon::before {
+    //   // transform: scale(1.1);
+    // }
+
+    &:hover .btn-1__icon {
+      transform: scale(1.3);
     }
   }
 }

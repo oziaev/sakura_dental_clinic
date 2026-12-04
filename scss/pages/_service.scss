@@ -12,14 +12,17 @@
       list-style: none;
 
       .service-menu {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 10px 30px;
+        &__link {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 10px 30px;
+        }
 
         &__title {
           font-size: 3.2rem;
           font-weight: $fw-bold;
+          transition: opacity 0.3s ease;
           margin-bottom: 40px;
         }
 
@@ -27,6 +30,7 @@
           width: 100%;
           height: auto;
           display: block;
+          transition: opacity 0.3s ease;
           margin-bottom: 40px;
         }
 
@@ -35,6 +39,7 @@
           flex: 1; // ボタンの高さを行ごとに揃える
           line-height: 1.8;
           letter-spacing: 2%;
+          transition: opacity 0.3s ease;
           margin-bottom: 40px;
         }
       }
@@ -53,6 +58,22 @@
       &__list {
         grid-template-columns: 1fr;
         gap: 6rem;
+      }
+    }
+
+    @media (hover: hover) {
+      .service-menu__link {
+        &:hover {
+          .service-menu__title,
+          .service-menu__img,
+          .service-menu__text {
+            opacity: 0.8;
+          }
+
+          .btn-1__icon {
+            transform: scale(1.1);
+          }
+        }
       }
     }
   }
@@ -115,13 +136,7 @@
 
     // 足跡(中央下)
     &__footprints {
-      width: 70px;
-      height: auto;
-      position: absolute;
       bottom: 50px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
     }
 
     @include mx.tb {

@@ -2,6 +2,9 @@
 @use "../base/base" as *;
 
 .faq-item {
+  // 開閉アニメーション
+  interpolate-size: allow-keywords;
+  
   // 青い質問バー
   &__question {
     position: relative;
@@ -39,16 +42,23 @@
     transition: transform 0.3s ease;
   }
 
-  // 開いたら「^」向きに回転(JS の is-open と連動)
-  &.is-open &__icon {
-    transform: translateY(-30%) rotate(-135deg);
-  }
-
   // ベージュの回答
   &__answer {
     margin-top: 10px;
     padding: 20px 40px;
     background-color: $color-beige;
     border-radius: 20px;
+  }
+
+  &::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.4s ease,
+      content-visibility 0.4s allow-discrete;
+  }
+
+  &[open]::details-content {
+    height: auto;
   }
 }

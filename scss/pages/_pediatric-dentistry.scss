@@ -19,8 +19,7 @@
     // 写真 + 青い角丸(背面)
     &__img {
       position: relative;
-      flex: 0 0 50%;
-      // 左へ、wrapper の余白 + padding ぶん食い込ませる
+      flex: 0 0 calc(50% + var(--edge) + 16px);
       margin-left: calc(var(--edge) * -1 - 16px);
       z-index: 0;
 
@@ -88,6 +87,7 @@
       }
 
       .care-block__img {
+        flex: 0 0 calc(50% + var(--edge) + 16px);
         margin-left: 0;
         margin-right: calc(var(--edge) * -1 - 16px);
 
@@ -124,17 +124,6 @@
         width: 100%;
         padding-inline: 0;
       }
-    }
-
-    // 足跡(中央下)
-    .pediatric__footprints {
-      width: 70px;
-      height: auto;
-      position: absolute;
-      bottom: -50px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
     }
   }
 

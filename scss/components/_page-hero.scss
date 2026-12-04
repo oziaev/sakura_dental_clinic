@@ -78,11 +78,18 @@
     font-family: $ff-Helvetica;
     text-align: center;
     margin: 0 0 20px;
+    
+    @include mx.tb {
+      font-size: $fs-md;
+      margin: 0 0 10px;
+      
+    }
   }
 
   &__en {
     color: $color-brown_2;
     font-family: $ff-Helvetica;
+    line-height: 100%;
     margin: 0;
   }
 
@@ -143,6 +150,10 @@
   border-radius: 999px;
   transition: background-color 0.3s ease, color 0.3s ease;
   padding: 10px 20px;
+  
+  @include mx.sp {
+    padding: 6px 15px;
+  }
 
   // 下向きの「v」
   &::after {
