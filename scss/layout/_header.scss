@@ -6,7 +6,7 @@
   position: fixed;
   top: 0;
   left: 0;
-  padding: 10px 24px 0;
+  padding: 10px 20px 0;
   z-index: 100;
 
   &__inner {
@@ -14,13 +14,13 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 24px;
+    gap: 16px;
   }
 
   // 小さいロゴ(FV 通過後に表示)
   &__logo {
-    width: 210px;
-    // width: clamp(150px, 14vw, 190px);
+    width: 0px;
+    // width: 210px;
     display: block;
     flex-shrink: 0;
     opacity: 0;
@@ -40,7 +40,7 @@
     display: flex;
     flex: 1;
     align-items: center;
-    gap: 24px;
+    gap: 10px;
   }
 
   // ハンバーガーボタン(PC では非表示)
@@ -54,8 +54,7 @@
     background-color: $color-white;
     border-radius: $border-radius_20;
     box-shadow: 0 2px 4px rgba(52, 36, 26, 0.2);
-    // padding: 20px;
-    padding: 0 16px;
+    padding: 0 10px;
   }
 
   &__list {
@@ -65,15 +64,31 @@
     gap: clamp(8px, 1vw, 20px);
 
     a {
+      position: relative;
       font-weight: $fw-bold;
       text-decoration: none;
       white-space: nowrap;
       transition: opacity 0.3s ease;
-      padding: 10px;
+      padding: 10px 5px;
+
+      // 下線(通常時は幅0)
+      &::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        right: 5px;
+        bottom: 8px;
+        height: 2px;
+        background-color: #5096C8;
+        border-radius: 2px;
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.3s ease;
+      }
 
       @media (hover: hover) {
-        &:hover {
-          opacity: 0.6;
+        &:hover::after {
+          transform: scaleX(1);
         }
       }
     }
@@ -97,7 +112,7 @@
       font-size 0.3s ease,
       border-radius 0.3s ease,
       transform 0.3s ease; // opacity を追加
-    padding: 20px 28px;
+    padding: 15px;
 
     img {
       width: 26px;
@@ -117,6 +132,11 @@
     background-color: $color-white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 
+    .header__list {
+      // gap: 6px;
+      gap: clamp(2px, calc((100vw - 1300px) * 0.06), 20px);
+    }
+
     .header__station {
       height: 0;
       margin: 0;
@@ -125,12 +145,11 @@
     }
 
     .header__inner {
-      padding: 10px 24px;
+      padding: 10px clamp(10px, 1.1vw, 24px);
     }
 
     .header__logo {
-      width: clamp(150px, 14vw, 190px);
-      // width: 210px;
+      width: clamp(110px, 11vw, 150px);
       visibility: visible;
       opacity: 1;
     }
@@ -143,9 +162,10 @@
     }
 
     .header__tel {
-      padding: 10px 28px;
-      font-size: $fs-md;
+      font-size: clamp(1.3rem, 1.1vw, 1.6rem);
+      // font-size: 1.4rem;
       border-radius: 999px;
+      padding: 10px 15px;
     }
   }
 

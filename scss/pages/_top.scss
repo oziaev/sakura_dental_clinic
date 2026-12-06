@@ -14,12 +14,16 @@
     // 駅テキスト
     &__station {
       position: absolute;
-      top: 35px;
+      top: 80px;
       left: 10px;
       font-size: $fs-base;
       font-weight: $fw-medium;
       margin-bottom: 20px;
       z-index: 2;
+
+      @include mx.nav {
+        top: 35px;
+      }
     }
 
     // 大きいロゴ
@@ -27,13 +31,17 @@
       width: clamp(15rem, 14.6vw, 21rem);
       // width: 210px;
       position: absolute;
-      top: 11%;
+      top: 130px;
       // left: 20px;
       left: clamp(1.6rem, 1.4vw, 2rem);
       font-size: 0;
       line-height: 0;
       margin: 0; // h1 の標準マージンを消す
       z-index: 2;
+
+      @include mx.nav {
+        top: 80px;
+      }
     }
 
     // 大きいロゴ
@@ -93,21 +101,15 @@
 
       &--car {
         width: min(7vw, 9%);
-        // width: 7vw;
-        top: 49%;
-        // left: 1.4vw;
+        top: 47%;
         left: min(1.4vw, 1.5%);
-        top: 400px;
         z-index: 1;
       }
 
       &--house {
         width: min(7vw, 9%);
-        // width: 7vw;
         top: 37%;
         left: min(5.5vw, 5.5%);
-        // left: 5.5vw;
-        top: 300px;
         z-index: 0;
       }
     }
@@ -170,7 +172,7 @@
         // width: 18vw;
         height: 21%;
         top: 74%;
-        right: min(6.9vw, 7%); 
+        right: min(6.9vw, 7%);
         // right: 6.9vw;
       }
     }
@@ -380,6 +382,13 @@
         }
       }
     }
+
+    &__btn {
+      display: flex; // ブロックとして1行を占有
+      width: fit-content;
+      margin-top: 60px;
+      margin-left: auto;
+    }
   }
 
   .message {
@@ -516,7 +525,7 @@
 
     &__item {
       text-align: center;
-      
+
       .service-card {
         width: 100%;
         height: 100%;
@@ -528,10 +537,10 @@
         align-items: center;
         transition: border 0.3s ease;
         padding: 30px 8px;
-        
+
         &-red {
           background-color: $color-pink;
-          border: 3px solid $color-pink;          
+          border: 3px solid $color-pink;
         }
 
         &__icon {
@@ -585,7 +594,7 @@
               transform: scale(1.1); // 丸を大きく
             }
           }
-          
+
           &-red {
             &:hover {
               border: 3px solid rgba(216, 107, 125, 1);
@@ -614,7 +623,8 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: url("../img/features_background.webp") no-repeat center / cover;
+      background: url("../img/features_background.webp") no-repeat center /
+        cover;
       opacity: 0.4;
     }
 
@@ -771,8 +781,9 @@
   .greeting {
     position: relative;
     overflow: hidden;
-    margin-bottom: $section-space-120;
-    
+    padding-bottom: $section-space-120;
+    // margin-bottom: $section-space-120;
+
     // 左端の縦書き透かし文字(共通 .bg-text を縦向きに)
     &__bg-text {
       position: absolute;
@@ -780,13 +791,13 @@
       left: -150px;
       writing-mode: vertical-rl;
       z-index: 0;
-      
+
       @include mx.tb {
         left: 0;
         z-index: 2;
       }
     }
-    
+
     &__inner {
       position: relative;
       overflow: visible;
