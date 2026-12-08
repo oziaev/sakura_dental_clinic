@@ -22,6 +22,12 @@
       border-radius: 1rem;
       padding: 20px 40px;
       margin-bottom: $section-space-120;
+
+      @include mx.sp {
+        font-size: 2.4rem;
+        padding: 15px 20px;
+        margin-bottom: $section-space-80;
+      }
     }
 
     &__list {
@@ -64,12 +70,21 @@
           border-radius: $border-radius_20;
           padding: 10px 20px;
           margin-bottom: 10px;
+
+          @include mx.sp {
+            font-size: 1.4rem;
+            padding: 8px 15px;
+          }
         }
 
         &__name {
           font-size: $fs-lg;
           font-weight: $fw-bold;
           margin-bottom: 10px;
+
+          @include mx.sp {
+            font-size: $fs-text;
+          }
         }
 
         &__name-en {
@@ -78,6 +93,10 @@
           font-family: $ff-Helvetica;
           line-height: 1;
           margin-bottom: 20px;
+
+          @include mx.sp {
+            font-size: 1.4rem;
+          }
         }
 
         // メッセージ(ベージュのボックス)
@@ -93,6 +112,10 @@
           font-weight: $fw-bold;
           color: $color-blue_3;
           margin-bottom: 20px;
+
+          @include mx.sp {
+            font-size: $fs-text;
+          }
         }
 
         // 経歴(青い丸の箇条書き)

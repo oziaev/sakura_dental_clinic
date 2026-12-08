@@ -200,6 +200,10 @@
 
         strong {
           font-size: $fs-md;
+
+          @include mx.sp {
+            font-size: 1.4rem;
+          }
         }
       }
     }

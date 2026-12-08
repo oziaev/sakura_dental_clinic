@@ -263,6 +263,10 @@
       border-radius: $border-radius_20;
       padding: 40px;
 
+      @include mx.sp {
+        padding: 30px 20px;
+      }
+
       .contact-card {
         &__title {
           display: flex;
@@ -270,11 +274,19 @@
           gap: 10px;
           font-size: 3.2rem;
           margin-bottom: 20px;
+
+          @include mx.sp {
+            font-size: 2.4rem;
+          }
         }
 
         &__title-icon {
           width: 50px;
           height: auto;
+
+          @include mx.sp {
+            width: 3.5rem;
+          }
         }
       }
     }
@@ -349,6 +361,10 @@
           font-family: $ff-Helvetica;
           font-size: $fs-lg;
           font-weight: $fw-bold;
+
+          @include mx.sp {
+            font-size: $fs-text;
+          }
         }
 
         // 見出し + 下線
@@ -358,6 +374,10 @@
           border-bottom: 1px solid $color-brown_2;
           padding-bottom: 0.8rem;
           margin: 0 0 1.2rem;
+
+          @include mx.sp {
+            font-size: 2.4rem;
+          }
         }
 
         &__text {
@@ -410,6 +430,10 @@
       left: 10%;
       transform: scaleX(-1);
       pointer-events: none; // 下のリンクのクリックを邪魔しない
+
+      @include mx.sp {
+        top: 50px;
+      }
     }
 
     &__bird {
@@ -437,12 +461,13 @@
 
     // リンク:「／」区切りで横に並べ、折り返し
     &__list {
-      // display: flex;
-      // flex-wrap: wrap;
-      // justify-content: center;
       font-size: $fs-md;
       text-align: center;
       margin-bottom: $section-space-120;
+
+      @include mx.sp {
+        font-size: $fs-text;
+      }
 
       a {
         color: inherit;
@@ -483,6 +508,10 @@
           font-size: $fs-md;
           font-weight: $fw-bold;
           margin-bottom: 20px;
+
+          @include mx.sp {
+            font-size: 1.4rem;
+          }
         }
 
         &__tel {
@@ -496,6 +525,10 @@
           img {
             width: 40px;
             height: auto;
+          }
+
+          @include mx.sp {
+            font-size: 2.4rem;
           }
         }
 

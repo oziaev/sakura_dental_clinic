@@ -101,14 +101,14 @@
 
       &--car {
         width: min(7vw, 9%);
-        top: 47%;
+        top: 53%;
         left: min(1.4vw, 1.5%);
         z-index: 1;
       }
 
       &--house {
         width: min(7vw, 9%);
-        top: 37%;
+        top: 43%;
         left: min(5.5vw, 5.5%);
         z-index: 0;
       }
@@ -349,9 +349,9 @@
       transition: opacity 0.3s ease;
       padding-block: 16px;
 
-      // @include mx.tb {
-      //   flex-direction: column;
-      // }
+      @include mx.sp {
+        flex-wrap: wrap;
+      }
 
       &__date {
         flex-shrink: 0;
@@ -374,6 +374,10 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis; // 長いタイトルは1行で省略
+
+        @include mx.sp {
+          flex-basis: 100%;
+        }
       }
 
       @media (hover: hover) {
@@ -568,6 +572,10 @@
           font-size: $fs-lg;
           font-weight: $fw-bold;
           // white-space: nowrap;
+
+          @include mx.sp {
+            font-size: $fs-text;
+          }
         }
 
         &__arrow {
@@ -710,6 +718,10 @@
           font-size: $fs-lg;
           font-weight: $fw-medium;
           margin-bottom: 10px;
+
+          @include mx.sp {
+            font-size: $fs-md;
+          }
         }
 
         &__text {
@@ -863,6 +875,10 @@
       background: $color-blue_2;
       border-radius: $border-radius_50;
       padding: 5px 20px;
+
+      @include mx.sp {
+        font-size: 1.4rem;
+      }
     }
 
     &__name {
@@ -873,12 +889,20 @@
     &__name-ja {
       font-size: $fs-lg;
       font-weight: $fw-bold;
+
+      @include mx.sp {
+        font-size: $fs-md;
+      }
     }
 
     &__name-en {
       color: $color-blue_3;
       font-size: $fs-md;
       font-family: $ff-Helvetica;
+
+      @include mx.sp {
+        font-size: $fs-text;
+      }
     }
 
     &__photo {
@@ -1089,6 +1113,10 @@
         -webkit-line-clamp: 2; // 2行で省略
         -webkit-box-orient: vertical;
         margin-top: 24px;
+
+        @include mx.sp {
+          font-size: 1.4rem;
+        }
       }
 
       // カテゴリーと日付(カードの下端に揃える)

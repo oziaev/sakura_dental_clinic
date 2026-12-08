@@ -64,9 +64,14 @@
           top: -60px;
           right: -35px;
           z-index: -1;
+
+          @include mx.sp {
+            height: 200px;
+            top: -30px;
+          }
         }
       }
-
+      
       // 反転時は青い背景が左下
       &--reverse .visit-block__img::before {
         width: 300px;
@@ -75,6 +80,11 @@
         right: auto;
         bottom: -60px;
         left: -35px;
+
+        @include mx.sp {
+          height: 200px;
+          top: -30px;
+        }
       }
 
       @include mx.tb {
@@ -102,6 +112,10 @@
         padding: 40px;
         margin-bottom: 40px;
 
+        @include mx.sp {
+          padding: 30px 20px;
+        }
+
         &__head {
           display: flex;
           align-items: center;
@@ -112,13 +126,14 @@
         &__title {
           font-size: $fs-lg;
           font-weight: $fw-bold;
-        }
 
+        }
+        
         &__icon {
           width: 47px;
           height: auto;
         }
-
+        
         &__text {
           line-height: 1.8;
         }
@@ -130,17 +145,17 @@
       }
     }
   }
-
+  
   .flow {
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
-
+    
     &__list {
       display: flex;
       flex-direction: column;
       gap: 4.8rem; // 三角が入る間隔
       margin: 8rem auto 0;
-
+      
       .flow-card {
         position: relative;
         display: flex;
@@ -149,7 +164,7 @@
         background-color: $color-beige;
         border-radius: $border-radius_20;
         padding: 40px 80px;
-
+        
         // 丸いアイコン
         &__icon {
           width: 15rem;
@@ -159,23 +174,27 @@
           place-items: center;
           background-color: $color-white;
           border-radius: 50%;
-
+          
           img {
             width: 60%;
             height: auto;
           }
         }
-
+        
         &__body {
           flex: 1;
         }
-
+        
         &__step {
           font-family: $ff-Helvetica;
           font-size: $fs-lg;
           font-weight: $fw-bold;
-        }
 
+          @include mx.sp {
+            font-size: $fs-text;
+          }
+        }
+        
         // 見出し + 下線
         &__title {
           font-size: 3.2rem;
@@ -183,6 +202,10 @@
           border-bottom: 1px solid $color-brown_2;
           padding-bottom: 0.8rem;
           margin: 0 0 1.2rem;
+
+          @include mx.sp {
+            font-size: 2.4rem;
+          }
         }
 
         &__text {
@@ -298,6 +321,10 @@
     &__text {
       font-size: $fs-md;
       margin: 6rem 0 0;
+
+      @include mx.sp {
+        font-size: 1.4rem;
+      }
     }
 
     @include mx.sp {

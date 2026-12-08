@@ -1,4 +1,4 @@
-@use "../mixin" as m;
+@use "../mixin" as mx;
 @use "../base/base" as *;
 
 .btn-1 {
@@ -14,13 +14,17 @@
 
   &__text {
     font-weight: $fw-bold;
+
+    @include mx.sp {
+      font-size: 1.4rem;
+    }
   }
 
   &__icon {
-    position: relative;
-    flex-shrink: 0;
     width: 30px;
     height: 30px;
+    position: relative;
+    flex-shrink: 0;
     transition: transform 0.3s ease;
 
     // 丸
@@ -49,10 +53,6 @@
     &:hover {
       transform: scale(1.05);
     }
-
-    // &:hover .btn-1__icon::before {
-    //   // transform: scale(1.1);
-    // }
 
     &:hover .btn-1__icon {
       transform: scale(1.3);

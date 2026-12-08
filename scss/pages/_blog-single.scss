@@ -65,6 +65,10 @@
       border-bottom: 1px solid $color-blue_3;
       padding-bottom: 0.4rem;
       margin-block: 5rem;
+
+      @include mx.sp {
+        font-size: 2rem;
+      }
     }
 
     h3 {
@@ -120,7 +124,8 @@
 
   @include mx.sp {
     &__title { 
-      font-size: $fs-md; padding: 1.2rem 1.6rem; 
+      font-size: 2.4rem; 
+      padding: 1.2rem 1.6rem; 
     }
   }
 }

@@ -28,11 +28,19 @@
         border-radius: 1rem;
         padding: 1.2rem 2.4rem;
         margin: 0 0 4rem;
+
+        @include mx.sp {
+          font-size: 2.4rem;
+        }
       }
 
       &__icon {
         width: 4.2rem;
         height: auto;
+
+        @include mx.sp {
+          width: 3.5rem;
+        }
       }
 
       &__text {
@@ -47,6 +55,10 @@
         font-weight: $fw-bold;
         margin-block: 40px;
         margin-left: 2.4rem;
+
+        @include mx.sp {
+          font-size: $fs-text;
+        }
 
         &::before {
           width: 2rem;
@@ -148,14 +160,14 @@
 
       &__img::before {
         left: -4rem;
-        width: 12rem;
-        height: 16rem;
+        width: 18rem;
+        height: 18rem;
       }
 
       &__img::after {
         right: -4rem;
         width: 12rem;
-        height: 8rem;
+        height: 10rem;
       }
     }
   }

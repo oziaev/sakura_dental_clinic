@@ -106,6 +106,10 @@
     font-size: $fs-xl;
     font-weight: $fw-bold;
     margin-bottom: 20px;
+
+    @include mx.sp {
+      font-size: 3.2rem;
+    }
   }
 
   &__subjects {
@@ -120,6 +124,18 @@
 
     p {
       margin: 0;
+    }
+
+    @include mx.sp {
+      font-size: 1.4rem;
+
+      p {
+        margin-bottom: 10px;
+
+        a {
+          margin-top: 10px;
+        }
+      }
     }
   }
 
@@ -152,6 +168,10 @@
     font-weight: $fw-medium;
     color: $color-blue_3;
     margin: 12px 0 4px;
+
+    @include mx.sp {
+      font-size: 1.4rem;
+    }
   }
 
   &__tel {
@@ -172,6 +192,10 @@
       height: auto;
       color: $color-blue_3;
     }
+
+    @include mx.sp {
+      font-size: 3.2rem;
+    }
   }
 
   // カード利用案内(青い枠)
@@ -187,7 +211,12 @@
       font-size: $fs-base;
       font-weight: $fw-medium;
       margin: 0 0 12px;
+
+      @include mx.sp {
+        font-size: 1.3rem;
+      }
     }
+
     img {
       max-width: 100%;
       display: block;
@@ -212,7 +241,7 @@
 
   // ===== 外来診療時間 =====
   &__hours {
-    margin-bottom: 30px;
+    margin-bottom: 50px;
   }
 
   &__table-wrap {
@@ -278,22 +307,28 @@
     border-radius: $border-radius_20;
     padding: 20px 30px;
     margin: 0 0 20px;
+
+    @include mx.sp {
+      font-size: 1.5rem;
+      padding: 14px;
+    }
   }
 
   &__nav-list {
     list-style: none;
     border-top: 1px solid $color-brown_2;
+    transition: opacity 0.3s ease;
     padding: 20px 0 0;
 
     a {
       display: block;
       font-weight: $fw-medium;
-      transition: opacity 0.3s ease;
       padding: 8px 18px;
 
       @media (hover: hover) {
         &:hover {
-          opacity: 0.6;
+          color: $color-blue_3;
+          // opacity: 0.6;
         }
       }
     }
