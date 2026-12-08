@@ -12,7 +12,9 @@
     margin-bottom: 40px;
 
     @include mx.sp {
-      margin-bottom: 20px;
+      width: 21px;
+      height: 21px;
+      margin-bottom: 10px;
     }
   }
 
@@ -23,12 +25,16 @@
     margin-bottom: 20px;
 
     @include mx.sp {
-      font-size: 3.2rem;
+      font-size: 2.8rem;
       margin-bottom: 10px;
     }
   }
 
   &__en {
     font-family: $ff-Helvetica;
+
+    @include mx.sp {
+      font-size: 1.4rem;
+    }
   }
 }

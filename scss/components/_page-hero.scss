@@ -13,6 +13,8 @@
 
   &__breadcrumb {
     margin-bottom: 16px;
+
+
   }
 
   // 背景写真 + 円
@@ -80,7 +82,7 @@
     margin: 0 0 20px;
     
     @include mx.tb {
-      font-size: $fs-md;
+      font-size: $fs-text;
       margin: 0 0 10px;
       
     }
@@ -91,6 +93,10 @@
     font-family: $ff-Helvetica;
     line-height: 100%;
     margin: 0;
+
+    @include mx.sp {
+      font-size: 1.4rem;
+    }
   }
 
   // ページ内リンクの並び

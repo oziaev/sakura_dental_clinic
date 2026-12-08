@@ -12,7 +12,7 @@
 
 
 // 3. Components
-// （ボタン・タイトル・背景テキスト・faq・足跡）
+// （ボタン・タイトル・背景テキスト・faq・足跡・ページトップ）
 @use 'components/button';
 @use 'components/title';
 @use 'components/bg-text';
@@ -21,6 +21,7 @@
 @use 'components/page-hero';
 @use 'components/faq-item';
 @use 'components/footprints';
+@use 'components/page-top';
 
 
 // 4.pages

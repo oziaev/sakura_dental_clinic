@@ -275,6 +275,10 @@
       font-weight: $fw-bold;
       padding: 0 6rem;
       margin: 0 auto $section-space-80;
+
+      @include mx.sp {
+        font-size: 2.8rem;
+      }
     }
 
     // 引用符
@@ -299,6 +303,10 @@
       font-size: $fs-md;
       line-height: 1.8;
       letter-spacing: 4%;
+
+      @include mx.sp {
+        font-size: $fs-text;
+      }
     }
 
     @include mx.tb {
@@ -358,6 +366,10 @@
           font-weight: $fw-bold;
           line-height: 1;
           margin-bottom: 10px;
+
+          @include mx.sp {
+            font-size: $fs-text;
+          }
         }
 
         // 見出し + 下線
@@ -368,6 +380,10 @@
           border-bottom: 1px solid $color-brown_2;
           padding-bottom: 10px;
           margin-bottom: 10px;
+
+          @include mx.sp {
+            font-size: 2.4rem;
+          }
         }
 
         @include mx.tb {
@@ -452,6 +468,12 @@
         height: 415px;
         top: -15rem;
         right: -8rem;
+
+        @include mx.sp {
+          width: 250px;
+          height: 200px;
+          top: -5rem;
+        }
       }
       // 左下
       &::after {
@@ -459,6 +481,10 @@
         height: 160px;
         left: -7rem;
         bottom: -6rem;
+
+        @include mx.sp {
+          width: 150px;
+        }
       }
     }
 
@@ -488,6 +514,10 @@
           font-size: $fs-md;
           font-weight: $fw-bold;
           margin-bottom: 20px;
+
+          @include mx.sp {
+            font-size: 1.4rem;
+          }
         }
 
         &__tel {
@@ -497,6 +527,10 @@
           font-family: $ff-Helvetica;
           font-size: $fs-xl;
           font-weight: $fw-bold;
+
+          @include mx.sp {
+            font-size: 2.4rem;
+          }
 
           img {
             width: 40px;

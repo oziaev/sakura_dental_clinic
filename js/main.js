@@ -171,4 +171,12 @@ $(function () {
       $answer.hide().stop(true, true).slideDown(300);
     }
   });
+
+  // -------------------------------------
+  // ページトップへ戻るボタン
+  // -------------------------------------
+  $(".page-top").on("click", function (e) {
+    e.preventDefault();
+    $("html, body").animate({ scrollTop: 0 }, 600);
+  });
 });

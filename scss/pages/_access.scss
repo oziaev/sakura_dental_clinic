@@ -50,22 +50,22 @@
       height: auto;
       margin-right: 12px;
     }
-
+    
     &__title {
       font-size: $fs-md;
       font-weight: $fw-bold;
     }
-
+    
     &__text {
       width: 65%;
     }
-
+    
     // 注意書き(青文字)
     &__note {
       text-align: center;
       color: $color-blue_3;
     }
-
+    
     @include mx.tb {
       &__map {
         height: 400px;
@@ -82,10 +82,15 @@
         width: 100%; 
       }
     }
-
+    
     @include mx.sp {
       &__map {
         height: 300px;
+      }
+      
+      &__icon {
+        width: 40px;
+        margin-right: 4px;
       }
     }
   }

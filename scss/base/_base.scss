@@ -1,4 +1,4 @@
-@use "../mixin" as m;
+@use "../mixin" as mx;
 
 // ==========================================================================
 // 1. カラーパレット
@@ -82,6 +82,10 @@ body {
   background-color: $color-white;
   -webkit-font-smoothing: antialiased;
   margin: 0;
+
+  @include mx.sp {
+    font-size: 1.4rem;
+  }
 }
 
 a {

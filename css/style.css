@@ -228,6 +228,11 @@ body {
   -webkit-font-smoothing: antialiased;
   margin: 0;
 }
+@media (max-width: 430px) {
+  body {
+    font-size: 1.4rem;
+  }
+}
 
 a {
   color: inherit;
@@ -322,8 +327,7 @@ span {
 }
 .header__list {
   display: flex;
-  justify-content: center;
-  gap: clamp(8px, 1vw, 20px);
+  justify-content: space-between;
 }
 .header__list a {
   position: relative;
@@ -331,7 +335,7 @@ span {
   text-decoration: none;
   white-space: nowrap;
   transition: opacity 0.3s ease;
-  padding: 10px 5px;
+  padding: 10px 10px;
 }
 .header__list a::after {
   content: "";
@@ -603,6 +607,11 @@ body.is-fixed {
   font-weight: 700;
   margin-bottom: 20px;
 }
+@media (max-width: 430px) {
+  .footer__clinic-name {
+    font-size: 3.2rem;
+  }
+}
 .footer__subjects {
   border-bottom: 1px solid rgb(80, 150, 200);
   padding-bottom: 20px;
@@ -614,6 +623,17 @@ body.is-fixed {
 }
 .footer__address p {
   margin: 0;
+}
+@media (max-width: 430px) {
+  .footer__address {
+    font-size: 1.4rem;
+  }
+  .footer__address p {
+    margin-bottom: 10px;
+  }
+  .footer__address p a {
+    margin-top: 10px;
+  }
 }
 .footer__map-link {
   font-size: 1.2rem;
@@ -640,6 +660,11 @@ body.is-fixed {
   color: rgb(80, 150, 200);
   margin: 12px 0 4px;
 }
+@media (max-width: 430px) {
+  .footer__tel-note {
+    font-size: 1.4rem;
+  }
+}
 .footer__tel {
   width: 100%;
   display: inline-flex;
@@ -658,6 +683,11 @@ body.is-fixed {
   height: auto;
   color: rgb(80, 150, 200);
 }
+@media (max-width: 430px) {
+  .footer__tel {
+    font-size: 3.2rem;
+  }
+}
 .footer__card {
   text-align: center;
   background-color: rgb(255, 255, 255);
@@ -670,6 +700,11 @@ body.is-fixed {
   font-size: 1.8rem;
   font-weight: 500;
   margin: 0 0 12px;
+}
+@media (max-width: 430px) {
+  .footer__card p {
+    font-size: 1.3rem;
+  }
 }
 .footer__card img {
   max-width: 100%;
@@ -689,7 +724,7 @@ body.is-fixed {
   border: 0;
 }
 .footer__hours {
-  margin-bottom: 30px;
+  margin-bottom: 50px;
 }
 .footer__table-wrap {
   overflow-x: auto;
@@ -744,20 +779,26 @@ body.is-fixed {
   padding: 20px 30px;
   margin: 0 0 20px;
 }
+@media (max-width: 430px) {
+  .footer__notice {
+    font-size: 1.5rem;
+    padding: 14px;
+  }
+}
 .footer__nav-list {
   list-style: none;
   border-top: 1px solid rgb(98, 68, 50);
+  transition: opacity 0.3s ease;
   padding: 20px 0 0;
 }
 .footer__nav-list a {
   display: block;
   font-weight: 500;
-  transition: opacity 0.3s ease;
   padding: 8px 18px;
 }
 @media (hover: hover) {
   .footer__nav-list a:hover {
-    opacity: 0.6;
+    color: rgb(80, 150, 200);
   }
 }
 .footer__logo {
@@ -852,11 +893,16 @@ body.is-fixed {
 .btn-1__text {
   font-weight: 700;
 }
+@media (max-width: 430px) {
+  .btn-1__text {
+    font-size: 1.4rem;
+  }
+}
 .btn-1__icon {
-  position: relative;
-  flex-shrink: 0;
   width: 30px;
   height: 30px;
+  position: relative;
+  flex-shrink: 0;
   transition: transform 0.3s ease;
 }
 .btn-1__icon::before {
@@ -897,7 +943,9 @@ body.is-fixed {
 }
 @media (max-width: 430px) {
   .section-title__icon {
-    margin-bottom: 20px;
+    width: 21px;
+    height: 21px;
+    margin-bottom: 10px;
   }
 }
 .section-title__heading {
@@ -908,12 +956,17 @@ body.is-fixed {
 }
 @media (max-width: 430px) {
   .section-title__heading {
-    font-size: 3.2rem;
+    font-size: 2.8rem;
     margin-bottom: 10px;
   }
 }
 .section-title__en {
   font-family: "Helvetica", sans-serif;
+}
+@media (max-width: 430px) {
+  .section-title__en {
+    font-size: 1.4rem;
+  }
 }
 
 .bg-text {
@@ -1132,7 +1185,7 @@ body.is-fixed {
 }
 @media (max-width: 900px) {
   .page-hero__title {
-    font-size: 2rem;
+    font-size: 1.6rem;
     margin: 0 0 10px;
   }
 }
@@ -1141,6 +1194,11 @@ body.is-fixed {
   font-family: "Helvetica", sans-serif;
   line-height: 100%;
   margin: 0;
+}
+@media (max-width: 430px) {
+  .page-hero__en {
+    font-size: 1.4rem;
+  }
 }
 .page-hero__links {
   display: flex;
@@ -1260,6 +1318,80 @@ body.is-fixed {
   pointer-events: none;
 }
 
+.footer__hours {
+  position: relative;
+}
+
+.page-top {
+  width: 7rem;
+  height: 7rem;
+  position: absolute;
+  right: 15px;
+  bottom: -20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  color: rgb(255, 255, 255);
+  background-color: rgb(240, 155, 165);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+.page-top__arrow {
+  width: 2.5rem;
+  height: 2.5rem;
+  position: relative;
+  border: 1px solid rgb(255, 255, 255);
+  border-radius: 50%;
+}
+.page-top__arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1.5rem;
+  background-color: currentColor;
+  transform: translate(-50%, -50%);
+}
+.page-top__arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  transform: translate(-50%, -50%) translateY(-0.25rem) rotate(45deg);
+}
+.page-top__icon {
+  width: 2.8rem;
+  height: auto;
+}
+@media (hover: hover) {
+  .page-top:hover {
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 900px) {
+  .page-top {
+    bottom: -50px;
+  }
+}
+@media (max-width: 430px) {
+  .page-top {
+    width: 6rem;
+    height: 6rem;
+    bottom: -60px;
+  }
+  .page-top__icon {
+    width: 2.3rem;
+  }
+}
+
 #top .fv {
   height: 100vh;
   position: relative;
@@ -1343,13 +1475,13 @@ body.is-fixed {
 }
 #top .fv__illust--car {
   width: min(7vw, 9%);
-  top: 47%;
+  top: 53%;
   left: min(1.4vw, 1.5%);
   z-index: 1;
 }
 #top .fv__illust--house {
   width: min(7vw, 9%);
-  top: 37%;
+  top: 43%;
   left: min(5.5vw, 5.5%);
   z-index: 0;
 }
@@ -1545,6 +1677,11 @@ body.is-fixed {
   transition: opacity 0.3s ease;
   padding-block: 16px;
 }
+@media (max-width: 430px) {
+  #top .news .news-card {
+    flex-wrap: wrap;
+  }
+}
 #top .news .news-card__date {
   flex-shrink: 0;
   font-family: "Helvetica", sans-serif;
@@ -1563,6 +1700,11 @@ body.is-fixed {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+@media (max-width: 430px) {
+  #top .news .news-card__title {
+    flex-basis: 100%;
+  }
 }
 @media (hover: hover) {
   #top .news .news-card:hover {
@@ -1745,6 +1887,11 @@ body.is-fixed {
   font-size: 2.4rem;
   font-weight: 700;
 }
+@media (max-width: 430px) {
+  #top .information__item .service-card__text {
+    font-size: 1.6rem;
+  }
+}
 #top .information__item .service-card__arrow {
   width: 30px;
   height: 30px;
@@ -1867,6 +2014,11 @@ body.is-fixed {
   font-size: 2.4rem;
   font-weight: 500;
   margin-bottom: 10px;
+}
+@media (max-width: 430px) {
+  #top .features__list .feature-card__title {
+    font-size: 2rem;
+  }
 }
 #top .features__list .feature-card__text {
   margin-bottom: 40px;
@@ -1999,6 +2151,11 @@ body.is-fixed {
   border-radius: 50px;
   padding: 5px 20px;
 }
+@media (max-width: 430px) {
+  #top .greeting__role {
+    font-size: 1.4rem;
+  }
+}
 #top .greeting__name {
   display: flex;
   flex-direction: column;
@@ -2007,10 +2164,20 @@ body.is-fixed {
   font-size: 2.4rem;
   font-weight: 700;
 }
+@media (max-width: 430px) {
+  #top .greeting__name-ja {
+    font-size: 2rem;
+  }
+}
 #top .greeting__name-en {
   color: rgb(80, 150, 200);
   font-size: 2rem;
   font-family: "Helvetica", sans-serif;
+}
+@media (max-width: 430px) {
+  #top .greeting__name-en {
+    font-size: 1.6rem;
+  }
 }
 #top .greeting__photo {
   width: 100%;
@@ -2194,6 +2361,11 @@ body.is-fixed {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   margin-top: 24px;
+}
+@media (max-width: 430px) {
+  #top .blog .blog-card__title {
+    font-size: 1.4rem;
+  }
 }
 #top .blog .blog-card__meta {
   display: flex;
@@ -2544,6 +2716,11 @@ body.is-fixed {
   padding: 0 6rem;
   margin: 0 auto 80px;
 }
+@media (max-width: 430px) {
+  #first-visit .promise__title {
+    font-size: 2.8rem;
+  }
+}
 #first-visit .promise__quote {
   position: absolute;
   font-size: 6rem;
@@ -2562,6 +2739,11 @@ body.is-fixed {
   font-size: 2rem;
   line-height: 1.8;
   letter-spacing: 4%;
+}
+@media (max-width: 430px) {
+  #first-visit .promise__text {
+    font-size: 1.6rem;
+  }
 }
 @media (max-width: 900px) {
   #first-visit .promise__title {
@@ -2614,6 +2796,11 @@ body.is-fixed {
   line-height: 1;
   margin-bottom: 10px;
 }
+@media (max-width: 430px) {
+  #first-visit .flow__list .flow-card__step {
+    font-size: 1.6rem;
+  }
+}
 #first-visit .flow__list .flow-card__title {
   font-size: 3.2rem;
   font-weight: 700;
@@ -2621,6 +2808,11 @@ body.is-fixed {
   border-bottom: 1px solid rgb(98, 68, 50);
   padding-bottom: 10px;
   margin-bottom: 10px;
+}
+@media (max-width: 430px) {
+  #first-visit .flow__list .flow-card__title {
+    font-size: 2.4rem;
+  }
 }
 @media (max-width: 900px) {
   #first-visit .flow__list .flow-card {
@@ -2693,11 +2885,23 @@ body.is-fixed {
   top: -15rem;
   right: -8rem;
 }
+@media (max-width: 430px) {
+  #first-visit .guide__img::before {
+    width: 250px;
+    height: 200px;
+    top: -5rem;
+  }
+}
 #first-visit .guide__img::after {
   width: 300px;
   height: 160px;
   left: -7rem;
   bottom: -6rem;
+}
+@media (max-width: 430px) {
+  #first-visit .guide__img::after {
+    width: 150px;
+  }
 }
 #first-visit .guide__footprints {
   bottom: 380px;
@@ -2723,6 +2927,11 @@ body.is-fixed {
   font-weight: 700;
   margin-bottom: 20px;
 }
+@media (max-width: 430px) {
+  #first-visit .guide__cta .tel-box__text {
+    font-size: 1.4rem;
+  }
+}
 #first-visit .guide__cta .tel-box__tel {
   display: inline-flex;
   align-items: center;
@@ -2730,6 +2939,11 @@ body.is-fixed {
   font-family: "Helvetica", sans-serif;
   font-size: 4rem;
   font-weight: 700;
+}
+@media (max-width: 430px) {
+  #first-visit .guide__cta .tel-box__tel {
+    font-size: 2.4rem;
+  }
 }
 #first-visit .guide__cta .tel-box__tel img {
   width: 40px;
@@ -2785,6 +2999,11 @@ body.is-fixed {
   font-weight: 700;
   transition: opacity 0.3s ease;
   margin-bottom: 40px;
+}
+@media (max-width: 430px) {
+  #page-services .service__list .service-menu__title {
+    font-size: 2.4rem;
+  }
 }
 #page-services .service__list .service-menu__img {
   width: 100%;
@@ -2935,6 +3154,13 @@ body.is-fixed {
   padding: 20px 40px;
   margin-bottom: 120px;
 }
+@media (max-width: 430px) {
+  #page-doctors .doctors__heading {
+    font-size: 2.4rem;
+    padding: 15px 20px;
+    margin-bottom: 80px;
+  }
+}
 #page-doctors .doctors__list {
   display: flex;
   flex-direction: column;
@@ -2970,10 +3196,21 @@ body.is-fixed {
   padding: 10px 20px;
   margin-bottom: 10px;
 }
+@media (max-width: 430px) {
+  #page-doctors .doctors__list .doctor__role {
+    font-size: 1.4rem;
+    padding: 8px 15px;
+  }
+}
 #page-doctors .doctors__list .doctor__name {
   font-size: 2.4rem;
   font-weight: 700;
   margin-bottom: 10px;
+}
+@media (max-width: 430px) {
+  #page-doctors .doctors__list .doctor__name {
+    font-size: 1.6rem;
+  }
 }
 #page-doctors .doctors__list .doctor__name-en {
   color: rgb(80, 150, 200);
@@ -2981,6 +3218,11 @@ body.is-fixed {
   font-family: "Helvetica", sans-serif;
   line-height: 1;
   margin-bottom: 20px;
+}
+@media (max-width: 430px) {
+  #page-doctors .doctors__list .doctor__name-en {
+    font-size: 1.4rem;
+  }
 }
 #page-doctors .doctors__list .doctor__message {
   background-color: rgb(247, 244, 239);
@@ -2993,6 +3235,11 @@ body.is-fixed {
   font-weight: 700;
   color: rgb(80, 150, 200);
   margin-bottom: 20px;
+}
+@media (max-width: 430px) {
+  #page-doctors .doctors__list .doctor__career-title {
+    font-size: 1.6rem;
+  }
 }
 #page-doctors .doctors__list .doctor__career li {
   position: relative;
@@ -3197,6 +3444,10 @@ body.is-fixed {
   #page-access .access__map {
     height: 300px;
   }
+  #page-access .access__icon {
+    width: 40px;
+    margin-right: 4px;
+  }
 }
 
 #page-home-visit .visit {
@@ -3255,6 +3506,12 @@ body.is-fixed {
   right: -35px;
   z-index: -1;
 }
+@media (max-width: 430px) {
+  #page-home-visit .visit .visit-block__img::before {
+    height: 200px;
+    top: -30px;
+  }
+}
 #page-home-visit .visit .visit-block--reverse .visit-block__img::before {
   width: 300px;
   height: 320px;
@@ -3262,6 +3519,12 @@ body.is-fixed {
   right: auto;
   bottom: -60px;
   left: -35px;
+}
+@media (max-width: 430px) {
+  #page-home-visit .visit .visit-block--reverse .visit-block__img::before {
+    height: 200px;
+    top: -30px;
+  }
 }
 @media (max-width: 900px) {
   #page-home-visit .visit .visit-block {
@@ -3284,6 +3547,11 @@ body.is-fixed {
   border-radius: 20px;
   padding: 40px;
   margin-bottom: 40px;
+}
+@media (max-width: 430px) {
+  #page-home-visit .visit__prepare .prepare {
+    padding: 30px 20px;
+  }
 }
 #page-home-visit .visit__prepare .prepare__head {
   display: flex;
@@ -3345,12 +3613,22 @@ body.is-fixed {
   font-size: 2.4rem;
   font-weight: 700;
 }
+@media (max-width: 430px) {
+  #page-home-visit .flow__list .flow-card__step {
+    font-size: 1.6rem;
+  }
+}
 #page-home-visit .flow__list .flow-card__title {
   font-size: 3.2rem;
   font-weight: 700;
   border-bottom: 1px solid rgb(98, 68, 50);
   padding-bottom: 0.8rem;
   margin: 0 0 1.2rem;
+}
+@media (max-width: 430px) {
+  #page-home-visit .flow__list .flow-card__title {
+    font-size: 2.4rem;
+  }
 }
 #page-home-visit .flow__list .flow-card__text {
   margin: 0;
@@ -3445,6 +3723,11 @@ body.is-fixed {
 #page-home-visit .area__text {
   font-size: 2rem;
   margin: 6rem 0 0;
+}
+@media (max-width: 430px) {
+  #page-home-visit .area__text {
+    font-size: 1.4rem;
+  }
 }
 @media (max-width: 430px) {
   #page-home-visit .area__birds {
@@ -3694,6 +3977,11 @@ body.is-fixed {
   border-radius: 20px;
   padding: 40px;
 }
+@media (max-width: 430px) {
+  #care-manager .system__box {
+    padding: 30px 20px;
+  }
+}
 #care-manager .system__box .contact-card__title {
   display: flex;
   align-items: center;
@@ -3701,9 +3989,19 @@ body.is-fixed {
   font-size: 3.2rem;
   margin-bottom: 20px;
 }
+@media (max-width: 430px) {
+  #care-manager .system__box .contact-card__title {
+    font-size: 2.4rem;
+  }
+}
 #care-manager .system__box .contact-card__title-icon {
   width: 50px;
   height: auto;
+}
+@media (max-width: 430px) {
+  #care-manager .system__box .contact-card__title-icon {
+    width: 3.5rem;
+  }
 }
 #care-manager .system .marquee {
   margin-top: 6rem;
@@ -3768,12 +4066,22 @@ body.is-fixed {
   font-size: 2.4rem;
   font-weight: 700;
 }
+@media (max-width: 430px) {
+  #care-manager .flow__list .flow-card__step {
+    font-size: 1.6rem;
+  }
+}
 #care-manager .flow__list .flow-card__title {
   font-size: 3.2rem;
   font-weight: 700;
   border-bottom: 1px solid rgb(98, 68, 50);
   padding-bottom: 0.8rem;
   margin: 0 0 1.2rem;
+}
+@media (max-width: 430px) {
+  #care-manager .flow__list .flow-card__title {
+    font-size: 2.4rem;
+  }
 }
 #care-manager .flow__list .flow-card__text {
   margin: 0;
@@ -3819,6 +4127,11 @@ body.is-fixed {
   transform: scaleX(-1);
   pointer-events: none;
 }
+@media (max-width: 430px) {
+  #care-manager .download__birds {
+    top: 50px;
+  }
+}
 #care-manager .download__bird {
   position: absolute;
   height: auto;
@@ -3842,6 +4155,11 @@ body.is-fixed {
   font-size: 2rem;
   text-align: center;
   margin-bottom: 120px;
+}
+@media (max-width: 430px) {
+  #care-manager .download__list {
+    font-size: 1.6rem;
+  }
 }
 #care-manager .download__list a {
   color: inherit;
@@ -3878,6 +4196,11 @@ body.is-fixed {
   font-weight: 700;
   margin-bottom: 20px;
 }
+@media (max-width: 430px) {
+  #care-manager .download__cta .tel-box__text {
+    font-size: 1.4rem;
+  }
+}
 #care-manager .download__cta .tel-box__tel {
   display: inline-flex;
   align-items: center;
@@ -3889,6 +4212,11 @@ body.is-fixed {
 #care-manager .download__cta .tel-box__tel img {
   width: 40px;
   height: auto;
+}
+@media (max-width: 430px) {
+  #care-manager .download__cta .tel-box__tel {
+    font-size: 2.4rem;
+  }
 }
 @media (hover: hover) {
   #care-manager .download__cta .tel-box:hover {
@@ -3943,9 +4271,19 @@ body.is-fixed {
   padding: 1.2rem 2.4rem;
   margin: 0 0 4rem;
 }
+@media (max-width: 430px) {
+  #fees .price .price-group__heading {
+    font-size: 2.4rem;
+  }
+}
 #fees .price .price-group__icon {
   width: 4.2rem;
   height: auto;
+}
+@media (max-width: 430px) {
+  #fees .price .price-group__icon {
+    width: 3.5rem;
+  }
 }
 #fees .price .price-group__sub {
   display: flex;
@@ -3954,6 +4292,11 @@ body.is-fixed {
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 20px;
+}
+@media (max-width: 430px) {
+  #fees .price .price-group__sub {
+    font-size: 1.6rem;
+  }
 }
 #fees .price .price-group__sub::before {
   content: "";
@@ -4233,6 +4576,11 @@ body.is-fixed {
   padding-bottom: 0.4rem;
   margin-block: 5rem;
 }
+@media (max-width: 430px) {
+  .blog-single__content h2 {
+    font-size: 2rem;
+  }
+}
 .blog-single__content h3 {
   margin-top: 4rem;
   font-size: 1.8rem;
@@ -4286,7 +4634,7 @@ body.is-fixed {
 }
 @media (max-width: 430px) {
   .blog-single__title {
-    font-size: 2rem;
+    font-size: 2.4rem;
     padding: 1.2rem 1.6rem;
   }
 }
@@ -4321,9 +4669,19 @@ body.is-fixed {
   padding: 1.2rem 2.4rem;
   margin: 0 0 4rem;
 }
+@media (max-width: 430px) {
+  #general-preventive .general .treat__heading {
+    font-size: 2.4rem;
+  }
+}
 #general-preventive .general .treat__icon {
   width: 4.2rem;
   height: auto;
+}
+@media (max-width: 430px) {
+  #general-preventive .general .treat__icon {
+    width: 3.5rem;
+  }
 }
 #general-preventive .general .treat__inner {
   display: flex;
@@ -4400,6 +4758,11 @@ body.is-fixed {
   height: 2rem;
   background-color: rgb(80, 150, 200);
   border-radius: 50%;
+}
+@media (max-width: 430px) {
+  #general-preventive .general .treat__sub {
+    font-size: 1.6rem;
+  }
 }
 @media (max-width: 900px) {
   #general-preventive .general .treat__inner {
@@ -4581,6 +4944,11 @@ body.is-fixed {
 #pediatric-dentistry .pediatric__care .contact-card__points li strong {
   font-size: 2rem;
 }
+@media (max-width: 430px) {
+  #pediatric-dentistry .pediatric__care .contact-card__points li strong {
+    font-size: 1.4rem;
+  }
+}
 
 #cosmetic-dentistry .general {
   padding-block: 120px;
@@ -4608,9 +4976,19 @@ body.is-fixed {
   padding: 1.2rem 2.4rem;
   margin: 0 0 4rem;
 }
+@media (max-width: 430px) {
+  #cosmetic-dentistry .general .treat__heading {
+    font-size: 2.4rem;
+  }
+}
 #cosmetic-dentistry .general .treat__icon {
   width: 4.2rem;
   height: auto;
+}
+@media (max-width: 430px) {
+  #cosmetic-dentistry .general .treat__icon {
+    width: 3.5rem;
+  }
 }
 #cosmetic-dentistry .general .treat__text {
   position: relative;
@@ -4623,6 +5001,11 @@ body.is-fixed {
   font-weight: 700;
   margin-block: 40px;
   margin-left: 2.4rem;
+}
+@media (max-width: 430px) {
+  #cosmetic-dentistry .general .treat__sub {
+    font-size: 1.6rem;
+  }
 }
 #cosmetic-dentistry .general .treat__sub::before {
   width: 2rem;
@@ -4704,13 +5087,13 @@ body.is-fixed {
   }
   #cosmetic-dentistry .system__img::before {
     left: -4rem;
-    width: 12rem;
-    height: 16rem;
+    width: 18rem;
+    height: 18rem;
   }
   #cosmetic-dentistry .system__img::after {
     right: -4rem;
     width: 12rem;
-    height: 8rem;
+    height: 10rem;
   }
 }
 
