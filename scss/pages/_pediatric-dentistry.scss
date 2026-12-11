@@ -6,8 +6,11 @@
     position: relative;
     overflow-x: clip;
     --edge: max(0px, calc((100vw - 1200px) / 2));
-    // margin-block: $section-space-120;
     padding-top: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+    }
 
     &__inner {
       display: flex;
@@ -82,6 +85,10 @@
       position: relative;
       padding-bottom: $section-space-120;
 
+      @include mx.sp {
+        padding-bottom: 80px;
+      }
+
       .care-block__inner {
         flex-direction: row-reverse;
       }
@@ -131,6 +138,11 @@
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 64px;
+      margin-bottom: 80px;
+    }
+
     // 見出し+アイコン
     .contact-card {
       border: 2px solid $color-blue_3;
@@ -139,6 +151,10 @@
 
       @include mx.tb {
         padding: 40px 20px;
+      }
+
+      @include mx.sp {
+        padding: 20px;
       }
 
       &__head {

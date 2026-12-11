@@ -1,4 +1,4 @@
-@use "../mixin" as m;
+@use "../mixin" as mx;
 @use "../base/base" as *;
 
 .marquee {
@@ -22,6 +22,10 @@
     white-space: nowrap;
     color: $color-brown_1;          // 薄いグレーベージュ
     padding-right: 0.6em;           // 2つ目との間隔
+
+    @include mx.sp {
+      font-size: 4rem;
+    }
   }
 
   // 左から右へ流す場合(デザインどおり)

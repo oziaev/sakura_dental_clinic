@@ -11,12 +11,16 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 20px 40px;
     color: $color-white;
     list-style: none;
     cursor: pointer;
     background-color: $color-blue_3;
     border-radius: 20px;
+    padding: 20px 40px;
+
+    @include mx.sp {
+      padding: 20px 25px 20px 15px;
+    }
 
     // Safari / Chrome の標準の三角を消す(summary に付ける)
     &::-webkit-details-marker {
@@ -40,6 +44,10 @@
     border-bottom: 1px solid $color-white;
     transform: translateY(-70%) rotate(45deg);
     transition: transform 0.3s ease;
+    
+    @include mx.sp {
+      right: 12px;
+    }
   }
 
   // ベージュの回答

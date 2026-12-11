@@ -5,8 +5,17 @@
   .general {
     padding-block: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
+
     &__lead {
       margin-bottom: 8rem;
+
+      @include mx.sp {
+        margin-bottom: 4rem;
+      }
     }
 
     .treat {
@@ -78,6 +87,10 @@
         padding: 0;
         margin-bottom: $section-space-80;
 
+        @include mx.sp {
+          margin-bottom: 30px;
+        }
+
         li {
           position: relative;
           padding-left: 1.2em;
@@ -99,11 +112,19 @@
         display: flex;
         width: fit-content;
         margin: 5rem auto 0;
+        
+        @include mx.sp {
+          margin: 3rem auto 0;
+        }
       }
     }
     
     .marquee {
       margin-bottom: $section-space-120;
+
+      @include mx.sp {
+        margin-bottom: 80px;
+      }
 
       &__text {
         color: $color-beige;
@@ -159,6 +180,7 @@
       }
 
       &__img::before {
+        top: -4rem;
         left: -4rem;
         width: 18rem;
         height: 18rem;

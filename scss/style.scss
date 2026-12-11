@@ -3,26 +3,22 @@
 // 1. Base (共通項・リセット・Mixin)
 @use "base/reset";
 @use "base/base";
-@use "mixin";     
-
+@use "mixin";
 
 // 2. Layout（ヘッダー・フッター）
-@use 'layout/header';
-@use 'Layout/footer';
-
+@use "layout/header";
+@use "Layout/footer";
 
 // 3. Components
-// （ボタン・タイトル・背景テキスト・faq・足跡・ページトップ）
-@use 'components/button';
-@use 'components/title';
-@use 'components/bg-text';
-@use 'components/fixed-cta';
-@use 'components/marquee';
-@use 'components/page-hero';
-@use 'components/faq-item';
-@use 'components/footprints';
-@use 'components/page-top';
-
+// （ボタン・タイトル・背景テキスト・faq・足跡）
+@use "components/button";
+@use "components/title";
+@use "components/bg-text";
+@use "components/fixed-cta";
+@use "components/marquee";
+@use "components/page-hero";
+@use "components/faq-item";
+@use "components/footprints";
 
 // 4.pages
 // ・トップページ・初めての方へ・診療案内
@@ -32,18 +28,18 @@
 // ・小児歯科
 // ・審美歯科
 // ・FAQ
-@use 'pages/top';
-@use 'pages/first-visit';
-@use 'pages/service';
-@use 'pages/doctors';
-@use 'pages/news';
-@use 'pages/access';
-@use 'pages/home-visit';
-@use 'pages/care-manager';
-@use 'pages/fees';
-@use 'pages/blog';
-@use 'pages/blog-single';
-@use 'pages/general-preventive'; 
-@use 'pages/pediatric-dentistry'; 
-@use 'pages/cosmetic-dentistry'; 
-@use 'pages/faq'; 
+@use "pages/top";
+@use "pages/first-visit";
+@use "pages/service";
+@use "pages/doctors";
+@use "pages/news";
+@use "pages/access";
+@use "pages/home-visit";
+@use "pages/care-manager";
+@use "pages/fees";
+@use "pages/blog";
+@use "pages/blog-single";
+@use "pages/general-preventive";
+@use "pages/pediatric-dentistry";
+@use "pages/cosmetic-dentistry";
+@use "pages/faq";
