@@ -6,7 +6,11 @@
   .managers {
     position: relative;
     padding-block: $section-space-120;
-    // margin-bottom: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
 
     &__lead {
       text-align: center;
@@ -98,6 +102,10 @@
     --edge: max(0px, calc((100vw - 1200px) / 2));
     padding-top: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 64px;
+    }
+
     &__inner {
       display: flex;
       align-items: center;
@@ -165,6 +173,10 @@
       position: relative;
       padding-bottom: $section-space-120;
 
+      @include mx.sp {
+        padding-bottom: 80px;
+      }
+
       .care-block__inner {
         flex-direction: row-reverse;
       }
@@ -193,12 +205,20 @@
         gap: 5rem;
       }
 
+      &__img {
+        margin-left: -30px;
+      }
+      
+      &--reverse .care-block__img {
+        margin-right: -30px;
+      }
+
       &__img,
       &--reverse .care-block__img {
         flex: none;
         width: calc(100% + 32px);
         padding-inline: 16px;
-        margin-inline: -16px;
+        // margin-inline: -16px;
       }
 
       &__body,
@@ -213,6 +233,10 @@
   .system {
     overflow: hidden;
     padding-top: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+    }
 
     // 写真 + 青い角丸2枚
     &__img {
@@ -294,6 +318,10 @@
     .marquee {
       margin-top: 6rem;
 
+      @include mx.sp {
+        margin-top: 4rem;
+      }
+
       &__text {
         color: $color-beige;
       }
@@ -304,6 +332,7 @@
         width: 88%;
       }
       &__img::before {
+        top: -4rem;
         left: -4rem;
         width: 12rem;
         height: 16rem;
@@ -315,12 +344,17 @@
       }
       &__text {
         padding-inline: 0;
+        margin: 4rem 0 4rem;
       }
     }
   }
 
   .flow {
     padding-top: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+    }
 
     &__list {
       display: flex;
@@ -422,6 +456,11 @@
     padding-top: 200px;
     padding-bottom: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 100px;
+      padding-bottom: 80px;
+    }
+
     &__birds {
       width: 150px; // まとまりの大きさ
       height: 140px;
@@ -430,10 +469,6 @@
       left: 10%;
       transform: scaleX(-1);
       pointer-events: none; // 下のリンクのクリックを邪魔しない
-
-      @include mx.sp {
-        top: 50px;
-      }
     }
 
     &__bird {
@@ -467,6 +502,7 @@
 
       @include mx.sp {
         font-size: $fs-text;
+        margin-bottom: 40px;
       }
 
       a {
@@ -548,6 +584,7 @@
     &__birds {
       width: 120px; // まとまりの大きさ
       height: 110px;
+      top: 20px;
     }
 
     &__bird {
@@ -559,14 +596,14 @@
       
       &--blue {
         width: 30px;
-        top: 45px;
+        top: 30px;
         left: 60px;
       }
       
       &--green {
         width: 30px;
-        top: 90px;
-        left: 20px;
+        top: 60px;
+        left: 30px;
       }
     }
     }

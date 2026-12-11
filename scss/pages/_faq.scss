@@ -3,14 +3,26 @@
 
 #page-faq {
   margin-bottom: $section-space-120;
-  
+
+  @include mx.sp {
+    margin-bottom: 80px;
+  }
+
   .faq-group {
     padding-top: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+    }
 
       &__list {
         display: flex;
         flex-direction: column;
         gap: 30px;
+
+        @include mx.sp {
+          gap: 20px;
+        }
       }
 
       &__btn {

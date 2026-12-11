@@ -5,6 +5,11 @@
   .blog-list {
     padding-block: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
+
     .visually-hidden {
       position: absolute;
       width: 1px;
@@ -18,13 +23,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4.8rem 3rem;
-
+      
       @include mx.tb {
         grid-template-columns: repeat(2, 1fr);
       }
-
+      
       @include mx.sp {
         grid-template-columns: 1fr;
+        gap: 2rem 3rem;
       }
 
       .blog-card {
@@ -93,6 +99,10 @@
   // ===== ページネーション =====
   .pagination {
     margin-top: 8rem;
+
+    @include mx.sp {
+      margin-top: 4rem;
+    }
 
     &__list {
       display: flex;

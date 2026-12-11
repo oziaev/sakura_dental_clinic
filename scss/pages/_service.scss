@@ -5,6 +5,10 @@
   .service {
     padding-top: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 64px;
+    }
+
     &__list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -88,6 +92,11 @@
     overflow: hidden;
     padding-top: $section-space-120;
     padding-bottom: 240px;
+    
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 150px;
+    }
 
     // グリッド背景
     &::before {
@@ -104,6 +113,10 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 75px;
       list-style: none;
+
+      @include mx.sp {
+        gap: 40px;
+      }
 
       .facility-card {
         display: flex;
@@ -141,6 +154,11 @@
     // 足跡(中央下)
     &__footprints {
       bottom: 50px;
+
+      @include mx.sp {
+        width: 50px;
+        bottom: 40px;
+      }
     }
 
     @include mx.tb {
@@ -158,6 +176,11 @@
   .standards {
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+      margin-bottom: 80px;
+    }
 
     &__lead {
       margin-bottom: 60px;

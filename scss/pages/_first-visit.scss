@@ -8,7 +8,6 @@
     overflow: hidden;
     padding-top: $section-space-120;
     padding-bottom: 240px;
-    // margin-bottom: $section-space-120;
 
     // グリッド背景
     &::before {
@@ -240,6 +239,10 @@
     overflow: hidden; // blur のにじみをセクション内で切る
     padding-block: $section-space-120;
 
+    @include mx.sp {
+      padding-block: 64px;
+    }
+
     // ぼかした背景写真(opacity 30% + blur 20px)
     &::before {
       content: "";
@@ -324,6 +327,11 @@
   .flow {
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
+    
+    @include mx.sp {
+      padding-top: 64px;
+      margin-bottom: 0;
+    }
 
     &__list {
       display: flex;
@@ -423,12 +431,21 @@
     overflow: hidden;
     padding-block: $section-space-120;
 
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
+
     &__inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6rem;
       margin-bottom: 280px;
+
+      @include mx.sp {
+        margin-bottom: 150px;
+      }
     }
 
     &__body {
@@ -491,6 +508,10 @@
     // 足跡(中央下)
     &__footprints {
       bottom: 380px;
+
+      @include mx.sp {
+        bottom: 330px;
+      }
     }
 
     &__cta {

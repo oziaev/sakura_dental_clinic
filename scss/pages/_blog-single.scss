@@ -4,6 +4,11 @@
 .blog-single {
   &__article {
     padding-block: $section-space-120;   // 固定ヘッダー分の上余白
+
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
   }
 
   &__breadcrumb {
@@ -19,6 +24,10 @@
     border-radius: 1rem;
     padding: 1.6rem 2.8rem;
     margin: 0 0 6rem;
+    
+    @include mx.sp {
+      margin: 0 0 3rem;
+    }
   }
 
   &__meta {
@@ -28,6 +37,10 @@
     flex-direction: column;
     gap: 2rem;
     margin-bottom: 2rem;
+
+    @include mx.sp {
+      gap: .5rem;
+    }
   }
 
   // カテゴリー:既存 .page-link を小さく、矢印なし
@@ -43,6 +56,10 @@
 
   &__thumb {
     margin-bottom: 5rem;
+
+    @include mx.sp {
+      margin-bottom: 2rem;
+    }
 
     img {
       display: block;
@@ -65,9 +82,10 @@
       border-bottom: 1px solid $color-blue_3;
       padding-bottom: 0.4rem;
       margin-block: 5rem;
-
+      
       @include mx.sp {
         font-size: 2rem;
+        margin-block: 2rem;
       }
     }
 
@@ -107,6 +125,10 @@
     transition: transform 0.3s ease;
     padding: 1.5rem 2.4rem;
     margin: 8rem auto 0;
+    
+    @include mx.sp {
+      margin: 4rem auto 0;
+    }
 
     &::before {
       content: "";

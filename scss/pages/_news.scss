@@ -9,9 +9,17 @@
   .news-list {
     margin-bottom: $section-space-120;
 
+    @include mx.sp {
+      margin-bottom: 64px;
+    }
+    
     &__filter {
       padding-inline: 16px;
       margin-bottom: $section-space-120;
+      
+      @include mx.sp {
+        margin-bottom: 64px;
+      }
     }
     // カテゴリーボタン(既存の .page-link を再利用)
     &__filter-list {
@@ -36,6 +44,11 @@
       gap: 2rem;
       border-bottom: 1px solid $color-beige;
       padding: 2.4rem 0;
+      
+      @include mx.sp {
+        gap: 1rem;
+        padding: 1.6rem 0;
+      }
     }
 
     &__date {

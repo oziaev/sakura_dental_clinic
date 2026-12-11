@@ -5,8 +5,17 @@
   position: relative;
   margin-bottom: $section-space-120;
 
+  @include mx.sp {
+    margin-bottom: 0;
+  }
+
   .general {
     padding-block: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+    }
 
     &__lead {
       margin-bottom: 8rem;
@@ -16,7 +25,7 @@
       margin-bottom: 10rem;
 
       @include mx.sp {
-        margin-bottom: 8rem;
+        margin-bottom: 5rem;
       }
 
       // 青い帯
@@ -114,6 +123,10 @@
         display: flex;
         width: fit-content;
         margin: 5rem auto 0;
+        
+        @include mx.sp {
+          margin: 4rem auto 0;
+        }
       }
 
       &__sub {
@@ -149,5 +162,9 @@
         }
       }
     }
+  }
+
+  .footprints {
+    bottom: 20px;
   }
 }

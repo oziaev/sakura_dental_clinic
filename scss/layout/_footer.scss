@@ -15,6 +15,7 @@
 
     @include mx.sp {
       padding-top: $section-space-120;
+      margin-bottom: 60px;
     }
 
     // 巨大な円(上辺の弧を作る)
@@ -45,29 +46,44 @@
     height: auto;
     position: absolute;
 
-     // 中央左の大きい雲
-    &--1 { 
-      width: 150px; 
-      top: 5%; 
-      left: 16%; 
-      opacity: .4;
-    } 
+    // 中央左の大きい雲
+    &--1 {
+      width: 150px;
+      top: 5%;
+      left: 16%;
+      opacity: 0.4;
+
+      @include mx.sp {
+        width: 120px;
+        top: 3%;
+      }
+    }
 
     // 左下の小さい雲
-    &--2 { 
-      width: 135px; 
-      top: 20%; 
-      left: 2%;  
-      opacity: .6;
-    }   
+    &--2 {
+      width: 135px;
+      top: 20%;
+      left: 2%;
+      opacity: 0.6;
+
+      @include mx.sp {
+        width: 90px;
+        top: 10%;
+      }
+    }
 
     // 右の大きい雲
-    &--3 { 
-      width: 220px; 
-      top: 10%; 
-      right: 4%; 
-      opacity: .6;
-    }   
+    &--3 {
+      width: 220px;
+      top: 10%;
+      right: 4%;
+      opacity: 0.6;
+
+      @include mx.sp {
+        width: 150px;
+        top: 8%;
+      }
+    }
   }
 
   // 鳥
@@ -76,16 +92,26 @@
     position: absolute;
     transform: scaleX(-1);
 
-    &--pink  { 
-      width: 70px; 
-      top: 0;  
+    &--pink {
+      width: 70px;
+      top: 0;
       right: 22%;
+
+      @include mx.sp {
+        width: 40px;
+        right: 15%;
+      }
     }
 
-    &--green { 
-      width: 48px; 
-      top: 18%; 
-      right: 26%; 
+    &--green {
+      width: 48px;
+      top: 18%;
+      right: 26%;
+
+      @include mx.sp {
+        width: 30px;
+        top: 5%;
+      }
     }
   }
 
@@ -96,6 +122,10 @@
     justify-content: space-between;
     gap: 80px;
     z-index: 1;
+
+    @include mx.sp {
+      gap: 40px;
+    }
   }
 
   &__clinic {
@@ -148,14 +178,13 @@
     border-radius: $border-radius_20;
     padding: 5px 13px 5px 10px;
     margin-left: 6px;
-    
   }
-  
+
   &__pin {
     width: 11px;
     height: auto;
     display: inline-block;
-    vertical-align: middle;     // 文字の中央に揃える
+    vertical-align: middle; // 文字の中央に揃える
     margin-left: 6px;
   }
 
@@ -207,6 +236,10 @@
     padding: 18px 20px;
     margin-top: 24px;
 
+    @include mx.sp {
+      padding: 18px;
+    }
+
     p {
       font-size: $fs-base;
       font-weight: $fw-medium;
@@ -257,19 +290,20 @@
   &__nav-area {
     position: relative;
     display: flex;
-    isolation: isolate; 
+    isolation: isolate;
     overflow: hidden;
     background-color: $color-beige;
     border-radius: 20px;
     // z-index: -2;
-    
+
     // グリッド背景
     &::before {
       content: "";
       position: absolute;
       // inset: 0;
-      inset: 0 -30px 0 0; 
-      background: url("../img/background-renga.webp") no-repeat right center / cover;
+      inset: 0 -30px 0 0;
+      background: url("../img/background-renga.webp") no-repeat right center /
+        cover;
       opacity: 0.7;
       z-index: -1;
     }
@@ -391,7 +425,7 @@
 .hours-table {
   width: 100%;
   min-width: 960px; // 狭い画面で潰れない(横スクロール)
-  table-layout: fixed; 
+  table-layout: fixed;
   text-align: center;
   background-color: $color-beige;
   border-collapse: collapse;
@@ -402,13 +436,21 @@
     color: $color-white;
     background-color: $color-brown_2;
     padding: 20px;
-  }
 
+    @include mx.sp {
+      padding: 15px;
+    }
+  }
+  
   tbody th,
   tbody td {
     font-family: $ff-Helvetica;
     white-space: nowrap;
     padding: 20px;
+    
+    @include mx.sp {
+      padding: 15px;
+    }
   }
 
   small {

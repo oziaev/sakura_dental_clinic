@@ -13,6 +13,10 @@
       gap: 8rem;
       padding-top: $section-space-120;
 
+      @include mx.sp {
+        padding-top: 64px;
+      }
+
       &--reverse {
         flex-direction: row-reverse;
 
@@ -23,6 +27,10 @@
           margin-top: 60px;
           margin-inline: auto;
           z-index: 1;
+
+          @include mx.sp {
+            margin-top: 40px;
+          }
         }
       }
 
@@ -71,7 +79,7 @@
           }
         }
       }
-      
+
       // 反転時は青い背景が左下
       &--reverse .visit-block__img::before {
         width: 300px;
@@ -106,6 +114,10 @@
     &__prepare {
       padding-top: $section-space-120;
 
+      @include mx.sp {
+        padding-top: 64px;
+      }
+
       .prepare {
         border: 2px solid $color-blue_3;
         border-radius: $border-radius_20;
@@ -126,14 +138,13 @@
         &__title {
           font-size: $fs-lg;
           font-weight: $fw-bold;
-
         }
-        
+
         &__icon {
           width: 47px;
           height: auto;
         }
-        
+
         &__text {
           line-height: 1.8;
         }
@@ -145,17 +156,22 @@
       }
     }
   }
-  
+
   .flow {
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
-    
+
+    @include mx.sp {
+      padding-top: 64px;
+      margin-bottom: 60px;
+    }
+
     &__list {
       display: flex;
       flex-direction: column;
       gap: 4.8rem; // 三角が入る間隔
       margin: 8rem auto 0;
-      
+
       .flow-card {
         position: relative;
         display: flex;
@@ -164,7 +180,7 @@
         background-color: $color-beige;
         border-radius: $border-radius_20;
         padding: 40px 80px;
-        
+
         // 丸いアイコン
         &__icon {
           width: 15rem;
@@ -174,17 +190,17 @@
           place-items: center;
           background-color: $color-white;
           border-radius: 50%;
-          
+
           img {
             width: 60%;
             height: auto;
           }
         }
-        
+
         &__body {
           flex: 1;
         }
-        
+
         &__step {
           font-family: $ff-Helvetica;
           font-size: $fs-lg;
@@ -194,7 +210,7 @@
             font-size: $fs-text;
           }
         }
-        
+
         // 見出し + 下線
         &__title {
           font-size: 3.2rem;
@@ -250,7 +266,10 @@
     isolation: isolate; // ::before を背面に閉じ込める
     overflow: hidden;
     padding-block: $section-space-120;
-    margin-bottom: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 80px;
+    }
 
     // 背景:薄いピンクの日本地図
     &::before {
@@ -331,6 +350,7 @@
       &__birds {
         width: 120px; // まとまりの大きさ
         height: 110px;
+        top: 0px;
       }
 
       &__bird {
@@ -342,14 +362,14 @@
 
         &--blue {
           width: 30px;
-          top: 45px;
+          top: 30px;
           left: 60px;
         }
 
         &--green {
           width: 30px;
-          top: 90px;
-          left: 20px;
+          top: 60px;
+          left: 30px;
         }
       }
       &::before {
@@ -359,7 +379,13 @@
   }
 
   .faq {
+    padding-top: $section-space-120;
     margin-bottom: $section-space-120;
+
+    @include mx.sp {
+      padding-top: 64px;
+      margin-bottom: 80px;
+    }
 
     &__list {
       display: flex;

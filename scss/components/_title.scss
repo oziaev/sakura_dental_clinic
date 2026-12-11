@@ -4,6 +4,10 @@
 .section-title {
   text-align: center;
   margin-bottom: $section-space-80;
+  
+  @include mx.sp {
+    margin-bottom: 40px;
+  }
 
   &__icon {
     width: 34px;
@@ -32,6 +36,7 @@
 
   &__en {
     font-family: $ff-Helvetica;
+    color: $color-brown_2;
 
     @include mx.sp {
       font-size: 1.4rem;
