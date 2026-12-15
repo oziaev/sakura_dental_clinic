@@ -9,6 +9,11 @@
     padding-top: $section-space-120;
     padding-bottom: 240px;
 
+
+    .section-title {
+      margin-bottom: 80px;
+    }
+
     // グリッド背景
     &::before {
       content: "";
@@ -26,47 +31,7 @@
       margin: 80px auto 0;
       padding: 0;
       list-style: none;
-    }
 
-    // 円どうしを少し重ねてジグザグに
-    &__item + &__item {
-      margin-top: -40px;
-    }
-
-    &__birds {
-      width: 150px; // まとまりの大きさ
-      height: 140px;
-      position: absolute;
-      top: 18%;
-      right: 15%;
-      pointer-events: none; // 下のリンクのクリックを邪魔しない
-      z-index: 3;
-    }
-
-    &__bird {
-      position: absolute;
-      height: auto;
-
-      &--pink {
-        width: 45px;
-        top: 0;
-        left: 90px;
-      }
-
-      &--blue {
-        width: 45px;
-        top: 45px;
-        left: 45px;
-      }
-
-      &--green {
-        width: 45px;
-        top: 90px;
-        left: 0;
-      }
-    }
-
-    &__list {
       .value-card {
         width: clamp(280px, 50vw, 555px);
         aspect-ratio: 1 / 1; // 正円
@@ -117,8 +82,8 @@
 
         // sp:中央に縦並び
         @include mx.sp {
-          align-self: center;
           width: min(88vw, 360px);
+          align-self: center;
 
           &--right {
             align-self: flex-start;
@@ -132,9 +97,51 @@
       }
     }
 
+    // 円どうしを少し重ねてジグザグに
+    &__item + &__item {
+      margin-top: -40px;
+    }
+
+    &__birds {
+      width: 150px; // まとまりの大きさ
+      height: 140px;
+      position: absolute;
+      top: 18%;
+      right: 15%;
+      pointer-events: none; // 下のリンクのクリックを邪魔しない
+      z-index: 3;
+    }
+
+    &__bird {
+      position: absolute;
+      height: auto;
+
+      &--pink {
+        width: 45px;
+        top: 0;
+        left: 90px;
+      }
+
+      &--blue {
+        width: 45px;
+        top: 45px;
+        left: 45px;
+      }
+
+      &--green {
+        width: 45px;
+        top: 90px;
+        left: 0;
+      }
+    }
+
     // 足跡(中央下)
     &__footprints {
       bottom: 100px;
+
+      @include mx.sp {
+        bottom: 40px;
+      }
     }
 
     @include mx.tb {
@@ -173,6 +180,7 @@
 
     @include mx.sp {
       overflow: clip;
+      padding-bottom: 200px;
 
       &__birds {
         display: none;
@@ -219,16 +227,24 @@
 
         .value-card,
         .value-card--right {
+          width: min(88vw, 360px);
           align-self: center;
           justify-self: center;
-          width: min(88vw, 360px);
+          justify-content: flex-start;
+
+          &__num {
+            margin-top: 30px;
+          }
         }
       }
 
       &::before {
-        position: fixed; // absolute → fixed
+        clip-path: inset(0);
         inset: 0;
         z-index: -1;
+        background-size: 100% auto;
+        background-repeat: repeat-y; // 縦だけ繰り返す
+        background-position: top center;
       }
     }
   }
@@ -281,6 +297,7 @@
 
       @include mx.sp {
         font-size: 2.8rem;
+        margin-bottom: 40px;
       }
     }
 
@@ -327,7 +344,7 @@
   .flow {
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
-    
+
     @include mx.sp {
       padding-top: 64px;
       margin-bottom: 0;
@@ -431,21 +448,12 @@
     overflow: hidden;
     padding-block: $section-space-120;
 
-    @include mx.sp {
-      padding-top: 64px;
-      padding-bottom: 80px;
-    }
-
     &__inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6rem;
       margin-bottom: 280px;
-
-      @include mx.sp {
-        margin-bottom: 150px;
-      }
     }
 
     &__body {
@@ -508,10 +516,6 @@
     // 足跡(中央下)
     &__footprints {
       bottom: 380px;
-
-      @include mx.sp {
-        bottom: 330px;
-      }
     }
 
     &__cta {
@@ -564,32 +568,55 @@
             transform: scale(1.03);
           }
         }
-
-        @include mx.sp {
-          &__tel {
-            font-size: 2.8rem;
-          }
-        }
       }
     }
 
     @include mx.tb {
       &__inner {
-        flex-direction: column;
+        flex-direction: column-reverse;
       }
       &__body {
+        width: 100%;
         flex: none;
         text-align: center;
       }
       &__img {
-        flex: none;
         width: 100%;
+        flex: none;
+        // margin-top: 20px;
       }
       &__img::before {
+        top: -3rem;
         right: -2rem;
       }
       &__img::after {
         left: -2rem;
+        bottom: -4rem;
+      }
+      &__text {
+        text-align: left;
+      }
+      &__btn {
+        width: fit-content;
+        display: flex;
+        margin-left: auto;
+      }
+    }
+
+    @include mx.sp {
+      padding-top: 64px;
+      padding-bottom: 80px;
+
+      &__inner {
+        margin-bottom: 150px;
+      }
+
+      &__img::before {
+        width: 130px;
+      }
+
+      &__footprints {
+        bottom: 280px;
       }
     }
   }

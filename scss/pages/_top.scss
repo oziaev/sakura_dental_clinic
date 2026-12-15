@@ -350,6 +350,13 @@
           }
         }
 
+        // 小さい写真2枚:左右にずらして配置
+        &__sub-img {
+          &--right {
+            right: -2rem;
+          }
+        }
+
         &__birds {
           width: 120px; // まとまりの大きさ
           height: 110px;
@@ -669,12 +676,21 @@
           display: flex;
           align-items: center;
           gap: 12px;
+
+          @include mx.sp {
+            gap: 8px;
+          }
         }
 
         &__text {
           font-size: $fs-lg;
           font-weight: $fw-bold;
           // white-space: nowrap;
+
+          &--whitening {
+            font-size: 1.4rem;
+            letter-spacing: -8%;
+          }
 
           @include mx.sp {
             font-size: $fs-text;
@@ -1220,7 +1236,6 @@
     &__footprints {
       bottom: -100px;
 
-
       @include mx.tb {
         width: 50px;
       }
@@ -1406,7 +1421,7 @@
   .faq {
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
-    
+
     @include mx.sp {
       padding-top: 64px;
       margin-bottom: 80px;

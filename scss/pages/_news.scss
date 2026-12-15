@@ -26,6 +26,10 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1.6rem;
+
+      @include mx.sp {
+        gap: 1rem;
+      }
     }
 
     // 選択中は塗りつぶし

@@ -107,6 +107,10 @@
     list-style: none;
     padding: 0;
     margin-block: 20px;
+
+    @include mx.sp {
+      gap: 10px;
+    }
   }
 }
 
