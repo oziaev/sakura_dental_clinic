@@ -31,6 +31,7 @@
 
           @include mx.sp {
             font-size: 2.4rem;
+            margin-bottom: 20px;
           }
         }
 
@@ -40,6 +41,10 @@
           display: block;
           transition: opacity 0.3s ease;
           margin-bottom: 40px;
+
+          @include mx.sp {
+            margin-bottom: 20px;
+          }
         }
 
         &__text {
@@ -92,7 +97,7 @@
     overflow: hidden;
     padding-top: $section-space-120;
     padding-bottom: 240px;
-    
+
     @include mx.sp {
       padding-top: 64px;
       padding-bottom: 150px;
@@ -106,6 +111,12 @@
       z-index: -1;
       background: url("../img/background-grit.webp") no-repeat center / cover;
       opacity: 0.2;
+
+      @include mx.tb {
+        background-size: 100% auto;
+        background-repeat: repeat-y; // 縦だけ繰り返す
+        background-position: top center;
+      }
     }
 
     &__list {

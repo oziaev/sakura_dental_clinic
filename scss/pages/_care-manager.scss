@@ -2,7 +2,6 @@
 @use "../base/base" as *;
 
 #care-manager {
-
   .managers {
     position: relative;
     padding-block: $section-space-120;
@@ -36,6 +35,10 @@
           font-size: $fs-lg;
           font-weight: $fw-bold;
           margin: 0 0 2.4rem;
+
+          @include mx.sp {
+            font-size: 2rem;
+          }
 
           &::before {
             content: "";
@@ -116,7 +119,7 @@
     // 写真 + 青い角丸(背面)
     &__img {
       position: relative;
-      flex: 0 0 calc(50% + var(--edge) + 16px);   // 食い込んだ分、画像も広げる
+      flex: 0 0 calc(50% + var(--edge) + 16px); // 食い込んだ分、画像も広げる
       margin-left: calc(var(--edge) * -1 - 16px);
       z-index: 0;
 
@@ -202,13 +205,33 @@
       &__inner,
       &--reverse .care-block__inner {
         flex-direction: column;
-        gap: 5rem;
+        gap: 1rem;
       }
+
+      // body を飛ばして、中身を inner の子として扱う
+      .care-block__body,
+      .care-block--reverse .care-block__body {
+        display: contents;
+      }
+
+      .care-block__body .section-title {
+        order: 1;
+      } // 見出し(一番上)
+      .care-block__img {
+        order: 2;
+      } // 画像
+      .care-block__text {
+        order: 3;
+      } // 本文
 
       &__img {
         margin-left: -30px;
       }
-      
+
+      &__text {
+        margin-top: 2rem;
+      }
+
       &--reverse .care-block__img {
         margin-right: -30px;
       }
@@ -474,19 +497,19 @@
     &__bird {
       position: absolute;
       height: auto;
-      
+
       &--pink {
         width: 45px;
         top: 0;
         left: 90px;
       }
-      
+
       &--blue {
         width: 45px;
         top: 45px;
         left: 45px;
       }
-      
+
       &--green {
         width: 45px;
         top: 90px;
@@ -564,7 +587,9 @@
           }
 
           @include mx.sp {
-            font-size: 2.4rem;
+            span {
+              font-size: 2.4rem;
+            }
           }
         }
 
@@ -575,37 +600,39 @@
         }
 
         @include mx.sp {
-          &__tel { font-size: 2.8rem; }
+          &__tel {
+            font-size: 2.8rem;
+          }
         }
       }
     }
 
     @include mx.sp {
-    &__birds {
-      width: 120px; // まとまりの大きさ
-      height: 110px;
-      top: 20px;
-    }
+      &__birds {
+        width: 120px; // まとまりの大きさ
+        height: 110px;
+        top: 20px;
+      }
 
-    &__bird {
-      &--pink {
-        width: 30px;
-        top: 0;
-        left: 90px;
+      &__bird {
+        &--pink {
+          width: 30px;
+          top: 0;
+          left: 90px;
+        }
+
+        &--blue {
+          width: 30px;
+          top: 30px;
+          left: 60px;
+        }
+
+        &--green {
+          width: 30px;
+          top: 60px;
+          left: 30px;
+        }
       }
-      
-      &--blue {
-        width: 30px;
-        top: 30px;
-        left: 60px;
-      }
-      
-      &--green {
-        width: 30px;
-        top: 60px;
-        left: 30px;
-      }
-    }
     }
   }
 }

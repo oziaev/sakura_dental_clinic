@@ -2,6 +2,12 @@
 @use "../base/base" as *;
 
 #page-home-visit {
+  @include mx.sp {
+    .page-hero__img {
+      transform: scale(1.35);
+    }
+  }
+
   .visit {
     overflow: hidden;
 
@@ -36,6 +42,10 @@
 
       &__body {
         width: 50%;
+
+        @include mx.sp {
+          padding-inline: 20px;
+        }
       }
 
       &__text {
@@ -133,11 +143,19 @@
           align-items: center;
           gap: 2rem;
           margin-bottom: 40px;
+
+          @include mx.sp {
+            margin-bottom: 20px;
+          }
         }
 
         &__title {
           font-size: $fs-lg;
           font-weight: $fw-bold;
+
+          @include mx.sp {
+            font-size: 2rem;
+          }
         }
 
         &__icon {
@@ -162,7 +180,7 @@
     margin-bottom: $section-space-120;
 
     @include mx.sp {
-      padding-top: 64px;
+      padding-top: 20px;
       margin-bottom: 60px;
     }
 
@@ -269,6 +287,7 @@
 
     @include mx.sp {
       padding-top: 80px;
+      padding-bottom: 80px;
     }
 
     // 背景:薄いピンクの日本地図
@@ -382,11 +401,6 @@
     padding-top: $section-space-120;
     margin-bottom: $section-space-120;
 
-    @include mx.sp {
-      padding-top: 64px;
-      margin-bottom: 80px;
-    }
-
     &__list {
       display: flex;
       flex-direction: column;
@@ -398,6 +412,19 @@
       width: fit-content;
       margin-top: 40px;
       margin-left: auto;
+    }
+    
+    @include mx.sp {
+      padding-top: 64px;
+      margin-bottom: 80px;
+
+      &__list {
+        gap: 20px;
+      }
+
+      &__btn {
+        margin-inline: auto;
+      }
     }
   }
 }

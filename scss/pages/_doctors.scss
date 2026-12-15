@@ -41,7 +41,7 @@
       gap: $section-space-120;
 
       @include mx.sp {
-        gap: 40px;
+        gap: 60px;
       }
 
       .doctor {
@@ -79,21 +79,12 @@
           border-radius: $border-radius_20;
           padding: 10px 20px;
           margin-bottom: 10px;
-
-          @include mx.sp {
-            font-size: 1.4rem;
-            padding: 8px 15px;
-          }
         }
 
         &__name {
           font-size: $fs-lg;
           font-weight: $fw-bold;
           margin-bottom: 10px;
-
-          @include mx.sp {
-            font-size: $fs-text;
-          }
         }
 
         &__name-en {
@@ -102,10 +93,6 @@
           font-family: $ff-Helvetica;
           line-height: 1;
           margin-bottom: 20px;
-
-          @include mx.sp {
-            font-size: 1.4rem;
-          }
         }
 
         // メッセージ(ベージュのボックス)
@@ -114,10 +101,6 @@
           border-radius: $border-radius_20;
           padding: 40px 24px;
           margin-bottom: 40px;
-
-          @include mx.sp {
-            margin-bottom: 20px;
-          }
         }
 
         &__career-title {
@@ -125,10 +108,6 @@
           font-weight: $fw-bold;
           color: $color-blue_3;
           margin-bottom: 20px;
-
-          @include mx.sp {
-            font-size: $fs-text;
-          }
         }
 
         // 経歴(青い丸の箇条書き)
@@ -144,7 +123,6 @@
               position: absolute;
               top: 1rem;
               left: 0;
-              // transform: translateY(-50%);
               background-color: $color-blue_3;
               border-radius: 50%;
             }
@@ -155,18 +133,76 @@
           display: inline-block;
           margin-right: 1.6rem;
         }
+        
+        @include mx.tb {
+          &__career {
+            li {
+              display: flex;
+              align-items: baseline;
+            }
+          }
+          &__year {
+            width: 5rem;
+            display: inline-block;
+            flex-shrink: 0;
+          }          
+        }
 
         @include mx.sp {
-          flex-direction: column-reverse; // 写真を上に
-          gap: 2rem;
+          flex-direction: column;
+          gap: 0;
 
           &--reverse {
-            flex-direction: column-reverse;
+            flex-direction: column;
           }
-          &__body,
+
+          // body を飛ばして、中身を doctor の子として並べ替える
+          &__body {
+            display: contents;
+          }
+
           &__img {
             flex: none;
             width: 100%;
+            margin-block: 2rem;
+          }
+
+          // 並び順
+          &__role {
+            order: 1;
+            align-self: flex-start;
+            font-size: 1.4rem;
+            padding: 8px 15px;
+          }
+          &__name {
+            order: 2;
+            font-size: $fs-text;
+            align-self: flex-start;
+            margin-bottom: 0;
+          }
+          &__name-en {
+            order: 3;
+            font-size: 1.4rem;
+            align-self: flex-start;
+            margin-bottom: 0;
+          }
+          &__img {
+            order: 4;
+          }
+          &__message {
+            order: 5;
+            padding: 20px;
+            margin-bottom: 20px;
+          }
+          &__career-title {
+            order: 6;
+            font-size: $fs-text;
+            align-self: flex-start;
+            margin-bottom: 10px;
+          }
+          &__career {
+            order: 7;
+            align-self: flex-start;
           }
         }
       }
