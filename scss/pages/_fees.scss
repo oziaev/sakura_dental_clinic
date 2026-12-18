@@ -143,10 +143,13 @@
       }
 
       &__notes {
-
         &--blue {
           color: $color-blue_3;
           margin-top: 40px;
+
+          @include mx.sp {
+            margin-top: 20px;
+          }
         }
       }
 

@@ -995,7 +995,7 @@ body.is-fixed {
 
 .hours-table {
   width: 100%;
-  min-width: 960px;
+  min-width: 900px;
   table-layout: fixed;
   text-align: center;
   background-color: rgb(247, 244, 239);
@@ -1010,7 +1010,7 @@ body.is-fixed {
 }
 @media (max-width: 430px) {
   .hours-table thead th {
-    padding: 15px;
+    padding: 10px;
   }
 }
 .hours-table tbody th,
@@ -1022,7 +1022,7 @@ body.is-fixed {
 @media (max-width: 430px) {
   .hours-table tbody th,
   .hours-table tbody td {
-    padding: 15px;
+    padding: 5px;
   }
 }
 .hours-table small {
@@ -1031,6 +1031,9 @@ body.is-fixed {
 @media (max-width: 430px) {
   .hours-table footer {
     padding-bottom: 64px;
+  }
+  .hours-table small {
+    font-size: 1.4rem;
   }
 }
 
@@ -1500,7 +1503,7 @@ body.is-fixed {
 }
 @media (max-width: 430px) {
   .footprints {
-    width: 50px;
+    width: 35px;
     bottom: -30px;
   }
 }
@@ -1533,7 +1536,7 @@ body.is-fixed {
   width: clamp(15rem, 14.6vw, 21rem);
   position: absolute;
   top: 130px;
-  left: clamp(1.6rem, 1.4vw, 2rem);
+  left: clamp(1.4rem, 1.4vw, 2rem);
   font-size: 0;
   line-height: 0;
   margin: 0;
@@ -1767,26 +1770,32 @@ body.is-fixed {
   }
 }
 @media (max-width: 900px) and (max-width: 430px) {
+  #top .fv__title {
+    margin: 0rem 0 2rem;
+  }
   #top .fv__logo {
-    width: 96px;
+    width: 150px;
+    top: 10px;
+    margin: 0 0 2rem 2.5rem;
   }
   #top .fv__station {
     top: 10px;
-    font-size: 1rem;
+    font-size: 1.4rem;
     padding-left: 0;
   }
   #top .fv__slider {
     height: 230px;
+    top: -50px;
   }
   #top .fv__illust--car {
     width: 5.3rem;
-    top: 23rem;
+    top: 20rem;
     right: 3rem;
     left: auto;
   }
   #top .fv__illust--house {
     width: 4rem;
-    top: 20rem;
+    top: 16rem;
     right: 1rem;
   }
   #top .fv__sub-img--right {
@@ -1795,6 +1804,7 @@ body.is-fixed {
   #top .fv__birds {
     width: 120px;
     height: 110px;
+    bottom: 10%;
   }
   #top .fv__bird--pink {
     width: 30px;
@@ -2921,6 +2931,7 @@ body.is-fixed {
 @media (max-width: 430px) {
   #first-visit .value {
     overflow: clip;
+    padding-top: 64px;
     padding-bottom: 200px;
   }
   #first-visit .value__birds {
@@ -3911,6 +3922,9 @@ body.is-fixed {
     width: 40px;
     margin-right: 4px;
   }
+  #page-access .access__note {
+    text-align: left;
+  }
 }
 
 @media (max-width: 430px) {
@@ -3928,11 +3942,6 @@ body.is-fixed {
   gap: 8rem;
   padding-top: 120px;
 }
-@media (max-width: 430px) {
-  #page-home-visit .visit .visit-block {
-    padding-top: 64px;
-  }
-}
 #page-home-visit .visit .visit-block--reverse {
   flex-direction: row-reverse;
 }
@@ -3945,18 +3954,8 @@ body.is-fixed {
   margin-inline: auto;
   z-index: 1;
 }
-@media (max-width: 430px) {
-  #page-home-visit .visit .visit-block--reverse .btn-1 {
-    margin-top: 40px;
-  }
-}
 #page-home-visit .visit .visit-block__body {
   width: 50%;
-}
-@media (max-width: 430px) {
-  #page-home-visit .visit .visit-block__body {
-    padding-inline: 20px;
-  }
 }
 #page-home-visit .visit .visit-block__text {
   position: relative;
@@ -3989,12 +3988,6 @@ body.is-fixed {
   right: -35px;
   z-index: -1;
 }
-@media (max-width: 430px) {
-  #page-home-visit .visit .visit-block__img::before {
-    height: 200px;
-    top: -30px;
-  }
-}
 #page-home-visit .visit .visit-block--reverse .visit-block__img::before {
   width: 300px;
   height: 320px;
@@ -4003,23 +3996,51 @@ body.is-fixed {
   bottom: -60px;
   left: -35px;
 }
-@media (max-width: 430px) {
-  #page-home-visit .visit .visit-block--reverse .visit-block__img::before {
-    height: 200px;
-    top: -30px;
-  }
-}
 @media (max-width: 900px) {
   #page-home-visit .visit .visit-block {
     flex-direction: column;
-    gap: 5rem;
+    gap: 3rem;
   }
   #page-home-visit .visit .visit-block--reverse {
     flex-direction: column;
   }
-  #page-home-visit .visit .visit-block__body, #page-home-visit .visit .visit-block__img {
+  #page-home-visit .visit .visit-block--reverse .btn-1 {
+    order: 4;
+  }
+  #page-home-visit .visit .visit-block__body {
+    display: contents;
+  }
+  #page-home-visit .visit .visit-block .section-title {
+    order: 1;
+    width: 100%;
+  }
+  #page-home-visit .visit .visit-block__img {
+    order: 2;
     flex: none;
     width: 100%;
+  }
+  #page-home-visit .visit .visit-block__text {
+    order: 3;
+    width: 100%;
+  }
+}
+@media (max-width: 430px) {
+  #page-home-visit .visit .visit-block {
+    padding-top: 64px;
+  }
+  #page-home-visit .visit .visit-block--reverse .btn-1 {
+    margin-top: 40px;
+  }
+  #page-home-visit .visit .visit-block__body {
+    padding-inline: 20px;
+  }
+  #page-home-visit .visit .visit-block__img::before {
+    height: 200px;
+    top: -30px;
+  }
+  #page-home-visit .visit .visit-block--reverse .visit-block__img::before {
+    height: 200px;
+    top: -30px;
   }
 }
 #page-home-visit .visit__prepare {
@@ -4956,6 +4977,11 @@ body.is-fixed {
   color: rgb(80, 150, 200);
   margin-top: 40px;
 }
+@media (max-width: 430px) {
+  #fees .price .price-group__notes--blue {
+    margin-top: 20px;
+  }
+}
 #fees .price .price-group__foot {
   display: flex;
   align-items: flex-start;
@@ -5312,19 +5338,18 @@ body.is-fixed {
 }
 #general-preventive .general__lead {
   padding-inline: 20px;
-  margin-bottom: 8rem;
 }
 @media (max-width: 430px) {
   #general-preventive .general__lead {
-    margin-bottom: 4rem;
+    margin-bottom: 0rem;
   }
 }
 #general-preventive .general .treat {
-  margin-bottom: 10rem;
+  padding-top: 8rem;
 }
 @media (max-width: 430px) {
   #general-preventive .general .treat {
-    margin-bottom: 5rem;
+    padding-top: 7rem;
   }
 }
 #general-preventive .general .treat__heading {
@@ -5363,6 +5388,7 @@ body.is-fixed {
 #general-preventive .general .treat__body {
   position: relative;
   flex: 1;
+  padding-inline: 20px;
 }
 #general-preventive .general .treat__voice {
   margin: 0 0 2.4rem;
@@ -5693,19 +5719,14 @@ body.is-fixed {
   }
 }
 #cosmetic-dentistry .general__lead {
-  margin-bottom: 8rem;
-}
-@media (max-width: 430px) {
-  #cosmetic-dentistry .general__lead {
-    margin-bottom: 4rem;
-  }
+  padding-inline: 20px;
 }
 #cosmetic-dentistry .general .treat {
-  margin-bottom: 10rem;
+  padding-top: 8rem;
 }
 @media (max-width: 430px) {
   #cosmetic-dentistry .general .treat {
-    margin-bottom: 4rem;
+    padding-top: 7rem;
   }
 }
 #cosmetic-dentistry .general .treat__heading {
@@ -5734,6 +5755,9 @@ body.is-fixed {
     width: 3.5rem;
   }
 }
+#cosmetic-dentistry .general .treat__body {
+  padding-inline: 25px;
+}
 #cosmetic-dentistry .general .treat__text {
   position: relative;
   z-index: 1;
@@ -5761,6 +5785,12 @@ body.is-fixed {
   transform: translateY(-50%);
   background-color: rgb(80, 150, 200);
   border-radius: 50%;
+}
+@media (max-width: 430px) {
+  #cosmetic-dentistry .general .treat__sub::before {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 }
 #cosmetic-dentistry .general .treat__list {
   padding: 0;

@@ -424,7 +424,7 @@
 // ===== 診療時間の表(コンポーネント) =====
 .hours-table {
   width: 100%;
-  min-width: 960px; // 狭い画面で潰れない(横スクロール)
+  min-width: 900px; // 狭い画面で潰れない(横スクロール)
   table-layout: fixed;
   text-align: center;
   background-color: $color-beige;
@@ -438,7 +438,7 @@
     padding: 20px;
 
     @include mx.sp {
-      padding: 15px;
+      padding: 10px;
     }
   }
   
@@ -449,7 +449,7 @@
     padding: 20px;
     
     @include mx.sp {
-      padding: 15px;
+      padding: 5px;
     }
   }
 
@@ -460,6 +460,10 @@
   @include mx.sp {
     footer {
       padding-bottom: 64px; // バーの高さ分
+    }
+
+    small {
+      font-size: 1.4rem;
     }
   }
 }
