@@ -19,10 +19,6 @@
       gap: 8rem;
       padding-top: $section-space-120;
 
-      @include mx.sp {
-        padding-top: 64px;
-      }
-
       &--reverse {
         flex-direction: row-reverse;
 
@@ -33,19 +29,11 @@
           margin-top: 60px;
           margin-inline: auto;
           z-index: 1;
-
-          @include mx.sp {
-            margin-top: 40px;
-          }
         }
       }
 
       &__body {
         width: 50%;
-
-        @include mx.sp {
-          padding-inline: 20px;
-        }
       }
 
       &__text {
@@ -82,11 +70,6 @@
           top: -60px;
           right: -35px;
           z-index: -1;
-
-          @include mx.sp {
-            height: 200px;
-            top: -30px;
-          }
         }
       }
 
@@ -98,24 +81,66 @@
         right: auto;
         bottom: -60px;
         left: -35px;
-
-        @include mx.sp {
-          height: 200px;
-          top: -30px;
-        }
       }
 
       @include mx.tb {
         flex-direction: column;
-        gap: 5rem;
+        gap: 3rem;
 
         &--reverse {
           flex-direction: column;
+
+          .btn-1 {
+            order: 4;
+          }
         }
-        &__body,
+
+        // body を飛ばして、中身を visit-block の子として扱う
+        &__body {
+          display: contents;
+        }
+
+        // 並び順:タイトル → 画像 → テキスト
+        .section-title {
+          order: 1;
+          width: 100%;
+        }
+
         &__img {
+          order: 2;
           flex: none;
           width: 100%;
+        }
+
+        &__text {
+          order: 3;
+          width: 100%;
+        }
+      }
+
+      @include mx.sp {
+        padding-top: 64px;
+
+        &--reverse {
+          .btn-1 {
+            margin-top: 40px;
+          }
+        }
+
+        &__body {
+          padding-inline: 20px;
+        }
+
+        &__img {
+          &::before {
+            height: 200px;
+            top: -30px;
+          }
+        }
+
+        &--reverse .visit-block__img::before {
+          height: 200px;
+          top: -30px;
         }
       }
     }
@@ -413,7 +438,7 @@
       margin-top: 40px;
       margin-left: auto;
     }
-    
+
     @include mx.sp {
       padding-top: 64px;
       margin-bottom: 80px;

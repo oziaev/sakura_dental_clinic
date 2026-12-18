@@ -180,6 +180,7 @@
 
     @include mx.sp {
       overflow: clip;
+      padding-top: 64px;
       padding-bottom: 200px;
 
       &__birds {

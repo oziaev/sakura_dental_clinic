@@ -11,18 +11,15 @@
     }
 
     &__lead {
-      margin-bottom: 8rem;
-
-      @include mx.sp {
-        margin-bottom: 4rem;
-      }
+      padding-inline: 20px;
     }
 
     .treat {
-      margin-bottom: 10rem;
+      padding-top: 8rem;
+      // margin-bottom: 10rem;
 
       @include mx.sp {
-        margin-bottom: 4rem;
+        padding-top: 7rem;
       }
 
       // 青い帯
@@ -52,6 +49,10 @@
         }
       }
 
+      &__body {
+        padding-inline: 25px;
+      }
+
       &__text {
         position: relative; // 透かし文字より前に
         z-index: 1;
@@ -79,6 +80,11 @@
           transform: translateY(-50%);
           background-color: $color-blue_3;
           border-radius: 50%;
+
+          @include mx.sp {
+            width: 1.5rem;
+            height: 1.5rem;
+          }
         }
       }
 
