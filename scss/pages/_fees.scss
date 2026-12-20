@@ -80,6 +80,7 @@
           // border-collapse: collapse;
           border-collapse: separate;
           border-spacing: 0;
+          border: 1px solid $color-brown_2;
           border-radius: 10px;
           text-align: center;
 
@@ -95,8 +96,17 @@
 
           th,
           td {
-            border: 1px solid $color-brown_2;
+            border-right: 1px solid $color-brown_2;
+            border-bottom: 1px solid $color-brown_2;
             padding: 0.8rem 1rem;
+          }
+
+          // 右端の列と最終行は、外枠と重なるので線を付けない
+          tr > :last-child {
+            border-right: none;
+          }
+          tbody tr:last-child > * {
+            border-bottom: none;
           }
 
           thead th {
@@ -174,10 +184,10 @@
           .price-banner--sp {
             display: none;
           }
-          
+
           @include mx.sp {
             width: 100%;
-            
+
             .price-banner--pc {
               display: none;
             }
