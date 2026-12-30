@@ -153,6 +153,8 @@
       }
 
       &__notes {
+        margin-bottom: 16px;
+
         &--blue {
           color: $color-blue_3;
           margin-top: 40px;
@@ -161,6 +163,10 @@
             margin-top: 20px;
           }
         }
+      }
+
+      &__note {
+        margin-bottom: 10px;
       }
 
       // 義歯:注釈とバナーを横並び
