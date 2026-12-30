@@ -4981,6 +4981,9 @@ body.is-fixed {
 #fees .price .price-group .price-table-wrap .price-table__right {
   text-align: right;
 }
+#fees .price .price-group__notes {
+  margin-bottom: 16px;
+}
 #fees .price .price-group__notes--blue {
   color: rgb(80, 150, 200);
   margin-top: 40px;
@@ -4989,6 +4992,9 @@ body.is-fixed {
   #fees .price .price-group__notes--blue {
     margin-top: 20px;
   }
+}
+#fees .price .price-group__note {
+  margin-bottom: 10px;
 }
 #fees .price .price-group__foot {
   display: flex;
